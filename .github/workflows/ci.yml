@@ -1,0 +1,14 @@
+﻿name: Deploy notes
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment reminder
+        run: |
+          echo "Push received on main."
+          echo "Hostinger Git deploy should pull this branch when connected."
