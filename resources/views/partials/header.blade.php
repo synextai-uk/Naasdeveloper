@@ -1,0 +1,49 @@
+@php
+    $nav = [
+        ['label' => 'Projects', 'url' => route('projects.index'), 'active' => request()->routeIs('projects.*')],
+        ['label' => 'Services', 'url' => route('services.index'), 'active' => request()->routeIs('services.*')],
+        ['label' => 'Process', 'url' => route('process'), 'active' => request()->routeIs('process')],
+        ['label' => 'About', 'url' => route('about'), 'active' => request()->routeIs('about')],
+        ['label' => 'Contact', 'url' => route('contact.show'), 'active' => request()->routeIs('contact.*')],
+    ];
+    if (! empty($showVillasNav)) {
+        array_splice($nav, 1, 0, [[
+            'label' => 'Villas',
+            'url' => route('villas.index'),
+            'active' => request()->routeIs('villas.*'),
+        ]]);
+    }
+@endphp
+
+<header class="site-header">
+    <div class="container-naas flex h-16 items-center justify-between gap-4">
+        <a href="{{ route('home') }}" class="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+            NAAS <span class="text-accent-deep">Developers</span>
+        </a>
+
+        <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
+            @foreach ($nav as $item)
+                <a href="{{ $item['url'] }}" class="nav-link {{ ! empty($item['active']) ? 'nav-link-active' : '' }}">{{ $item['label'] }}</a>
+            @endforeach
+        </nav>
+
+        <div class="hidden items-center gap-3 lg:flex">
+            <a href="{{ route('portal') }}" class="nav-link {{ request()->routeIs('portal') ? 'nav-link-active' : '' }}">Client Portal</a>
+            <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-primary !py-2.5 !text-xs" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+
+        <button type="button" class="btn-ghost !px-3 !py-2 lg:hidden" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">
+            Menu
+        </button>
+    </div>
+
+    <div id="mobile-nav" class="hidden border-t border-ink/10 bg-paper lg:hidden" data-nav-panel>
+        <nav class="container-naas flex flex-col gap-1 py-4" aria-label="Mobile">
+            @foreach ($nav as $item)
+                <a href="{{ $item['url'] }}" class="rounded-sm px-2 py-3 text-sm font-medium text-ink hover:bg-mist/40">{{ $item['label'] }}</a>
+            @endforeach
+            <a href="{{ route('portal') }}" class="rounded-sm px-2 py-3 text-sm font-medium text-ink hover:bg-mist/40">Client Portal</a>
+            <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-primary mt-2" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
+    </div>
+</header>

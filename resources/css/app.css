@@ -6,6 +6,140 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #07131f;
+    --color-ink-soft: #0f2436;
+    --color-mist: #d7e6ef;
+    --color-paper: #f3f7fa;
+    --color-accent: #2ec4b6;
+    --color-accent-deep: #1a9e93;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+    }
+
+    ::selection {
+        @apply bg-accent/30 text-ink;
+    }
+}
+
+@layer components {
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .container-naas {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+
+    .section-y {
+        @apply py-[clamp(3rem,8vw,6rem)];
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-semibold tracking-wide text-ink transition duration-200 hover:bg-accent-deep hover:text-paper;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-sm border border-mist bg-transparent px-5 py-3 text-sm font-semibold tracking-wide text-paper transition duration-200 hover:border-accent hover:text-accent;
+    }
+
+    .btn-ink {
+        @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/15 bg-ink px-5 py-3 text-sm font-semibold tracking-wide text-paper transition duration-200 hover:bg-ink-soft;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/15 px-5 py-3 text-sm font-semibold tracking-wide text-ink transition duration-200 hover:border-accent hover:text-accent-deep;
+    }
+
+    .link-accent {
+        @apply font-medium text-accent-deep underline-offset-4 transition hover:text-accent hover:underline;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent-deep;
+    }
+
+    .heading-xl {
+        @apply font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl;
+    }
+
+    .heading-lg {
+        @apply font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl;
+    }
+
+    .heading-md {
+        @apply font-display text-2xl font-bold tracking-tight sm:text-3xl;
+    }
+
+    .prose-naas {
+        @apply max-w-3xl text-base leading-relaxed text-ink/80;
+    }
+
+    .card-tile {
+        @apply border border-ink/10 bg-white p-6 transition hover:border-accent/50;
+    }
+
+    .input-naas {
+        @apply w-full rounded-sm border border-ink/15 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/40 focus:border-accent;
+    }
+
+    .label-naas {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .site-header {
+        @apply sticky top-0 z-40 border-b border-ink/10 bg-paper/90 backdrop-blur-md;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-ink/70 transition hover:text-ink;
+    }
+
+    .nav-link-active {
+        @apply text-ink;
+    }
+
+    .hero-stage {
+        @apply relative isolate overflow-hidden bg-ink text-paper;
+    }
+
+    .hero-atmosphere {
+        background:
+            radial-gradient(ellipse 80% 60% at 15% 20%, rgba(46, 196, 182, 0.18), transparent 55%),
+            radial-gradient(ellipse 70% 50% at 85% 75%, rgba(56, 120, 180, 0.22), transparent 50%),
+            linear-gradient(165deg, #07131f 0%, #0f2436 48%, #061018 100%);
+    }
+
+    .fade-up {
+        animation: fade-up 0.8s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .fade-up {
+            animation: none;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

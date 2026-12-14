@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Project;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function __invoke(): View
+    {
+        $featured = Project::query()
+            ->published()
+            ->featured()
+            ->orderBy('sort_order')
+            ->limit(3)
+            ->get();
+
+        if ($featured->isEmpty()) {
+            $featured = Project::query()
+                ->published()
+                ->orderBy('sort_order')
+                ->limit(3)
+                ->get();
+        }
+
+        return view('pages.home', [
+            'featured' => $featured,
+            'services' => config('naas.services'),
+            'steps' => config('naas.process_steps'),
+            'commitments' => config('naas.commitments'),
+        ]);
+    }
+}

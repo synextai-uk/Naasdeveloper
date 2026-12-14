@@ -1,0 +1,195 @@
+<?php
+
+return [
+
+    'whatsapp_e164' => env('NAAS_WHATSAPP_E164', '923452207866'),
+
+    'phone_display' => env('NAAS_PHONE_DISPLAY', '+92 345 2207866'),
+
+    'portal_url' => env('NAAS_PORTAL_URL', 'https://naas.remoffsystem.com/'),
+
+    'address' => env(
+        'NAAS_ADDRESS',
+        'Office No. 12, 6th Floor, Airport Business Centre, Kunwar Block, Top City-1, Islamabad, Pakistan'
+    ),
+
+    'address_lines' => [
+        'Office No. 12, 6th Floor',
+        'Airport Business Centre',
+        'Kunwar Block, Top City-1',
+        'Islamabad, Pakistan',
+    ],
+
+    'facebook_url' => env('NAAS_FACEBOOK_URL', 'https://www.facebook.com/NaasDevelopers/'),
+
+    'linkedin_url' => env('NAAS_LINKEDIN_URL', 'https://www.linkedin.com/company/naasdeveloperspk/'),
+
+    'lead_notification_email' => env('LEAD_NOTIFICATION_EMAIL', 'info@naasdeveloperspk.com'),
+
+    'tagline' => 'Luxury. Precision. Permanence.',
+
+    'subtitle' => 'Where architecture meets legacy',
+
+    'home_headline' => 'Building More Than Residencies — We Build Legacies',
+
+    'home_support' => 'Residential · Commercial · Turnkey construction in Islamabad',
+
+    'commitments' => [
+        'Professional Planning',
+        'Dedicated Supervision',
+        'Transparent Communication',
+        'Quality-Focused Execution',
+    ],
+
+    'closing_line' => 'We build with integrity — every project, every detail, every handover.',
+
+    'closing_sub' => 'From vision to home, one dedicated team. One uncompromising standard.',
+
+    'ceo' => [
+        'name' => 'Ali Hamza Gondal',
+        'title' => 'Chief Executive Officer',
+        'message' => 'Naas Developers (Pvt) Ltd was founded with a passion to create luxurious living through innovation, technology, and precision. My vision is to deliver complete luxury living solutions that redefine the modern lifestyle with elegance, comfort, and perfection.',
+    ],
+
+    'about' => [
+        'Naas Developers (Pvt) Ltd was founded with a passion to create luxurious living through innovation, technology, and precision. We deliver complete luxury living solutions that redefine the modern lifestyle with elegance, comfort, and perfection.',
+        'From ready-made designer villas to fully custom homes, our teams take every project from grey structure to premium finishing. Architecture, construction, interiors, and site supervision sit under one roof — so quality stays consistent from the first drawing to the final handover.',
+        'Based in Islamabad, we serve clients who expect international standards in residential and commercial development. An exclusive online Client Portal keeps every milestone visible, so the home you imagined is the home you receive — on time, and to the standard we promised.',
+    ],
+
+    'team' => [
+        ['name' => 'Ali Hamza Gondal', 'role' => 'CEO'],
+        ['name' => 'Shahzaib Gondal', 'role' => 'COO'],
+        ['name' => 'Muhammad Kashi Afzal', 'role' => 'Chief Engineer'],
+        ['name' => 'Zahid Iqbal Gondal', 'role' => 'Marketing Manager'],
+    ],
+
+    'process_intro' => 'Building a home should not feel complicated. Our process is designed to provide clarity, coordination and professional oversight at every stage.',
+
+    'process_steps' => [
+        ['num' => '01', 'title' => 'Consultation', 'body' => 'We understand your requirements, lifestyle, preferences, budget and project objectives.'],
+        ['num' => '02', 'title' => 'Site & Project Assessment', 'body' => 'Our team evaluates the property and project requirements to establish the appropriate scope of work.'],
+        ['num' => '03', 'title' => 'Design & Planning', 'body' => 'Architectural concepts, layouts, specifications and project plans are developed and finalized.'],
+        ['num' => '04', 'title' => 'Cost & Scope', 'body' => 'The project scope, specifications, estimated costs and execution plan are established.'],
+        ['num' => '05', 'title' => 'Construction', 'body' => 'Our project team coordinates construction activities and monitors progress throughout execution.'],
+        ['num' => '06', 'title' => 'Quality Control', 'body' => 'Materials, workmanship and construction stages are inspected and monitored against defined standards.'],
+        ['num' => '07', 'title' => 'Finishing', 'body' => 'Interior and exterior finishing works are completed according to the approved specifications and design.'],
+        ['num' => '08', 'title' => 'Inspection & Handover', 'body' => 'The completed property undergoes final inspection before handover to the client.'],
+    ],
+
+    'services_intro' => 'From the first concept to the final finishing touch, Naas Developers provides integrated construction and development services designed to simplify the building experience.',
+
+    'services' => [
+        'architecture-planning' => [
+            'title' => 'Architecture & Planning',
+            'nav' => 'Architecture & Planning',
+            'excerpt' => 'Concepts, layouts, visualization and approvals — clarity before construction begins.',
+            'who' => 'Homeowners and commercial clients who want a coordinated design brief before build.',
+            'inclusions' => [
+                'Architectural planning',
+                'House design',
+                'Space planning',
+                '3D visualization',
+                'Pre-construction planning',
+                'Approvals and documentation',
+            ],
+            'faqs' => [
+                ['q' => 'Do you handle society and authority approvals?', 'a' => 'We support approvals and documentation as part of pre-construction planning. Requirements vary by location and project type — we clarify scope during consultation.'],
+                ['q' => 'Can you work from an existing plot and lifestyle brief?', 'a' => 'Yes. Consultation captures how you live, host, and move through the home so layouts reflect daily use — not only elevations.'],
+                ['q' => 'Is 3D visualization included?', 'a' => '3D visualization is part of our architecture and planning capability. We confirm deliverables when the design scope is set.'],
+            ],
+        ],
+        'complete-construction' => [
+            'title' => 'Complete Construction',
+            'nav' => 'Complete Construction',
+            'excerpt' => 'Grey structure to exterior development with coordinated civil, structural and MEP works.',
+            'who' => 'Clients who need end-to-end construction execution with dedicated supervision.',
+            'inclusions' => [
+                'Grey structure',
+                'Civil works',
+                'Structural construction',
+                'Electrical works',
+                'Plumbing',
+                'HVAC / MEP coordination',
+                'Exterior development',
+            ],
+            'faqs' => [
+                ['q' => 'What does grey structure include?', 'a' => 'Grey structure covers the structural shell and related civil works defined in your agreed scope. We document inclusions and exclusions before construction starts.'],
+                ['q' => 'How do you supervise each project?', 'a' => 'Our approach combines professional planning, dedicated supervision and transparent communication through each stage of execution.'],
+                ['q' => 'Can construction progress be tracked online?', 'a' => 'Yes. Clients use our exclusive Client Portal for milestone visibility during the build.'],
+            ],
+        ],
+        'interior-finishing' => [
+            'title' => 'Interior & Finishing',
+            'nav' => 'Interior & Finishing',
+            'excerpt' => 'Premium interiors — flooring, kitchens, bathrooms, joinery, lighting and decorative finishes.',
+            'who' => 'Clients completing a new build or upgrading interiors to an agreed specification.',
+            'inclusions' => [
+                'Flooring',
+                'Kitchens',
+                'Bathrooms',
+                'Woodwork',
+                'False ceilings',
+                'Paint and decorative finishes',
+                'Lighting',
+                'Customized finishing',
+            ],
+            'faqs' => [
+                ['q' => 'Can finishing selections be customized?', 'a' => 'Yes. Finishes are tailored to modern, luxury or classic directions based on your brief and approved samples.'],
+                ['q' => 'Should samples be reviewed on site?', 'a' => 'Where practical, review samples in the space where they will be installed — light and surrounding materials change how finishes read.'],
+                ['q' => 'Do you coordinate finishing with construction?', 'a' => 'Turnkey projects keep planning, construction and finishing under one coordinated team so decisions stay aligned.'],
+            ],
+        ],
+        'renovation-remodeling' => [
+            'title' => 'Renovation & Remodeling',
+            'nav' => 'Renovation & Remodeling',
+            'excerpt' => 'Thoughtful upgrades that improve how a property works — then how it looks.',
+            'who' => 'Owners of existing homes or commercial spaces who need layout, kitchen or interior modernization.',
+            'inclusions' => [
+                'Planned renovation',
+                'Remodeling',
+                'Modernization solutions',
+                'Layout and circulation improvements',
+                'Kitchen and interior refreshes',
+            ],
+            'faqs' => [
+                ['q' => 'Should renovation start with finishes or layout?', 'a' => 'Start by identifying what needs to change functionally — circulation, storage, lighting — then select finishes that support those priorities.'],
+                ['q' => 'Can you renovate without a full rebuild?', 'a' => 'Often yes. We assess existing conditions and define a scope that separates essential improvements from purely cosmetic changes.'],
+                ['q' => 'How do we define renovation scope?', 'a' => 'Consultation and site assessment establish priorities, then cost and scope are agreed before work proceeds.'],
+            ],
+        ],
+    ],
+
+    /*
+    | Placeholder featured works until Phase 2 CMS.
+    */
+    'featured_projects' => [
+        [
+            'title' => 'Bahria Enclave Residence',
+            'type' => 'Residential',
+            'meta' => '2 Kanal · Bahria Enclave, Islamabad',
+            'slug' => 'bahria-enclave-residence',
+        ],
+        [
+            'title' => 'Hadi Tower',
+            'type' => 'Commercial',
+            'meta' => 'TopCity-1, Islamabad (near IIAP)',
+            'slug' => 'hadi-tower',
+        ],
+        [
+            'title' => 'Eighteen Estate Residence',
+            'type' => 'Residential',
+            'meta' => '4 Kanal · Eighteen, Islamabad',
+            'slug' => 'eighteen-estate-residence',
+        ],
+    ],
+
+    'project_types' => [
+        'custom' => 'Custom home',
+        'villa' => 'Villa interest',
+        'commercial' => 'Commercial',
+        'renovation' => 'Renovation',
+        'architecture' => 'Architecture only',
+        'other' => 'Other',
+    ],
+];

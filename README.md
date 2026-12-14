@@ -1,58 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NAAS Developers — Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Marketing site for **NAAS Developers (Pvt) Ltd** · Islamabad  
+**Domain:** https://naasdeveloperspk.com  
+**Stack:** Laravel 13 · PHP 8.4 (CI) / 8.3+ · MySQL · Hostinger · GitHub Actions  
 
-## About Laravel
+**Brand:** Luxury. Precision. Permanence.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Documentation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Doc | Purpose |
+|-----|---------|
+| [docs/PHASE_0_CHECKLIST.md](docs/PHASE_0_CHECKLIST.md) | Pre-kickoff gate G0 |
+| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Phase-by-phase roadmap |
+| [docs/DETAILED_PROJECT_PLAN.md](docs/DETAILED_PROJECT_PLAN.md) | Full project plan |
+| [docs/WEBSITE_PROJECT_PLAN.md](docs/WEBSITE_PROJECT_PLAN.md) | Plan overview + sitemap |
+| [docs/PORTFOLIO.md](docs/PORTFOLIO.md) | 12 selected works + team |
+| [docs/CONTENT_SHEET.md](docs/CONTENT_SHEET.md) | Paste-ready copy for Week 1 |
+| [docs/STAGING.md](docs/STAGING.md) | Local / production / staging |
+| [resources/brand/README.md](resources/brand/README.md) | Logo drop folder |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Local setup (Phase 0)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Requirements: **PHP 8.3+** (CI uses 8.4), Composer, Node 20+.
 
 ```bash
-composer require laravel/boost --dev
+composer install
+cp .env.example .env          # Windows: copy .env.example .env
+php artisan key:generate
 
-php artisan boost:install
+# SQLite (default in .env.example)
+# Ensure database/database.sqlite exists, then:
+php artisan migrate
+
+npm install
+npm run build
+
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+If local PHP is 8.2 only:
 
-## Contributing
+```bash
+composer install --ignore-platform-reqs
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Run tests:
 
-## Code of Conduct
+```bash
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Dev with Vite:
 
-## Security Vulnerabilities
+```bash
+composer run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Deploy
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Push to `main` runs `.github/workflows/ci.yml` (tests on PHP 8.4, then SSH deploy to Hostinger).
+
+**Until Phase 3 Week 8:** keep production on the under-construction page; develop locally (see `docs/STAGING.md`).
+
+---
+
+## Contact defaults (confirm in Phase 0)
+
+- WhatsApp: +92 345 2207866  
+- Portal: https://naas.remoffsystem.com/  
+- Lead email: set `LEAD_NOTIFICATION_EMAIL` in `.env` after client confirms  
