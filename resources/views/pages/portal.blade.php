@@ -11,8 +11,8 @@
         <h1 class="mt-4 heading-xl max-w-3xl text-paper">Client Portal</h1>
         <p class="mt-5 max-w-2xl text-mist/85">Track milestones with clarity — so the home you imagined is the home you receive.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-            <a href="{{ config('naas.portal_url') }}" class="btn-primary" target="_blank" rel="noopener noreferrer">Login to Client Portal</a>
-            <a href="{{ route('contact.show') }}" class="btn-secondary">Become a client</a>
+            <a href="{{ config('naas.portal_url') }}" class="btn-primary" target="_blank" rel="noopener noreferrer" data-ga-event="portal_login_click" data-ga-label="hero">Login to Client Portal</a>
+            <a href="{{ route('contact.show') }}" class="btn-secondary" data-ga-event="cta_contact" data-ga-label="portal">Become a client</a>
         </div>
     </div>
 </section>
@@ -30,11 +30,15 @@
             </div>
         @endforeach
     </div>
-    <div class="container-naas mt-12 max-w-2xl">
-        <div class="border border-dashed border-ink/20 bg-paper p-8 text-center">
-            <p class="text-sm text-ink/60">Portal screenshots will appear here when provided. Login opens Remoff in a new tab.</p>
-            <a href="{{ config('naas.portal_url') }}" class="btn-ink mt-6" target="_blank" rel="noopener noreferrer">Open Remoff</a>
+
+    <div class="container-naas mt-14">
+        <p class="eyebrow">Inside the portal</p>
+        <h2 class="mt-2 heading-md">Milestone visibility at a glance</h2>
+        <div class="mt-8 overflow-hidden border border-ink/10 bg-ink">
+            <img src="{{ asset('images/portal-mock.svg') }}" alt="Illustrated preview of the NAAS Client Portal interface" class="w-full" loading="lazy">
         </div>
+        <p class="mt-4 text-sm text-ink/60">Preview illustration — replace with live Remoff screenshots when available. Login opens the portal in a new tab.</p>
+        <a href="{{ config('naas.portal_url') }}" class="btn-ink mt-6" target="_blank" rel="noopener noreferrer" data-ga-event="portal_login_click" data-ga-label="preview">Open Remoff portal</a>
     </div>
 </section>
 @endsection

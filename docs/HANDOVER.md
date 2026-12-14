@@ -26,8 +26,14 @@ Default admin credentials are in the server `.env` (`ADMIN_EMAIL` / `ADMIN_PASSW
 3. Set type: residential or commercial.
 4. Scope tags: comma-separated (e.g. `residential, turnkey, finishing`).
 5. Check **Published** and optionally **Featured on home**.
-6. Leave **Placeholder media** on until real photos are uploaded (Phase 4 media work).
+6. Upload **cover** + **gallery** images (clears placeholder automatically). See `docs/MEDIA_WAITING_LIST.md`.
 7. Save. Public URL: `/projects/{slug}`.
+
+## Villas
+
+1. Admin → **Villas** — create listings as inventory arrives.
+2. Leave **Published** off until ready (keeps `/villas` hidden).
+3. Follow `docs/VILLAS_LAUNCH_CHECKLIST.md` before going live.
 
 ---
 
@@ -74,6 +80,12 @@ Portal accounts, progress photos and financials are managed in Remoff — not in
 5. Submit sitemap: `https://naasdeveloperspk.com/sitemap.xml`.
 
 Until `NAAS_GA4_MEASUREMENT_ID` is set, no analytics script is loaded.
+
+Optional Meta Pixel: `NAAS_META_PIXEL_ID=…` (fires PageView + Lead on form success).
+
+Tracked clicks (when GA4 is live): `whatsapp_click`, `cta_contact`, `cta_projects`, `select_project`, `portal_login_click`, `generate_lead`.
+
+Content rhythm: `docs/CONTENT_OPS_PLAYBOOK.md`.
 
 ---
 

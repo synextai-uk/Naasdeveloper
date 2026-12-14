@@ -29,6 +29,9 @@ return [
     /** GA4 measurement ID (e.g. G-XXXXXXXX). Leave empty until property is created. */
     'ga4_measurement_id' => env('NAAS_GA4_MEASUREMENT_ID'),
 
+    /** Meta (Facebook) Pixel ID. Leave empty until ads are active. */
+    'meta_pixel_id' => env('NAAS_META_PIXEL_ID'),
+
     'tagline' => 'Luxury. Precision. Permanence.',
 
     'subtitle' => 'Where architecture meets legacy',

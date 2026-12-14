@@ -17,10 +17,10 @@
     <div class="container-naas grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
             @if (session('success'))
-                <div class="mb-8 border border-accent/40 bg-accent/10 px-5 py-4 text-sm text-ink" role="status">
+                <div class="mb-8 border border-accent/40 bg-accent/10 px-5 py-4 text-sm text-ink" role="status" data-ga-lead-success>
                     {{ session('success') }}
                     <p class="mt-3">
-                        <a class="link-accent" href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I just submitted an enquiry on your website.') }}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+                        <a class="link-accent" href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I just submitted an enquiry on your website.') }}" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-label="contact_success">Message us on WhatsApp</a>
                     </p>
                 </div>
             @endif

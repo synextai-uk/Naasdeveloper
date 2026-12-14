@@ -19,6 +19,8 @@ class DashboardController extends Controller
             'postCount' => Post::query()->published()->count(),
             'leadCount' => Lead::query()->where('status', 'new')->count(),
             'villaCount' => Villa::query()->count(),
+            'publishedVillaCount' => Villa::query()->published()->count(),
+            'mediaReadyCount' => Project::query()->where('is_placeholder_media', false)->count(),
             'recentLeads' => Lead::query()->latest()->limit(5)->get(),
         ]);
     }

@@ -5,7 +5,7 @@
 @section('content')
 <h1 class="font-display text-3xl font-bold">{{ $project->exists ? 'Edit project' : 'New project' }}</h1>
 
-<form method="post" action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}" class="mt-8 max-w-3xl space-y-5">
+<form method="post" action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}" class="mt-8 max-w-3xl space-y-5" enctype="multipart/form-data">
     @csrf
     @if ($project->exists) @method('PUT') @endif
 
@@ -68,6 +68,36 @@
         <label class="label-naas" for="seo_description">SEO description</label>
         <textarea class="input-naas" name="seo_description" id="seo_description">{{ old('seo_description', $project->seo_description) }}</textarea>
     </div>
+
+    <fieldset class="space-y-4 border border-ink/10 bg-white p-5">
+        <legend class="px-1 text-sm font-semibold">Media</legend>
+        <div>
+            <label class="label-naas" for="cover">Cover image</label>
+            <input class="input-naas" type="file" name="cover" id="cover" accept="image/*">
+            @error('cover') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
+            @if ($project->cover_path)
+                <div class="mt-3 flex items-center gap-4">
+                    <img src="{{ $project->coverUrl() }}" alt="" class="h-20 w-32 object-cover border border-ink/10">
+                    <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="remove_cover" value="1"> Remove cover</label>
+                </div>
+            @endif
+        </div>
+        <div>
+            <label class="label-naas" for="gallery">Gallery images</label>
+            <input class="input-naas" type="file" name="gallery[]" id="gallery" accept="image/*" multiple>
+            @error('gallery.*') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
+        </div>
+        @if ($project->exists && $project->images->isNotEmpty())
+            <div class="grid gap-3 sm:grid-cols-3">
+                @foreach ($project->images as $image)
+                    <label class="block border border-ink/10 p-2 text-xs">
+                        <img src="{{ asset('storage/'.$image->path) }}" alt="" class="mb-2 h-24 w-full object-cover">
+                        <span class="inline-flex items-center gap-2"><input type="checkbox" name="remove_images[]" value="{{ $image->id }}"> Remove</span>
+                    </label>
+                @endforeach
+            </div>
+        @endif
+    </fieldset>
 
     <div class="flex flex-wrap gap-3">
         <button type="submit" class="btn-ink">Save</button>

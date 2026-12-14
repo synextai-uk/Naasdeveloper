@@ -36,4 +36,4 @@
 
 ## Next — Phase 4
 
-Real media, villa inventory (optional), conversion improvements, ongoing Insights cadence.
+See [`PHASE_4_STATUS.md`](./PHASE_4_STATUS.md).

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Client portal preview">
+  <rect width="960" height="540" rx="8" fill="#0B1C1F"/>
+  <rect x="24" y="24" width="200" height="492" rx="4" fill="#12363B"/>
+  <rect x="48" y="56" width="152" height="16" rx="2" fill="#2EC4B6" fill-opacity="0.7"/>
+  <rect x="48" y="96" width="120" height="10" rx="2" fill="#9BB4B8" fill-opacity="0.4"/>
+  <rect x="48" y="120" width="140" height="10" rx="2" fill="#9BB4B8" fill-opacity="0.3"/>
+  <rect x="48" y="144" width="100" height="10" rx="2" fill="#9BB4B8" fill-opacity="0.3"/>
+  <rect x="248" y="24" width="688" height="64" rx="4" fill="#12363B"/>
+  <rect x="272" y="46" width="180" height="20" rx="2" fill="#F4F7F6" fill-opacity="0.85"/>
+  <rect x="248" y="112" width="216" height="140" rx="4" fill="#1A4F56"/>
+  <rect x="484" y="112" width="216" height="140" rx="4" fill="#1A4F56"/>
+  <rect x="720" y="112" width="216" height="140" rx="4" fill="#1A4F56"/>
+  <rect x="248" y="276" width="688" height="240" rx="4" fill="#12363B"/>
+  <rect x="280" y="308" width="280" height="12" rx="2" fill="#2EC4B6" fill-opacity="0.5"/>
+  <rect x="280" y="340" width="620" height="8" rx="2" fill="#9BB4B8" fill-opacity="0.25"/>
+  <rect x="280" y="364" width="560" height="8" rx="2" fill="#9BB4B8" fill-opacity="0.2"/>
+  <rect x="280" y="388" width="600" height="8" rx="2" fill="#9BB4B8" fill-opacity="0.2"/>
+  <text x="280" y="460" fill="#7A9A9F" font-family="Arial, sans-serif" font-size="16">NAAS Client Portal  milestone visibility</text>
+</svg>

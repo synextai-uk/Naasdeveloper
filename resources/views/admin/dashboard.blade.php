@@ -4,17 +4,19 @@
 
 @section('content')
 <h1 class="font-display text-3xl font-bold">Dashboard</h1>
-<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
     <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Projects</p><p class="mt-2 font-display text-3xl font-bold">{{ $projectCount }}</p></div>
     <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Published</p><p class="mt-2 font-display text-3xl font-bold">{{ $publishedCount }}</p></div>
+    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Real media</p><p class="mt-2 font-display text-3xl font-bold">{{ $mediaReadyCount }}</p></div>
     <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Insights</p><p class="mt-2 font-display text-3xl font-bold">{{ $postCount }}</p></div>
     <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">New leads</p><p class="mt-2 font-display text-3xl font-bold">{{ $leadCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Villas</p><p class="mt-2 font-display text-3xl font-bold">{{ $villaCount }}</p></div>
+    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Villas live</p><p class="mt-2 font-display text-3xl font-bold">{{ $publishedVillaCount }}/{{ $villaCount }}</p></div>
 </div>
 
 <div class="mt-10 flex flex-wrap gap-3">
     <a href="{{ route('admin.projects.index') }}" class="btn-ink">Manage projects</a>
     <a href="{{ route('admin.posts.index') }}" class="btn-ghost">Manage insights</a>
+    <a href="{{ route('admin.villas.index') }}" class="btn-ghost">Manage villas</a>
     <a href="{{ route('admin.leads.index') }}" class="btn-ghost">View leads</a>
 </div>
 

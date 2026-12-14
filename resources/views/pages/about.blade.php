@@ -51,9 +51,13 @@
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($team as $member)
                 <div class="border border-ink/10 bg-white p-6">
-                    <div class="mb-5 flex h-16 w-16 items-center justify-center bg-ink text-sm font-bold text-accent">
-                        {{ collect(explode(' ', $member['name']))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}
-                    </div>
+                    @if (! empty($member['photo']))
+                        <img src="{{ asset($member['photo']) }}" alt="{{ $member['name'] }}" class="mb-5 h-16 w-16 object-cover" loading="lazy">
+                    @else
+                        <div class="mb-5 flex h-16 w-16 items-center justify-center bg-ink text-sm font-bold text-accent" aria-hidden="true">
+                            {{ collect(explode(' ', $member['name']))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}
+                        </div>
+                    @endif
                     <h3 class="font-display text-lg font-bold">{{ $member['name'] }}</h3>
                     <p class="mt-1 text-sm text-ink/60">{{ $member['role'] }}</p>
                 </div>

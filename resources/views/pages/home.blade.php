@@ -14,9 +14,9 @@
             <p class="mt-5 max-w-xl text-base text-mist/90 sm:text-lg">{{ config('naas.home_support') }}</p>
             <p class="mt-3 text-sm text-mist/70">{{ config('naas.tagline') }}</p>
             <div class="mt-10 flex flex-wrap gap-3">
-                <a href="{{ route('contact.show') }}" class="btn-primary">Discuss your project</a>
-                <a href="{{ route('projects.index') }}" class="btn-secondary">View projects</a>
-                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_hero">Discuss your project</a>
+                <a href="{{ route('projects.index') }}" class="btn-secondary" data-ga-event="cta_projects" data-ga-label="home_hero">View projects</a>
+                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-label="home_hero">WhatsApp</a>
             </div>
         </div>
     </div>
@@ -53,13 +53,11 @@
         <div class="mt-10 grid gap-5 md:grid-cols-3">
             @foreach ($featured as $project)
                 <article class="overflow-hidden border border-ink/10 bg-white">
-                    <div class="flex h-44 items-end bg-ink-soft p-5">
-                        <span class="rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $project->typeLabel() }}</span>
-                    </div>
+                    @include('partials.project-cover', ['project' => $project])
                     <div class="p-5">
                         <h3 class="font-display text-xl font-bold">{{ $project->title }}</h3>
                         <p class="mt-2 text-sm text-ink/65">{{ $project->metaLine() }}</p>
-                        <a href="{{ route('projects.show', $project) }}" class="link-accent mt-4 inline-flex text-sm">View project</a>
+                        <a href="{{ route('projects.show', $project) }}" class="link-accent mt-4 inline-flex text-sm" data-ga-event="select_project" data-ga-label="{{ $project->slug }}">View project</a>
                     </div>
                 </article>
             @endforeach

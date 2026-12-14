@@ -16,6 +16,7 @@
                     <nav class="hidden gap-4 text-sm sm:flex">
                         <a href="{{ route('admin.projects.index') }}" class="hover:text-accent-deep">Projects</a>
                         <a href="{{ route('admin.posts.index') }}" class="hover:text-accent-deep">Insights</a>
+                        <a href="{{ route('admin.villas.index') }}" class="hover:text-accent-deep">Villas</a>
                         <a href="{{ route('admin.leads.index') }}" class="hover:text-accent-deep">Leads</a>
                         <a href="{{ route('home') }}" class="hover:text-accent-deep" target="_blank">View site</a>
                     </nav>

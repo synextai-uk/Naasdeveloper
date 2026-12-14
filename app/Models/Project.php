@@ -76,4 +76,18 @@ class Project extends Model
     {
         return collect([$this->size, $this->location])->filter()->implode(' · ');
     }
+
+    public function coverUrl(): ?string
+    {
+        if (! $this->cover_path) {
+            return null;
+        }
+
+        return asset('storage/'.$this->cover_path);
+    }
+
+    public function hasRealMedia(): bool
+    {
+        return filled($this->cover_path) || $this->images()->exists();
+    }
 }

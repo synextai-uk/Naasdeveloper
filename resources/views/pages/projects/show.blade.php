@@ -21,13 +21,22 @@
 <section class="section-y bg-white">
     <div class="container-naas grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-            <div class="flex min-h-56 items-center justify-center border border-ink/10 bg-ink-soft text-sm text-mist/80">
-                @if ($project->is_placeholder_media)
-                    Photography placeholder — replace via admin when assets arrive
-                @else
-                    Project gallery
-                @endif
-            </div>
+            @if ($project->coverUrl())
+                <img src="{{ $project->coverUrl() }}" alt="{{ $project->title }}" class="w-full border border-ink/10 object-cover" loading="lazy">
+            @elseif ($project->is_placeholder_media)
+                <div class="relative flex min-h-56 items-end border border-ink/10 bg-ink-soft p-6">
+                    <img src="{{ asset('images/project-placeholder.svg') }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-50">
+                    <p class="relative z-10 text-sm text-mist/85">Photography placeholder — upload cover &amp; gallery in admin</p>
+                </div>
+            @endif
+
+            @if ($project->images->isNotEmpty())
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    @foreach ($project->images as $image)
+                        <img src="{{ asset('storage/'.$image->path) }}" alt="{{ $image->alt ?: $project->title }}" class="aspect-[4/3] w-full border border-ink/10 object-cover" loading="lazy">
+                    @endforeach
+                </div>
+            @endif
 
             <h2 class="mt-10 heading-md">Overview</h2>
             <p class="mt-4 prose-naas">{{ $project->summary }}</p>
@@ -54,8 +63,8 @@
                         <div class="flex justify-between gap-4"><dt class="text-ink/55">Size</dt><dd class="font-medium">{{ $project->size }}</dd></div>
                     @endif
                 </dl>
-                <a href="{{ route('contact.show', ['type' => $project->type === 'commercial' ? 'commercial' : 'custom']) }}" class="btn-ink mt-6 w-full">Start a similar project</a>
-                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’m interested in a project similar to '.$project->title.'.') }}" class="btn-ghost mt-3 w-full" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="{{ route('contact.show', ['type' => $project->type === 'commercial' ? 'commercial' : 'custom']) }}" class="btn-ink mt-6 w-full" data-ga-event="cta_contact" data-ga-label="project_similar">Start a similar project</a>
+                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’m interested in a project similar to '.$project->title.'.') }}" class="btn-ghost mt-3 w-full" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-label="project_{{ $project->slug }}">WhatsApp</a>
             </div>
 
             <div class="border border-ink/10 bg-white p-6">

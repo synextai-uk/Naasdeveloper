@@ -1,5 +1,14 @@
 import './bootstrap';
 
+function trackEvent(name, params = {}) {
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params);
+    }
+    if (typeof window.fbq === 'function' && name === 'generate_lead') {
+        window.fbq('track', 'Lead');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('[data-nav-toggle]');
     const panel = document.querySelector('[data-nav-panel]');
@@ -20,4 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
             panelEl?.classList.toggle('hidden', expanded);
         });
     });
+
+    document.querySelectorAll('[data-ga-event]').forEach((el) => {
+        el.addEventListener('click', () => {
+            trackEvent(el.getAttribute('data-ga-event'), {
+                event_label: el.getAttribute('data-ga-label') || undefined,
+                link_url: el.getAttribute('href') || undefined,
+            });
+        });
+    });
+
+    const leadFlag = document.querySelector('[data-ga-lead-success]');
+    if (leadFlag) {
+        trackEvent('generate_lead', { event_label: 'contact_form' });
+    }
 });

@@ -38,7 +38,7 @@ class ProjectSeeder extends Seeder
                 'type' => 'commercial',
                 'location' => 'TopCity-1, Islamabad (near IIAP)',
                 'size' => null,
-                'summary' => 'Commercial tower in TopCity-1, Islamabad, near Islamabad International Airport.',
+                'summary' => 'Commercial tower in TopCity-1, Islamabad, near Islamabad International Airport — a landmark commercial work in the NAAS portfolio.',
                 'scope_tags' => ['commercial', 'tower'],
                 'is_featured' => true,
                 'sort_order' => 30,
@@ -115,7 +115,7 @@ class ProjectSeeder extends Seeder
                 'type' => 'residential',
                 'location' => 'Eighteen, Islamabad',
                 'size' => '4 Kanal',
-                'summary' => '4 Kanal estate residence in Eighteen, Islamabad.',
+                'summary' => '4 Kanal estate residence in Eighteen, Islamabad — a large-plot custom home shaped for privacy and permanence.',
                 'scope_tags' => ['residential', 'estate'],
                 'is_featured' => true,
                 'sort_order' => 100,
@@ -144,18 +144,95 @@ class ProjectSeeder extends Seeder
             ],
         ];
 
+        $deepBodies = [
+            'bahria-enclave-residence' => <<<'TXT'
+Context
+A 2 Kanal custom residence in Bahria Enclave, Islamabad — one of the featured residential works in the NAAS Developers portfolio.
+
+What this project represents
+Family living at this scale needs careful planning: guest privacy, everyday circulation, and finishes that hold their quality over time. NAAS coordinates architecture, construction and finishing under one team so decisions stay aligned from brief to handover.
+
+Scope typically aligned with this scale
+• Architecture & planning for plot and lifestyle brief
+• Complete construction with dedicated supervision
+• Interior & finishing to an agreed specification
+• Milestone visibility through the Client Portal
+
+Explore related services
+Architecture & Planning · Complete Construction · Interior & Finishing
+
+Discuss a similar residence in Bahria Enclave or comparable Islamabad societies — share your plot size and priorities with our team.
+TXT,
+            'hadi-tower' => <<<'TXT'
+Context
+Hadi Tower is a commercial tower in TopCity-1, Islamabad, near Islamabad International Airport — a selected commercial work for NAAS Developers.
+
+What this project represents
+Commercial buildings demand clear coordination between structure, services and finishing standards. Proximity to the airport corridor makes TopCity-1 a strategic setting for business occupancy; NAAS brings planning discipline and site supervision so stages stay visible to stakeholders.
+
+Scope typically aligned with commercial towers
+• Pre-construction planning and documentation support
+• Grey structure through coordinated MEP and exterior development
+• Quality control against defined standards at each stage
+• Transparent progress updates via the Client Portal
+
+Explore related services
+Complete Construction · Architecture & Planning
+
+Planning a commercial project in TopCity-1 or elsewhere in Islamabad? Share location and required services to start a focused discussion.
+TXT,
+            'eighteen-estate-residence' => <<<'TXT'
+Context
+A 4 Kanal estate residence in Eighteen, Islamabad — among the largest residential plots featured in the NAAS selected works.
+
+What this project represents
+Estate-scale homes reward early clarity on privacy, outdoor living and how guest areas relate to family spaces. Larger plots amplify the value of coordinated design and finishing: samples reviewed in context, milestones named clearly, and one team accountable from concept to keys.
+
+Scope typically aligned with estate residences
+• Architecture & space planning for privacy and hosting
+• Turnkey construction with dedicated supervision
+• Premium interior & exterior finishing
+• Transparent stage and payment visibility for the client
+
+Explore related services
+Architecture & Planning · Complete Construction · Interior & Finishing
+
+If you are planning a large-plot home in Eighteen or a comparable community, contact NAAS with your plot details and lifestyle priorities.
+TXT,
+        ];
+
         foreach ($projects as $data) {
-            Project::query()->updateOrCreate(
-                ['slug' => $data['slug']],
-                array_merge($data, [
-                    'is_published' => true,
-                    'is_placeholder_media' => true,
-                    'published_at' => now(),
-                    'seo_title' => $data['title'].' | '.$data['location'].' — NAAS Developers',
-                    'seo_description' => $data['summary'],
-                    'body' => $data['summary']."\n\nNAAS Developers brings planning, construction and finishing coordination around project requirements. Contact us to discuss a similar build.",
-                ])
-            );
+            $project = Project::query()->firstOrNew(['slug' => $data['slug']]);
+            $isNew = ! $project->exists;
+
+            $project->fill([
+                'title' => $data['title'],
+                'type' => $data['type'],
+                'location' => $data['location'],
+                'size' => $data['size'],
+                'summary' => $data['summary'],
+                'scope_tags' => $data['scope_tags'],
+                'is_featured' => $data['is_featured'],
+                'sort_order' => $data['sort_order'],
+                'seo_title' => $data['title'].' | '.$data['location'].' — NAAS Developers',
+                'seo_description' => $data['summary'],
+                'body' => $deepBodies[$data['slug']]
+                    ?? ($data['summary']."\n\nNAAS Developers brings planning, construction and finishing coordination around project requirements. Contact us to discuss a similar build."),
+            ]);
+
+            if ($isNew) {
+                $project->is_published = true;
+                $project->is_placeholder_media = true;
+                $project->published_at = now();
+            } else {
+                $project->is_published = true;
+                if (! $project->published_at) {
+                    $project->published_at = now();
+                }
+                // Preserve cover_path / is_placeholder_media / gallery when re-seeding
+            }
+
+            $project->save();
         }
     }
 }

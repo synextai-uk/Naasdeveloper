@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Project photography placeholder">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1C1F"/>
+      <stop offset="100%" stop-color="#1A4F56"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p)"/>
+  <rect x="80" y="140" width="280" height="220" fill="none" stroke="#2EC4B6" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="400" y="100" width="320" height="280" fill="none" stroke="#9BB4B8" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="80" y="420" fill="#7A9A9F" font-family="Arial, sans-serif" font-size="18">Photography placeholder  replace in admin</text>
+</svg>

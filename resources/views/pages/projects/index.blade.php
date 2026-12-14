@@ -30,10 +30,8 @@
 
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($projects as $project)
-                <a href="{{ route('projects.show', $project) }}" class="group overflow-hidden border border-ink/10 bg-paper transition hover:border-accent">
-                    <div class="flex h-44 items-end bg-ink-soft p-5">
-                        <span class="rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $project->typeLabel() }}</span>
-                    </div>
+                <a href="{{ route('projects.show', $project) }}" class="group overflow-hidden border border-ink/10 bg-paper transition hover:border-accent" data-ga-event="select_project" data-ga-label="{{ $project->slug }}">
+                    @include('partials.project-cover', ['project' => $project])
                     <div class="bg-white p-5">
                         <h2 class="font-display text-xl font-bold group-hover:text-accent-deep">{{ $project->title }}</h2>
                         <p class="mt-2 text-sm text-ink/65">{{ $project->metaLine() }}</p>

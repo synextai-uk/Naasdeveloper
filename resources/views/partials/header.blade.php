@@ -30,7 +30,7 @@
 
         <div class="hidden items-center gap-3 lg:flex">
             <a href="{{ route('portal') }}" class="nav-link {{ request()->routeIs('portal') ? 'nav-link-active' : '' }}">Client Portal</a>
-            <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-primary !py-2.5 !text-xs" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" class="btn-primary !py-2.5 !text-xs" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-label="header">WhatsApp</a>
         </div>
 
         <button type="button" class="btn-ghost !px-3 !py-2 lg:hidden" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">

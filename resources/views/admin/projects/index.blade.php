@@ -16,6 +16,7 @@
                 <th class="px-4 py-3">Type</th>
                 <th class="px-4 py-3">Published</th>
                 <th class="px-4 py-3">Featured</th>
+                <th class="px-4 py-3">Media</th>
                 <th class="px-4 py-3"></th>
             </tr>
         </thead>
@@ -26,6 +27,7 @@
                     <td class="px-4 py-3">{{ $project->type }}</td>
                     <td class="px-4 py-3">{{ $project->is_published ? 'Yes' : 'No' }}</td>
                     <td class="px-4 py-3">{{ $project->is_featured ? 'Yes' : 'No' }}</td>
+                    <td class="px-4 py-3">{{ $project->is_placeholder_media ? 'Placeholder' : 'Ready' }}</td>
                     <td class="px-4 py-3 text-right">
                         <a class="link-accent mr-3" href="{{ route('projects.show', $project) }}" target="_blank">View</a>
                         <a class="link-accent" href="{{ route('admin.projects.edit', $project) }}">Edit</a>
