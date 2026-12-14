@@ -26,6 +26,9 @@ return [
 
     'lead_notification_email' => env('LEAD_NOTIFICATION_EMAIL', 'info@naasdeveloperspk.com'),
 
+    /** GA4 measurement ID (e.g. G-XXXXXXXX). Leave empty until property is created. */
+    'ga4_measurement_id' => env('NAAS_GA4_MEASUREMENT_ID'),
+
     'tagline' => 'Luxury. Precision. Permanence.',
 
     'subtitle' => 'Where architecture meets legacy',

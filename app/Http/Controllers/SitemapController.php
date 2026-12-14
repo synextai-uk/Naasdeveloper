@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\Project;
 use App\Models\Villa;
 use App\Support\Naas;
@@ -17,6 +18,7 @@ class SitemapController extends Controller
             ['loc' => route('services.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('projects.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('process'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('insights.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => route('portal'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['loc' => route('contact.show'), 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['loc' => route('privacy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
@@ -48,6 +50,14 @@ class SitemapController extends Controller
                     'changefreq' => 'weekly',
                 ];
             }
+        }
+
+        foreach (Post::query()->published()->orderByDesc('published_at')->get() as $post) {
+            $urls[] = [
+                'loc' => route('insights.show', $post),
+                'priority' => '0.7',
+                'changefreq' => 'monthly',
+            ];
         }
 
         return response()

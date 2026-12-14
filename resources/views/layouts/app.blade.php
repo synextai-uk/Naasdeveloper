@@ -9,11 +9,20 @@
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:title" content="@yield('title', config('app.name'))">
     <meta property="og:description" content="@yield('meta_description', 'Islamabad residential & commercial construction — Luxury. Precision. Permanence.')">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="NAAS Developers">
+    <meta property="og:locale" content="en_PK">
+    @hasSection('og_image')
+        <meta property="og:image" content="@yield('og_image')">
+    @else
+        <meta property="og:image" content="{{ url('/images/og-default.svg') }}">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=syne:600,700,800|dm-sans:400,500,600" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
     @stack('head')
     @include('partials.schema-organization')
 </head>

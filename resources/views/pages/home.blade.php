@@ -151,13 +151,31 @@
     </div>
 </section>
 
-{{-- 8. Insights teaser (placeholder until Phase 3) --}}
+{{-- 8. Insights teaser --}}
 <section class="section-y bg-paper">
     <div class="container-naas">
-        <p class="eyebrow">Insights</p>
-        <h2 class="mt-2 heading-lg">Planning with clarity</h2>
-        <p class="mt-4 prose-naas">Educational articles on quotations, milestones, layouts and finishing arrive in Phase 3. Until then, talk through your brief with our team.</p>
-        <a href="{{ route('contact.show') }}" class="btn-ink mt-8">Ask a planning question</a>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="eyebrow">Insights</p>
+                <h2 class="mt-2 heading-lg">Planning with clarity</h2>
+            </div>
+            <a href="{{ route('insights.index') }}" class="link-accent">All insights</a>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+            @forelse ($insights as $post)
+                <article class="border border-ink/10 bg-white p-6">
+                    @if ($post->category)
+                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-deep">{{ $post->category }}</p>
+                    @endif
+                    <h3 class="mt-3 font-display text-lg font-bold leading-snug">
+                        <a href="{{ route('insights.show', $post) }}" class="hover:text-accent-deep">{{ $post->title }}</a>
+                    </h3>
+                    <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $post->excerpt }}</p>
+                </article>
+            @empty
+                <p class="prose-naas md:col-span-3">Insights are coming soon. Talk through your brief with our team in the meantime.</p>
+            @endforelse
+        </div>
     </div>
 </section>
 

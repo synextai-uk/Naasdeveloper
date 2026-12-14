@@ -23,6 +23,7 @@
                 <li><a class="hover:text-accent" href="{{ route('projects.index', ['type' => 'commercial']) }}">Commercial</a></li>
                 <li><a class="hover:text-accent" href="{{ route('about') }}">About</a></li>
                 <li><a class="hover:text-accent" href="{{ route('process') }}">Process</a></li>
+                <li><a class="hover:text-accent" href="{{ route('insights.index') }}">Insights</a></li>
                 <li><a class="hover:text-accent" href="{{ route('portal') }}">Client Portal</a></li>
                 <li><a class="hover:text-accent" href="{{ route('privacy') }}">Privacy</a></li>
                 <li><a class="hover:text-accent" href="{{ route('terms') }}">Terms</a></li>

@@ -3,6 +3,7 @@
         ['label' => 'Projects', 'url' => route('projects.index'), 'active' => request()->routeIs('projects.*')],
         ['label' => 'Services', 'url' => route('services.index'), 'active' => request()->routeIs('services.*')],
         ['label' => 'Process', 'url' => route('process'), 'active' => request()->routeIs('process')],
+        ['label' => 'Insights', 'url' => route('insights.index'), 'active' => request()->routeIs('insights.*')],
         ['label' => 'About', 'url' => route('about'), 'active' => request()->routeIs('about')],
         ['label' => 'Contact', 'url' => route('contact.show'), 'active' => request()->routeIs('contact.*')],
     ];

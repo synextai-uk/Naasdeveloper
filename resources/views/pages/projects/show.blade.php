@@ -87,3 +87,13 @@
 </section>
 @endif
 @endsection
+
+@push('head')
+@include('partials.schema-breadcrumb', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Projects', 'url' => route('projects.index')],
+        ['name' => $project->title, 'url' => route('projects.show', $project)],
+    ],
+])
+@endpush

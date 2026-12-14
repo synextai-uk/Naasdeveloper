@@ -4,9 +4,11 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InsightController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\ProcessController;
@@ -31,6 +33,8 @@ Route::get('/projects/{project:slug}', [ProjectController::class, 'show'])->name
 Route::get('/villas', [VillaController::class, 'index'])->name('villas.index');
 Route::get('/villas/{villa:slug}', [VillaController::class, 'show'])->name('villas.show');
 Route::get('/process', ProcessController::class)->name('process');
+Route::get('/insights', [InsightController::class, 'index'])->name('insights.index');
+Route::get('/insights/{post:slug}', [InsightController::class, 'show'])->name('insights.show');
 Route::get('/client-portal', PortalController::class)->name('portal');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 Route::post('/contact', [ContactController::class, 'store'])
@@ -48,6 +52,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::resource('projects', AdminProjectController::class)->except(['show']);
+        Route::resource('posts', AdminPostController::class)->except(['show']);
         Route::get('leads', [AdminLeadController::class, 'index'])->name('leads.index');
         Route::get('leads/{lead}', [AdminLeadController::class, 'show'])->name('leads.show');
         Route::patch('leads/{lead}', [AdminLeadController::class, 'update'])->name('leads.update');

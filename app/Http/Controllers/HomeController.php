@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\Project;
 use Illuminate\View\View;
 
@@ -24,8 +25,15 @@ class HomeController extends Controller
                 ->get();
         }
 
+        $insights = Post::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
+
         return view('pages.home', [
             'featured' => $featured,
+            'insights' => $insights,
             'services' => config('naas.services'),
             'steps' => config('naas.process_steps'),
             'commitments' => config('naas.commitments'),

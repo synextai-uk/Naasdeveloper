@@ -85,6 +85,7 @@ jobs:
             $PHP artisan package:discover --ansi
             $PHP artisan migrate --force
             $PHP artisan db:seed --class=Database\\Seeders\\ProjectSeeder --force
+            $PHP artisan db:seed --class=Database\\Seeders\\PostSeeder --force
             $PHP artisan db:seed --class=Database\\Seeders\\AdminUserSeeder --force
             $PHP artisan storage:link || true
             $PHP artisan config:cache

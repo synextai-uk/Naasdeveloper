@@ -34,4 +34,4 @@
 
 ## Next — Phase 3
 
-Insights CMS, production cutover, analytics.
+See [`PHASE_3_STATUS.md`](./PHASE_3_STATUS.md) — Insights CMS, SEO schema, GA4 hooks, handover.

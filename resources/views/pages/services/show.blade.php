@@ -74,3 +74,14 @@
     </div>
 </section>
 @endsection
+
+@push('head')
+@include('partials.schema-breadcrumb', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Services', 'url' => route('services.index')],
+        ['name' => $service['title'], 'url' => route('services.show', $service['slug'])],
+    ],
+])
+@include('partials.schema-faq', ['faqs' => $service['faqs'] ?? []])
+@endpush
