@@ -1,5 +1,6 @@
 @php
     $nav = [
+        ['label' => 'Home', 'url' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Projects', 'url' => route('projects.index'), 'active' => request()->routeIs('projects.*')],
         ['label' => 'Services', 'url' => route('services.index'), 'active' => request()->routeIs('services.*')],
         ['label' => 'Process', 'url' => route('process'), 'active' => request()->routeIs('process')],
@@ -18,16 +19,16 @@
 @endphp
 
 <header class="site-header {{ $isHome ? '' : 'is-scrolled !relative' }}" data-site-header data-home-header="{{ $isHome ? '1' : '0' }}">
-    <div class="container-naas flex h-[78px] items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-            <button type="button" class="menu-toggle flex flex-col gap-1.5 text-white lg:hidden" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+    <div class="container-naas flex h-[84px] items-center justify-between gap-4">
+        <div class="flex items-center gap-4 sm:gap-5">
+            <button type="button" class="menu-toggle flex flex-col justify-center gap-[5px] text-white" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
                 <span class="block h-[2px] w-6 bg-current"></span>
-                <span class="block h-[2px] w-4 bg-current"></span>
+                <span class="block h-[2px] w-[14px] bg-current"></span>
             </button>
-            <a href="{{ route('home') }}" class="header-logo font-ui text-[22px] font-bold lowercase tracking-tight text-white sm:text-[26px]">
+            <a href="{{ route('home') }}" class="header-logo font-ui text-[26px] font-bold lowercase leading-none tracking-tight text-white sm:text-[30px]">
                 naas
             </a>
-            <nav class="ml-8 hidden items-center gap-7 lg:flex" aria-label="Primary">
+            <nav class="ml-8 hidden items-center gap-8 lg:flex" aria-label="Primary">
                 @foreach ($nav as $item)
                     <a href="{{ $item['url'] }}" class="nav-link {{ ! empty($item['active']) ? 'nav-link-active' : '' }}">{{ $item['label'] }}</a>
                 @endforeach
@@ -35,7 +36,7 @@
         </div>
 
         <div class="flex items-center gap-3 sm:gap-5">
-            <a href="tel:+{{ config('naas.whatsapp_e164') }}" class="header-phone hidden text-[13px] font-medium text-white md:inline">{{ config('naas.phone_display') }}</a>
+            <a href="tel:+{{ config('naas.whatsapp_e164') }}" class="header-phone hidden text-[13px] font-medium text-white lg:inline">{{ config('naas.phone_display') }}</a>
             <a href="{{ route('contact.show') }}" class="btn-primary !py-3.5 !text-[12px] sm:!px-5" data-ga-event="cta_contact" data-ga-label="header">
                 Schedule A Tour
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -43,8 +44,8 @@
         </div>
     </div>
 
-    <div id="mobile-nav" class="hidden border-t border-ink/10 bg-white lg:hidden" data-nav-panel>
-        <nav class="container-naas flex flex-col gap-1 py-5" aria-label="Mobile">
+    <div id="mobile-nav" class="hidden border-t border-ink/10 bg-white" data-nav-panel>
+        <nav class="container-naas flex flex-col gap-1 py-5" aria-label="Menu">
             @foreach ($nav as $item)
                 <a href="{{ $item['url'] }}" class="py-3 text-sm font-medium text-ink">{{ $item['label'] }}</a>
             @endforeach

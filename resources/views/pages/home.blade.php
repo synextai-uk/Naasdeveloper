@@ -4,19 +4,23 @@
 @section('meta_description', 'Exclusive residences and turnkey construction in Islamabad — architecture, premium finishing, and lasting craftsmanship by NAAS Developers.')
 
 @section('content')
-{{-- 1. HERO — Doma Home-02 style --}}
+{{-- 1. HERO — Doma Home-02 --}}
 <section class="doma-hero">
-    <div class="doma-hero-bg" style="background-image: url('{{ asset('images/doma/hero-building.jpg') }}')"></div>
-    <div class="doma-hero-overlay"></div>
-    <p class="doma-hero-mark fade-up" aria-hidden="true">naas</p>
+    <div class="doma-hero-bg" style="background-image: url('{{ asset('images/doma/background_01.jpg') }}')"></div>
+    <p class="doma-hero-logo-mark fade-up" aria-hidden="true">naas</p>
+    <img class="doma-hero-building fade-up" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residence">
+    <img class="doma-hero-building-mobile" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residence">
 
-    <div class="container-naas relative z-10 w-full pb-16 pt-36 sm:pb-20 sm:pt-44">
-        <div class="fade-up ml-auto max-w-xl text-right">
-            <h1 class="heading-xl text-white">Exclusive Residences Framed By Craft</h1>
-            <p class="mt-5 inline-flex items-center justify-end gap-2 text-sm text-white/90">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-accent" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+    <div class="doma-hero-copy">
+        <div class="doma-hero-copy-top fade-up">
+            <h1 class="doma-hero-title">Exclusive Residences<br>Framed By Nature</h1>
+            <p class="doma-hero-location">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
                 {{ config('naas.address_lines')[2] ?? 'Top City-1' }}, Islamabad, Pakistan
             </p>
+        </div>
+        <div class="doma-hero-copy-bottom fade-up">
+            <p class="doma-hero-lead">Premium class apartments in a premium location with unmatched amenities.</p>
         </div>
     </div>
 </section>
@@ -24,37 +28,41 @@
 {{-- 2. INTRO + STATS --}}
 <section class="bg-ink text-white">
     <div class="container-naas section-y">
-        <div class="reveal grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            <div>
-                <p class="eyebrow eyebrow-line text-accent">Premium Construction</p>
-                <h2 class="mt-5 heading-md text-white">Premium class homes in a premium location with unmatched finishing.</h2>
-                <p class="mt-4 text-[15px] leading-relaxed text-white/70">Thoughtfully designed residences combining modern architecture, refined materials, and contemporary comfort.</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_intro">Schedule A Tour</a>
-                    <a href="{{ route('projects.index') }}" class="btn-secondary" data-ga-event="cta_projects" data-ga-label="home_intro">View Projects</a>
+        <div class="reveal max-w-[540px]">
+            <h2 class="heading-md text-white">Thoughtfully designed apartments combining modern architecture, green spaces, and contemporary comfort.</h2>
+        </div>
+        <div class="reveal mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-16">
+            <div class="stat-block">
+                <div class="stat-top">
+                    <span class="stat-prefix">from</span>
+                    <span class="stat-value"><span data-counter="1240" data-counter-format="comma">0</span></span>
+                    <span class="stat-suffix">sq ft</span>
                 </div>
+                <p class="stat-label">Property Size</p>
             </div>
-            <div class="grid grid-cols-2 gap-8">
-                <div class="stat-block">
-                    <p class="text-sm text-white/60">from</p>
-                    <p class="stat-value"><span data-counter="12">0</span></p>
-                    <p class="stat-label">Selected Works</p>
+            <div class="stat-block">
+                <div class="stat-top">
+                    <span class="stat-prefix">from</span>
+                    <span class="stat-value"><span data-counter="10.2" data-counter-format="decimal">0</span></span>
+                    <span class="stat-suffix">sq ft</span>
                 </div>
-                <div class="stat-block">
-                    <p class="text-sm text-white/60">from</p>
-                    <p class="stat-value"><span data-counter="8">0</span></p>
-                    <p class="stat-label">Process Stages</p>
+                <p class="stat-label">Ceiling Height</p>
+            </div>
+            <div class="stat-block">
+                <div class="stat-top">
+                    <span class="stat-prefix">from</span>
+                    <span class="stat-value"><span data-counter="260" data-counter-format="comma">0</span></span>
+                    <span class="stat-suffix">sq ft</span>
                 </div>
-                <div class="stat-block">
-                    <p class="text-sm text-white/60">up to</p>
-                    <p class="stat-value"><span data-counter="4">0</span></p>
-                    <p class="stat-label">Kanal Estates</p>
+                <p class="stat-label">Area of Terraces</p>
+            </div>
+            <div class="stat-block">
+                <div class="stat-top">
+                    <span class="stat-prefix">from</span>
+                    <span class="stat-value"><span data-counter="480" data-counter-format="comma">0</span></span>
+                    <span class="stat-suffix">sq ft</span>
                 </div>
-                <div class="stat-block">
-                    <p class="text-sm text-white/60">across</p>
-                    <p class="stat-value"><span data-counter="6">0</span></p>
-                    <p class="stat-label">Islamabad Societies</p>
-                </div>
+                <p class="stat-label">Area of Private Gardens</p>
             </div>
         </div>
     </div>
@@ -63,49 +71,54 @@
 {{-- 3. PLACES TO CALL HOME + AGENT --}}
 <section class="bg-ink text-white">
     <div class="container-naas pb-16 lg:pb-24">
-        <div class="reveal grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+        <div class="reveal grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div>
-                <p class="eyebrow eyebrow-line">Residential &amp; Commercial</p>
+                <p class="eyebrow eyebrow-line">Residential Apartments</p>
                 <h2 class="mt-5 heading-lg text-white">Creating exceptional places to call home</h2>
-                <p class="mt-5 text-[15px] leading-relaxed text-white/70">A refined combination of structure, surface, and finish creates buildings designed for longevity, comfort, and visual consistency.</p>
-                <a href="{{ route('about') }}" class="btn-text mt-8">Learn more <span aria-hidden="true">→</span></a>
+                <p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">A refined combination of structure, surface, and finish creates a building designed for longevity, comfort, and visual consistency.</p>
+                <a href="{{ route('about') }}" class="btn-text mt-8" aria-label="Learn more">
+                    <span class="sr-only">Learn more</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 12" fill="none" class="h-3 w-10 text-accent" aria-hidden="true"><path d="M0 6h38M32 1l7 5-7 5" stroke="currentColor" stroke-width="1.5"/></svg>
+                </a>
 
-                <div class="agent-card mt-12 !bg-white/5">
-                    <img src="{{ asset('images/doma/agent.jpg') }}" alt="{{ config('naas.ceo.name') }}" class="h-24 w-24 object-cover" loading="lazy">
+                <div class="agent-card mt-12">
+                    <img src="{{ asset('images/doma/agent.jpg') }}" alt="{{ config('naas.ceo.name') }}" class="agent-photo" width="90" height="110" loading="lazy">
                     <div>
-                        <p class="font-display text-xl text-white">{{ config('naas.ceo.name') }}</p>
+                        <p class="font-display text-[22px] text-ink">{{ config('naas.ceo.name') }}</p>
                         <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{{ config('naas.ceo.title') }}</p>
-                        <p class="mt-3 text-sm text-white/70">
+                        <p class="mt-3 text-sm text-ink/70">
                             <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
-                            · <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a>
+                        </p>
+                        <p class="mt-1 text-sm text-ink/70">
+                            <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a>
                         </p>
                     </div>
                 </div>
             </div>
-            <div class="reveal relative min-h-[420px] overflow-hidden">
-                <img src="{{ asset('images/doma/residence.jpg') }}" alt="NAAS residence" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+            <div class="reveal relative min-h-[480px] overflow-hidden lg:min-h-[560px]">
+                <img src="{{ asset('images/doma/places_img.jpg') }}" alt="NAAS residence" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
             </div>
         </div>
     </div>
 </section>
 
-{{-- 4. ROOM TABS + IMAGE --}}
+{{-- 4. ROOM TABS --}}
 <section class="section-y bg-cream" data-room-tabs>
     <div class="container-naas">
-        <div class="reveal flex flex-wrap gap-6 border-b border-ink/10 pb-1">
-            @foreach (['Living Room', 'Bedroom', 'Bathroom', 'Kitchen', 'Exterior'] as $i => $room)
+        <div class="reveal flex flex-wrap gap-6 border-b border-ink/10 pb-1 sm:gap-8">
+            @foreach (['Living Room', 'Bedroom', 'Bathroom', 'Kitchen', 'Balcony'] as $i => $room)
                 <button type="button" class="room-tab {{ $i === 0 ? 'is-active' : '' }}" data-room-tab="{{ $i }}">{{ $room }}</button>
             @endforeach
         </div>
-        <div class="reveal mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div class="relative min-h-[360px] overflow-hidden bg-ink">
+        <div class="reveal mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div class="relative aspect-[16/10] overflow-hidden bg-ink sm:min-h-[360px]">
                 @php
                     $roomImages = [
-                        asset('images/doma/living.jpg'),
-                        asset('images/doma/interior-dark.jpg'),
-                        asset('images/doma/kitchen.jpg'),
-                        asset('images/doma/kitchen.jpg'),
-                        asset('images/doma/villa.jpg'),
+                        asset('images/doma/tab_1.jpg'),
+                        asset('images/doma/tab_4.jpg'),
+                        asset('images/doma/tab_bath.jpg'),
+                        asset('images/doma/tab_kitchen.jpg'),
+                        asset('images/doma/tab_balcony.jpg'),
                     ];
                 @endphp
                 @foreach ($roomImages as $i => $src)
@@ -114,11 +127,11 @@
             </div>
             <div>
                 <p class="eyebrow eyebrow-line">Refined Details</p>
-                <h3 class="mt-4 heading-md text-ink" data-room-title>Premium Glazing &amp; Light</h3>
-                <p class="mt-4 prose-naas !text-ink/70" data-room-copy>High-performance finishes improve comfort and natural illumination across living spaces shaped by NAAS.</p>
+                <h3 class="mt-4 heading-md text-ink" data-room-title>Premium Glazing</h3>
+                <p class="mt-4 max-w-md text-[15px] leading-relaxed text-ink/70" data-room-copy>High-performance glass improves efficiency and natural illumination.</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('services.show', 'interior-finishing') }}" class="btn-ink">Interior &amp; Finishing</a>
-                    <a href="{{ route('contact.show') }}" class="btn-ghost">Discuss finishes</a>
+                    <a href="{{ route('contact.show') }}" class="btn-ink">Schedule A Tour</a>
+                    <a href="{{ route('services.show', 'interior-finishing') }}" class="btn-ghost">Download</a>
                 </div>
             </div>
         </div>
@@ -126,20 +139,38 @@
 </section>
 
 {{-- 5. MATERIAL INTEGRITY --}}
-<section class="section-y bg-cream">
-    <div class="container-naas">
-        <div class="reveal max-w-2xl">
-            <p class="eyebrow eyebrow-line">Craft &amp; Performance</p>
-            <h2 class="mt-4 heading-lg text-ink">A building shaped by material integrity</h2>
-            <p class="mt-5 prose-naas !text-ink/70">A refined combination of structure, surface, and finish creates a home designed for longevity, comfort, and visual consistency.</p>
+<section class="overflow-hidden bg-cream">
+    <div class="container-naas section-y">
+        <div class="reveal grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div class="integrity-panel" style="background-image: linear-gradient(160deg, rgba(16, 50, 45, 0.72), rgba(16, 50, 45, 0.5)), url('{{ asset('images/doma/places_img.jpg') }}')">
+                <div class="integrity-stats">
+                    <div class="text-center">
+                        <p class="font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-white"><span data-counter="65">0</span>%</p>
+                        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">Noise Reduction</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-white"><span data-counter="30">0</span>%</p>
+                        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">Better Insulation</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-white"><span data-counter="75">0</span>%</p>
+                        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">More Daylight</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p class="eyebrow eyebrow-line">Building Design</p>
+                <h2 class="mt-4 heading-lg text-ink">A building shaped by material integrity</h2>
+                <p class="mt-5 max-w-md text-[15px] leading-relaxed text-ink/70">A refined combination of structure, surface, and finish creates a building designed for longevity, comfort, and visual consistency.</p>
+            </div>
         </div>
 
-        <div class="reveal mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             @foreach ([
                 ['title' => 'Acoustic Comfort', 'body' => 'Advanced sound insulation helps reduce outside noise and enhance everyday comfort and privacy.'],
-                ['title' => 'Sustainable Materials', 'body' => 'Responsibly selected materials chosen for durability, efficiency, and lasting performance.'],
+                ['title' => 'Sustainable Materials', 'body' => 'Responsibly sourced materials selected for durability, efficiency, and environmental performance.'],
                 ['title' => 'Smart Home Ready', 'body' => 'Ready for the integration of advanced security, comfort, and energy management systems.'],
-                ['title' => 'Energy Efficient Build', 'body' => 'High-performance building systems designed to reduce energy consumption and operating costs.'],
+                ['title' => 'Energy Efficient Construction', 'body' => 'High-performance building systems designed to reduce energy consumption and operating costs.'],
             ] as $item)
                 <div>
                     <h3 class="text-[12px] font-bold uppercase tracking-[0.16em] text-ink">{{ $item['title'] }}</h3>
@@ -147,112 +178,171 @@
                 </div>
             @endforeach
         </div>
-
-        <div class="reveal mt-14 grid grid-cols-2 gap-8 border-t border-ink/10 pt-10 md:grid-cols-3">
-            <div class="stat-block stat-block-dark">
-                <p class="stat-value text-ink"><span data-counter="40">0</span>%</p>
-                <p class="stat-label">Noise Reduction Focus</p>
-            </div>
-            <div class="stat-block stat-block-dark">
-                <p class="stat-value text-ink"><span data-counter="35">0</span>%</p>
-                <p class="stat-label">Better Insulation Path</p>
-            </div>
-            <div class="stat-block stat-block-dark col-span-2 md:col-span-1">
-                <p class="stat-value text-ink"><span data-counter="100">0</span>%</p>
-                <p class="stat-label">Dedicated Supervision</p>
-            </div>
-        </div>
     </div>
 </section>
 
 {{-- 6. PROPERTY TYPE BANNERS --}}
 @foreach ([
-    ['label' => 'Designer Villas', 'img' => 'villa.jpg', 'area' => 'Ready-made & custom villas', 'price' => 'Enquire for availability', 'cta' => route('contact.show', ['type' => 'villa'])],
-    ['label' => 'Custom Residences', 'img' => 'interior-dark.jpg', 'area' => '1–4 Kanal turnkey homes', 'price' => 'Planned around your lifestyle', 'cta' => route('contact.show', ['type' => 'custom'])],
-    ['label' => 'Commercial Works', 'img' => 'living.jpg', 'area' => 'Towers, arcades & hubs', 'price' => 'Discuss a commercial brief', 'cta' => route('contact.show', ['type' => 'commercial'])],
+    ['label' => 'Duplexes', 'img' => 'banner_1.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'villa'])],
+    ['label' => 'Apartments', 'img' => 'banner_2.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'custom'])],
+    ['label' => 'Penthouses', 'img' => 'banner_3.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'commercial'])],
 ] as $type)
 <section class="type-banner">
-    <img src="{{ asset('images/doma/'.$type['img']) }}" alt="{{ $type['label'] }}" loading="lazy">
-    <div class="absolute inset-0 bg-ink/45"></div>
+    <div class="type-banner-bg" style="background-image: url('{{ asset('images/doma/'.$type['img']) }}')"></div>
+    <div class="type-banner-overlay"></div>
     <div class="type-banner-content reveal">
-        <h2 class="font-ui text-[clamp(2rem,6vw,4rem)] font-bold uppercase tracking-[0.08em] text-white">{{ $type['label'] }}</h2>
-        <p class="mt-4 text-sm text-white/85">{{ $type['area'] }}</p>
-        <p class="mt-2 font-display text-2xl text-white">{{ $type['price'] }}</p>
-        <a href="{{ $type['cta'] }}" class="btn-primary mt-8">Check Availability</a>
+        <h2 class="type-banner-title">{{ $type['label'] }}</h2>
+        <div class="mt-8 flex flex-wrap items-end justify-center gap-10 text-left sm:gap-16">
+            <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Area of apartments</p>
+                <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['area'] }}</p>
+            </div>
+            <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Starting from</p>
+                <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['price'] }}</p>
+            </div>
+        </div>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+            <a href="{{ route('projects.index') }}" class="btn-secondary">Download</a>
+            <a href="{{ $type['cta'] }}" class="btn-primary">Availability</a>
+        </div>
     </div>
 </section>
 @endforeach
 
 {{-- 7. FEATURED RESIDENCES --}}
-<section class="section-y bg-white">
+<section class="section-y bg-ink text-white">
     <div class="container-naas">
-        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 class="heading-md max-w-xl text-ink">Explore our latest vision of modern residential living</h2>
-            <a href="{{ route('projects.index') }}" class="btn-text">All projects <span aria-hidden="true">→</span></a>
+        <div class="reveal">
+            <h2 class="heading-md max-w-xl text-white">Explore our latest vision of modern residential living</h2>
         </div>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-            @foreach ($featured as $i => $project)
-                <a href="{{ route('projects.show', $project) }}" class="group reveal block" data-ga-event="select_project" data-ga-label="{{ $project->slug }}">
-                    <div class="relative aspect-[4/5] overflow-hidden bg-ink">
-                        @if ($project->coverUrl())
-                            <img src="{{ $project->coverUrl() }}" alt="{{ $project->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                        @else
-                            <img src="{{ asset('images/doma/'.(['residence.jpg','villa.jpg','living.jpg'][$i % 3])) }}" alt="{{ $project->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                        @endif
-                    </div>
-                    <h3 class="mt-5 font-display text-2xl text-ink">{{ $project->title }}</h3>
-                    <p class="mt-2 text-sm text-muted">{{ $project->metaLine() }}</p>
-                    <p class="mt-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">View case study</p>
-                </a>
+        <div class="mt-12 grid gap-8 md:grid-cols-3">
+            @php
+                $fallbackProjects = [
+                    ['title' => 'The Vista', 'beds' => '1', 'baths' => '1', 'sqft' => '1,920', 'img' => 'floor_1.jpg', 'tag' => '1 Bedroom'],
+                    ['title' => 'The Horizon', 'beds' => '2', 'baths' => '2', 'sqft' => '1,920', 'img' => 'floor_2.jpg', 'tag' => '2 Bedroom'],
+                    ['title' => 'The Panorama', 'beds' => '3', 'baths' => '2.5', 'sqft' => '1,920', 'img' => 'floor_3.jpg', 'tag' => '3 Bedroom'],
+                ];
+            @endphp
+            @foreach ($fallbackProjects as $i => $card)
+                @php $project = $featured[$i] ?? null; @endphp
+                <article class="featured-card reveal">
+                    <a href="{{ $project ? route('projects.show', $project) : route('projects.index') }}" class="group block" data-ga-event="select_project" data-ga-label="{{ $project->slug ?? $card['title'] }}">
+                        <div class="relative aspect-square overflow-hidden bg-ink-soft">
+                            <img
+                                src="{{ $project && $project->coverUrl() ? $project->coverUrl() : asset('images/doma/'.$card['img']) }}"
+                                alt="{{ $project->title ?? $card['title'] }}"
+                                class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                                loading="lazy"
+                            >
+                        </div>
+                        <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{{ $card['tag'] }}</p>
+                        <h3 class="mt-2 font-display text-[28px] text-white">{{ $project->title ?? $card['title'] }}</h3>
+                        <p class="mt-2 text-sm text-white/70">Starting from $425,000</p>
+                        <p class="mt-4 flex flex-wrap gap-4 text-sm text-white/60">
+                            <span>{{ $card['sqft'] }} sqft</span>
+                            <span>{{ $card['beds'] }} bds</span>
+                            <span>{{ $card['baths'] }} ba</span>
+                        </p>
+                        <span class="btn-text mt-5 !normal-case tracking-normal">Check Availability <span aria-hidden="true">→</span></span>
+                    </a>
+                </article>
             @endforeach
         </div>
     </div>
 </section>
 
-{{-- 8. AMENITIES / LIFESTYLE --}}
-<section class="bg-white pb-4">
+{{-- 8. AMENITIES --}}
+<section class="bg-ink pb-4 pt-4">
     <div class="container-naas grid gap-4 md:grid-cols-2">
         @foreach ([
-            ['title' => 'Social Spaces', 'sub' => 'Residents Lounge', 'img' => 'amenity.jpg'],
-            ['title' => 'Skyline Leisure', 'sub' => 'Rooftop Presence', 'img' => 'pool.jpg'],
-            ['title' => 'Active Living', 'sub' => 'Wellness Focus', 'img' => 'garden.jpg'],
-            ['title' => 'Open Green Spaces', 'sub' => 'Landscaped Gardens', 'img' => 'residence.jpg'],
+            ['title' => 'Social Spaces', 'sub' => 'Residents Lounge', 'img' => 'amenity_1.jpg'],
+            ['title' => 'Skyline Leisure', 'sub' => 'Rooftop Infinity Pool', 'img' => 'amenity_2.jpg'],
+            ['title' => 'Active Living', 'sub' => 'Fitness Club', 'img' => 'amenity_3.jpg'],
+            ['title' => 'Open Green Spaces', 'sub' => 'Landscaped Central Gardens', 'img' => 'amenity_4.jpg'],
         ] as $amenity)
             <article class="amenity-tile reveal">
                 <img src="{{ asset('images/doma/'.$amenity['img']) }}" alt="{{ $amenity['title'] }}" loading="lazy">
                 <div class="amenity-tile-label">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{{ $amenity['title'] }}</p>
-                    <h3 class="mt-2 font-display text-3xl text-white">{{ $amenity['sub'] }}</h3>
+                    <h3 class="mt-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] text-white">{{ $amenity['sub'] }}</h3>
                 </div>
             </article>
         @endforeach
     </div>
 </section>
 
-{{-- 9. PROCESS STEPS --}}
-<section class="section-y bg-cream">
-    <div class="container-naas">
-        <div class="reveal max-w-2xl">
-            <p class="eyebrow eyebrow-line">From Vision to Home</p>
-            <h2 class="mt-4 heading-lg text-ink">Expert guidance from first enquiry to handover</h2>
+{{-- 9. LOCATION / MAP --}}
+<section class="doma-map">
+    <div class="doma-map-bg" style="background-image: url('{{ asset('images/doma/map_bg.jpg') }}')"></div>
+    <div class="container-naas relative z-10 py-16 lg:py-20">
+        <div class="reveal grid gap-6 sm:grid-cols-3">
+            <div class="map-stat">
+                <p class="font-display text-4xl text-white"><span data-counter="10">0</span></p>
+                <p class="mt-2 text-sm text-white/80">minute walk</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Central Community Park</p>
+            </div>
+            <div class="map-stat">
+                <p class="font-display text-4xl text-white"><span data-counter="5">0</span></p>
+                <p class="mt-2 text-sm text-white/80">minute walk</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Children's Playground</p>
+            </div>
+            <div class="map-stat">
+                <p class="font-display text-4xl text-white"><span data-counter="15">0</span></p>
+                <p class="mt-2 text-sm text-white/80">minute drive</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Islamabad Hub</p>
+            </div>
         </div>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
+    </div>
+</section>
+
+{{-- 10. PROCESS STEPS --}}
+<section class="section-y bg-cream">
+    <div class="container-narrow text-center">
+        <div class="reveal">
+            <h2 class="heading-lg text-ink">Expert guidance and support from first inquiry to your new home</h2>
+        </div>
+    </div>
+    <div class="container-naas mt-14">
+        <div class="grid gap-6 md:grid-cols-3">
             @foreach ([
-                ['step' => '01', 'title' => 'Discover', 'body' => 'Explore available directions — villa inventory or custom turnkey — and find the path that matches your lifestyle.'],
-                ['step' => '02', 'title' => 'Plan & Build', 'body' => 'Architecture, scope, and construction under dedicated supervision with transparent milestones in the Client Portal.'],
-                ['step' => '03', 'title' => 'Handover', 'body' => 'Finishing, inspection, and keys — delivered to the standard we promised, with clarity at every stage.'],
+                ['step' => '01', 'title' => 'Discover', 'body' => 'Explore available residences, compare floor plans, and find the home that matches your lifestyle and aspirations.'],
+                ['step' => '02', 'title' => 'Reserve', 'body' => 'Secure your preferred residence with transparent milestones and dedicated guidance through every decision.'],
+                ['step' => '03', 'title' => 'Move In', 'body' => 'Finishing, inspection, and keys — delivered to the standard we promised, with clarity at every stage.'],
             ] as $step)
-                <article class="step-card reveal">
+                <article class="step-card reveal text-left">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Step {{ $step['step'] }}</p>
-                    <h3 class="mt-4 font-display text-2xl text-ink">{{ $step['title'] }}</h3>
+                    <h3 class="mt-4 font-display text-[28px] text-ink">{{ $step['title'] }}</h3>
                     <p class="mt-3 text-sm leading-relaxed text-muted">{{ $step['body'] }}</p>
                 </article>
             @endforeach
         </div>
-        <div class="reveal mt-10 flex flex-wrap gap-3">
-            <a href="{{ route('contact.show') }}" class="btn-primary">Schedule a Tour</a>
-            <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to request a callback.') }}" class="btn-ghost" target="_blank" rel="noopener noreferrer">Request a Callback</a>
+    </div>
+</section>
+
+{{-- 11. CTA BAND --}}
+<section class="doma-cta">
+    <div class="doma-cta-bg" style="background-image: url('{{ asset('images/doma/cta_bg.jpg') }}')"></div>
+    <div class="doma-cta-overlay"></div>
+    <div class="container-narrow relative z-10 py-20 text-center lg:py-24">
+        <div class="reveal">
+            <h2 class="heading-lg text-white">Find the perfect apartment for your lifestyle</h2>
+            <div class="mt-10 flex flex-wrap justify-center gap-3">
+                <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_cta">Schedule A Tour</a>
+                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to request a callback.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">Request A Callback</a>
+            </div>
         </div>
+    </div>
+</section>
+
+{{-- 12. IMAGE GRID --}}
+<section class="bg-cream">
+    <div class="image-grid">
+        @foreach (['grid_1.jpg','grid_2.jpg','grid_3.jpg','grid_4.jpg','grid_5.jpg'] as $img)
+            <div class="image-grid-item">
+                <img src="{{ asset('images/doma/'.$img) }}" alt="" loading="lazy">
+            </div>
+        @endforeach
     </div>
 </section>
 @endsection

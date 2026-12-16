@@ -1,11 +1,13 @@
 <footer class="bg-ink text-white">
-    <div class="container-naas section-y grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+    <div class="container-naas section-y grid gap-12 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16">
         <div>
-            <h2 class="heading-lg text-white">Find the perfect home for your lifestyle</h2>
-            <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">We create thoughtfully designed residential and commercial places that combine contemporary architecture, lasting quality, and exceptional places to call home.</p>
+            <a href="{{ route('home') }}" class="font-ui text-[28px] font-bold lowercase tracking-tight text-white">naas</a>
+            <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">We create thoughtfully designed residential and commercial places that combine contemporary architecture, lasting quality, and exceptional places to call home.</p>
             <div class="mt-8 space-y-2 text-sm text-white/80">
-                <p><a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
-                    · <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a></p>
+                <p>
+                    <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
+                    · <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a>
+                </p>
                 <p class="max-w-sm text-white/60">{{ config('naas.address') }}</p>
             </div>
             <ul class="mt-10 flex flex-wrap gap-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
@@ -13,6 +15,7 @@
                 <li><a class="hover:text-accent" href="{{ route('projects.index') }}">Projects</a></li>
                 <li><a class="hover:text-accent" href="{{ route('services.index') }}">Services</a></li>
                 <li><a class="hover:text-accent" href="{{ route('process') }}">Process</a></li>
+                <li><a class="hover:text-accent" href="{{ route('contact.show') }}">Contact</a></li>
             </ul>
         </div>
 

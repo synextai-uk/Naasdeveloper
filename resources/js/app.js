@@ -9,15 +9,26 @@ function trackEvent(name, params = {}) {
     }
 }
 
+function formatCounter(value, format) {
+    if (format === 'decimal') {
+        return value.toFixed(1);
+    }
+    if (format === 'comma') {
+        return Math.round(value).toLocaleString('en-US');
+    }
+    return Math.round(value).toString();
+}
+
 function animateCounter(el) {
     const target = Number(el.getAttribute('data-counter') || 0);
+    const format = el.getAttribute('data-counter-format') || 'int';
     const duration = 1400;
     const start = performance.now();
 
     const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(target * eased).toString();
+        el.textContent = formatCounter(target * eased, format);
         if (progress < 1) requestAnimationFrame(tick);
     };
 
@@ -75,7 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reduceMotion) {
         reveals.forEach((el) => el.classList.add('is-visible'));
         document.querySelectorAll('[data-counter]').forEach((el) => {
-            el.textContent = el.getAttribute('data-counter') || '0';
+            const target = Number(el.getAttribute('data-counter') || 0);
+            const format = el.getAttribute('data-counter-format') || 'int';
+            el.textContent = formatCounter(target, format);
         });
     } else if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -101,18 +114,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const roomRoot = document.querySelector('[data-room-tabs]');
     if (roomRoot) {
         const titles = [
-            'Premium Glazing & Light',
-            'Quiet Bedroom Suites',
-            'Spa-Inspired Bathrooms',
-            'Kitchens Built Around Ritual',
-            'Exterior Presence',
+            'Premium Glazing',
+            'Warm Timber Finishes',
+            'Premium Materials',
+            'Chef-Ready Kitchens',
+            'Open Balcony Living',
         ];
         const copies = [
-            'High-performance finishes improve comfort and natural illumination across living spaces shaped by NAAS.',
-            'Private suites planned for rest, storage, and calm circulation away from guest areas.',
-            'Bathrooms detailed with durable materials and considered lighting for daily ease.',
-            'Layouts and joinery that follow how you cook, host, and move through the home.',
-            'Elevations and outdoor edges finished for permanence in Islamabad’s light and climate.',
+            'High-performance glass improves efficiency and natural illumination.',
+            'Natural materials bring depth, warmth, and sophistication to the home.',
+            'Natural stone, wood, and refined finishes create lasting elegance.',
+            'Layouts and joinery shaped around cooking, hosting, and daily ritual.',
+            'Outdoor edges finished for permanence in Islamabad’s light and climate.',
         ];
 
         roomRoot.querySelectorAll('[data-room-tab]').forEach((tab) => {
