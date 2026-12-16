@@ -127,6 +127,10 @@
         @apply absolute inset-x-0 top-0 z-50 transition duration-300;
     }
 
+    .site-header[data-home-header='1'] {
+        background: rgba(16, 50, 45, 0.28);
+    }
+
     .site-header.is-scrolled {
         @apply fixed bg-white/95 shadow-[0_1px_0_rgba(16,50,45,0.08)] backdrop-blur-md;
     }
@@ -183,7 +187,7 @@
 
     @media (min-width: 1024px) {
         .doma-hero {
-            min-height: min(1827px, 160vh);
+            min-height: 1505px;
         }
     }
 
@@ -192,8 +196,11 @@
     }
 
     .doma-hero-logo-mark {
-        @apply pointer-events-none absolute left-[4%] top-[9%] z-[1] select-none font-ui text-[clamp(4.5rem,14vw,9.5rem)] font-bold lowercase leading-none tracking-[-0.055em] text-white;
-        width: min(72vw, 1064px);
+        @apply pointer-events-none absolute left-[12.5%] top-[160px] z-[1] hidden h-auto w-[min(74vw,1064px)] max-w-none lg:block;
+    }
+
+    .doma-hero-logo-mark-mobile {
+        @apply pointer-events-none absolute left-5 top-28 z-[1] select-none font-ui text-[clamp(4rem,18vw,7rem)] font-bold lowercase leading-none tracking-[-0.05em] text-white lg:hidden;
     }
 
     .doma-hero-building {
@@ -205,28 +212,32 @@
     }
 
     .doma-hero-copy {
-        @apply relative z-10 mx-auto flex w-full max-w-[1300px] flex-col justify-between px-5 pb-12 pt-28 sm:px-8 lg:min-h-[min(1827px,160vh)] lg:px-10 lg:pb-20 lg:pt-40;
+        @apply relative z-10 mx-auto flex w-full max-w-[1300px] flex-col justify-between px-5 pb-12 pt-28 sm:px-8 lg:min-h-[1505px] lg:px-10 lg:pb-16 lg:pt-[112px];
         min-height: 100svh;
     }
 
     .doma-hero-copy-top {
-        @apply ml-auto w-full max-w-[520px] pt-6 text-right lg:pt-10;
+        @apply ml-auto w-full max-w-[630px] pt-[clamp(2rem,18vh,280px)] text-right;
     }
 
     .doma-hero-title {
-        @apply font-display text-[clamp(1.85rem,3.2vw,2.5rem)] font-normal leading-[1.18] text-white;
+        @apply font-display text-[clamp(2rem,3.6vw,52px)] font-normal leading-[1.175] tracking-[-1px] text-white;
     }
 
     .doma-hero-location {
-        @apply mt-5 inline-flex items-center justify-end gap-2 text-[13px] text-white;
+        @apply mt-5 inline-flex items-center justify-end gap-2 text-base text-white;
     }
 
     .doma-hero-copy-bottom {
-        @apply relative z-10 mt-auto max-w-[340px] pb-4 pt-24 lg:pb-8 lg:pt-0;
+        @apply relative z-10 mt-auto max-w-[368px] pb-8 pt-16 lg:pb-12 lg:pt-0;
     }
 
     .doma-hero-lead {
-        @apply font-ui text-[clamp(1.1rem,2vw,1.5rem)] font-normal leading-snug text-white;
+        @apply font-ui text-[clamp(1.25rem,2.2vw,32px)] font-normal leading-[1.3] text-white;
+    }
+
+    .doma-thought-title {
+        @apply font-display text-[clamp(1.35rem,2.2vw,32px)] font-normal leading-snug text-white;
     }
 
     /* —— Stats —— */
@@ -243,7 +254,7 @@
     }
 
     .stat-value {
-        @apply font-display text-[clamp(2.4rem,5vw,3.75rem)] leading-none text-white;
+        @apply font-ui text-[clamp(2.5rem,5vw,72px)] font-medium leading-none text-white;
     }
 
     .stat-suffix {
@@ -268,16 +279,44 @@
     }
 
     .agent-photo {
-        @apply h-[110px] w-[90px] shrink-0 object-cover;
+        @apply h-[127px] w-[90px] shrink-0 object-cover;
     }
 
     /* —— Room tabs —— */
+    .doma-room-tabs {
+        @apply relative isolate min-h-[801px] overflow-hidden text-white;
+    }
+
+    .doma-room-media {
+        @apply absolute inset-0 -z-10;
+    }
+
+    .doma-room-img {
+        @apply absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500;
+    }
+
+    .doma-room-img.is-active {
+        @apply opacity-100;
+    }
+
+    .doma-room-shade {
+        @apply absolute inset-0 bg-ink/45;
+    }
+
     .room-tab {
         @apply cursor-pointer border-b-2 border-transparent px-1 pb-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/45 transition;
     }
 
     .room-tab.is-active {
         @apply border-accent text-ink;
+    }
+
+    .room-tab-light {
+        @apply text-white/55;
+    }
+
+    .room-tab-light.is-active {
+        @apply border-accent text-white;
     }
 
     /* —— Material integrity panel —— */
@@ -289,46 +328,92 @@
         @apply relative z-10 grid h-full min-h-[320px] grid-cols-3 items-center gap-4 px-4 py-12 sm:px-8;
     }
 
-    /* —— Type banners —— */
-    .type-banner {
-        @apply relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-ink text-white;
+    /* —— Sliding property cards —— */
+    .sliding-cards {
+        @apply flex h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink;
     }
 
-    .type-banner-bg {
-        @apply absolute inset-0 bg-cover bg-center transition duration-[1.2s] ease-out;
+    .sliding-card {
+        @apply relative flex h-full min-w-0 flex-col justify-end overflow-hidden bg-cover bg-center text-white transition-[flex-grow] duration-500 ease-out;
+        flex: 0.18 1 0;
     }
 
-    .type-banner:hover .type-banner-bg {
-        transform: scale(1.04);
+    .sliding-card.is-active {
+        flex: 1.2 1 0;
     }
 
-    .type-banner-overlay {
-        @apply absolute inset-0 bg-ink/40;
+    .sliding-card::before {
+        content: '';
+        @apply absolute inset-0 bg-ink/45 transition duration-500;
     }
 
-    .type-banner-content {
-        @apply relative z-10 mx-auto max-w-3xl px-6 text-center;
+    .sliding-card.is-active::before {
+        @apply bg-ink/35;
     }
 
-    .type-banner-title {
-        @apply font-ui text-[clamp(2.5rem,8vw,5.5rem)] font-bold uppercase tracking-[0.06em] text-white;
+    .sliding-card-title {
+        @apply relative z-10 w-full px-4 py-5 text-left font-ui text-[15px] font-semibold uppercase tracking-[0.14em] text-white sm:text-2xl;
+        writing-mode: horizontal-tb;
     }
 
-    /* —— Amenities —— */
-    .amenity-tile {
-        @apply relative min-h-[340px] overflow-hidden bg-ink text-white sm:min-h-[480px];
+    .sliding-card:not(.is-active) .sliding-card-title {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        @apply py-8 text-center;
     }
 
-    .amenity-tile img {
-        @apply absolute inset-0 h-full w-full object-cover transition duration-700;
+    .sliding-card-body {
+        @apply relative z-10 px-6 pb-10 opacity-0 transition duration-300 sm:px-10;
+        pointer-events: none;
     }
 
-    .amenity-tile:hover img {
-        transform: scale(1.05);
+    .sliding-card.is-active .sliding-card-body {
+        @apply opacity-100;
+        pointer-events: auto;
     }
 
-    .amenity-tile-label {
-        @apply absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-8 pt-24;
+    .sliding-card-meta {
+        @apply flex flex-wrap gap-10 sm:gap-16;
+    }
+
+    @media (max-width: 767px) {
+        .sliding-cards {
+            @apply h-auto min-h-0 flex-col;
+        }
+
+        .sliding-card {
+            flex: none !important;
+            @apply min-h-[280px];
+        }
+
+        .sliding-card.is-active {
+            @apply min-h-[70svh];
+        }
+
+        .sliding-card:not(.is-active) .sliding-card-title {
+            writing-mode: horizontal-tb;
+            transform: none;
+            @apply py-5 text-left;
+        }
+
+        .sliding-card-body {
+            @apply opacity-100;
+            pointer-events: auto;
+        }
+    }
+
+    /* —— Amenities moving cards —— */
+    .moving-card {
+        @apply relative flex min-h-[100svh] items-end bg-cover bg-center text-white;
+    }
+
+    .moving-card-label {
+        @apply relative z-10 w-full bg-gradient-to-t from-black/70 via-black/30 to-transparent px-6 pb-12 pt-28 sm:px-10 lg:px-14;
+    }
+
+    .moving-card::before {
+        content: '';
+        @apply absolute inset-0 bg-ink/20;
     }
 
     /* —— Map —— */
@@ -368,21 +453,23 @@
         @apply absolute inset-0 -z-10 bg-ink/60;
     }
 
-    /* —— Image grid —— */
-    .image-grid {
-        @apply grid grid-cols-2 md:grid-cols-5;
+    /* —— Image stack (reference large scrolling images) —— */
+    .image-stack {
+        @apply flex flex-col;
     }
 
-    .image-grid-item {
-        @apply relative aspect-[4/5] overflow-hidden bg-ink;
+    .image-stack-item {
+        @apply relative overflow-hidden bg-ink;
+        min-height: min(640px, 70vw);
     }
 
-    .image-grid-item img {
+    .image-stack-item img {
         @apply h-full w-full object-cover transition duration-700;
+        min-height: min(640px, 70vw);
     }
 
-    .image-grid-item:hover img {
-        transform: scale(1.06);
+    .image-stack-item:hover img {
+        transform: scale(1.03);
     }
 
     .reveal {

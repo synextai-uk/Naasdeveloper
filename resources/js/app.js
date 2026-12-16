@@ -134,13 +134,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 roomRoot.querySelectorAll('[data-room-tab]').forEach((t) => t.classList.remove('is-active'));
                 tab.classList.add('is-active');
                 roomRoot.querySelectorAll('[data-room-panel]').forEach((panelImg) => {
-                    panelImg.classList.toggle('opacity-100', panelImg.getAttribute('data-room-panel') === index);
-                    panelImg.classList.toggle('opacity-0', panelImg.getAttribute('data-room-panel') !== index);
+                    const on = panelImg.getAttribute('data-room-panel') === index;
+                    panelImg.classList.toggle('is-active', on);
+                    panelImg.classList.toggle('opacity-100', on);
+                    panelImg.classList.toggle('opacity-0', !on);
                 });
                 const title = roomRoot.querySelector('[data-room-title]');
                 const copy = roomRoot.querySelector('[data-room-copy]');
                 if (title) title.textContent = titles[Number(index)] || titles[0];
                 if (copy) copy.textContent = copies[Number(index)] || copies[0];
+            });
+        });
+    }
+
+    const slidingRoot = document.querySelector('[data-sliding-cards]');
+    if (slidingRoot) {
+        slidingRoot.querySelectorAll('[data-sliding-trigger]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const card = trigger.closest('[data-sliding-card]');
+                if (!card) return;
+                slidingRoot.querySelectorAll('[data-sliding-card]').forEach((c) => c.classList.remove('is-active'));
+                card.classList.add('is-active');
+            });
+        });
+        slidingRoot.querySelectorAll('[data-sliding-card]').forEach((card) => {
+            card.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(min-width: 768px)').matches) {
+                    slidingRoot.querySelectorAll('[data-sliding-card]').forEach((c) => c.classList.remove('is-active'));
+                    card.classList.add('is-active');
+                }
             });
         });
     }
