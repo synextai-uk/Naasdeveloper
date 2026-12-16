@@ -19,15 +19,16 @@
         <meta property="og:image" content="{{ url('/images/og-default.svg') }}">
     @endif
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=syne:600,700,800|dm-sans:400,500,600,700" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.analytics')
     @stack('head')
     @include('partials.schema-organization')
 </head>
-<body class="min-h-screen flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2">Skip to content</a>
+<body class="flex min-h-screen flex-col bg-paper text-charcoal">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
     @include('partials.header')
     <main id="main" class="flex-1">
         @yield('content')

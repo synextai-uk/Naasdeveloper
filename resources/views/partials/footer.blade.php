@@ -1,54 +1,48 @@
-<footer class="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
-    <div class="absolute inset-0 hero-atmosphere opacity-50" aria-hidden="true"></div>
-    <div class="container-naas relative section-y grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-        <div class="space-y-5 lg:col-span-1">
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em]">NAAS Developers</p>
-            <div class="rule-accent"></div>
-            <p class="text-sm leading-relaxed text-mist/85">{{ config('naas.tagline') }}</p>
-            <p class="text-sm text-mist/55">{{ config('naas.subtitle') }}</p>
-        </div>
-
+<footer class="bg-ink text-white">
+    <div class="container-naas section-y grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
-            <p class="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">Services</p>
-            <ul class="space-y-2.5 text-sm text-mist/80">
-                @foreach (config('naas.services') as $slug => $service)
-                    <li><a class="transition hover:text-accent" href="{{ route('services.show', $slug) }}">{{ $service['nav'] }}</a></li>
-                @endforeach
+            <h2 class="heading-lg text-white">Find the perfect home for your lifestyle</h2>
+            <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">We create thoughtfully designed residential and commercial places that combine contemporary architecture, lasting quality, and exceptional places to call home.</p>
+            <div class="mt-8 space-y-2 text-sm text-white/80">
+                <p><a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
+                    · <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a></p>
+                <p class="max-w-sm text-white/60">{{ config('naas.address') }}</p>
+            </div>
+            <ul class="mt-10 flex flex-wrap gap-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                <li><a class="hover:text-accent" href="{{ route('home') }}">Home</a></li>
+                <li><a class="hover:text-accent" href="{{ route('projects.index') }}">Projects</a></li>
+                <li><a class="hover:text-accent" href="{{ route('services.index') }}">Services</a></li>
+                <li><a class="hover:text-accent" href="{{ route('process') }}">Process</a></li>
             </ul>
         </div>
 
-        <div>
-            <p class="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">Company</p>
-            <ul class="space-y-2.5 text-sm text-mist/80">
-                <li><a class="transition hover:text-accent" href="{{ route('projects.index') }}">Projects</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('projects.index', ['type' => 'residential']) }}">Residential</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('projects.index', ['type' => 'commercial']) }}">Commercial</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('about') }}">About</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('process') }}">Process</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('insights.index') }}">Insights</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('portal') }}">Client Portal</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('privacy') }}">Privacy</a></li>
-                <li><a class="transition hover:text-accent" href="{{ route('terms') }}">Terms</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <p class="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">Contact</p>
-            <ul class="space-y-2.5 text-sm text-mist/80">
-                <li><a class="transition hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a></li>
-                <li><a class="transition hover:text-accent" href="{{ \App\Support\Naas::whatsappUrl() }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-                <li class="max-w-xs leading-relaxed text-mist/60">{{ config('naas.address') }}</li>
-                <li class="flex gap-5 pt-3">
-                    <a class="text-xs uppercase tracking-[0.14em] transition hover:text-accent" href="{{ config('naas.facebook_url') }}" target="_blank" rel="noopener noreferrer">Facebook</a>
-                    <a class="text-xs uppercase tracking-[0.14em] transition hover:text-accent" href="{{ config('naas.linkedin_url') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </li>
-            </ul>
+        <div class="bg-white p-7 text-charcoal sm:p-9">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Make an enquiry</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Submit your enquiry and we’ll provide the information you need about available homes and the building process.</p>
+            <form method="post" action="{{ route('contact.store') }}" class="mt-6 space-y-3">
+                @csrf
+                <div class="hidden" aria-hidden="true">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <input class="input-naas" type="text" name="name" placeholder="Name" required>
+                <input class="input-naas" type="tel" name="phone" placeholder="Phone number" required>
+                <input class="input-naas" type="email" name="email" placeholder="Email address" required>
+                <input type="hidden" name="project_type" value="custom">
+                <input type="hidden" name="preferred_contact" value="whatsapp">
+                <input type="hidden" name="consent" value="1">
+                <textarea class="input-naas min-h-24" name="message" placeholder="Message" required></textarea>
+                <button type="submit" class="btn-primary w-full">Submit Your Enquiry</button>
+            </form>
         </div>
     </div>
-    <div class="relative border-t border-white/10 py-6">
-        <div class="container-naas flex flex-col gap-2 text-xs tracking-wide text-mist/45 sm:flex-row sm:justify-between">
-            <p>&copy; {{ date('Y') }} NAAS Developers (Pvt) Ltd</p>
-            <p>{{ config('naas.closing_line') }}</p>
+
+    <div class="border-t border-white/10 py-5">
+        <div class="container-naas flex flex-col gap-3 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; {{ date('Y') }} NAAS Developers (Pvt) Ltd. All rights reserved.</p>
+            <div class="flex gap-5">
+                <a class="hover:text-accent" href="{{ route('privacy') }}">Privacy Policy</a>
+                <a class="hover:text-accent" href="{{ route('terms') }}">Terms of Service</a>
+            </div>
         </div>
     </div>
 </footer>
