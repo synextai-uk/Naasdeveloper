@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'NAAS Developers | Luxury Construction in Islamabad')
-@section('meta_description', 'Exclusive residences and turnkey construction in Islamabad — architecture, premium finishing, and lasting craftsmanship by NAAS Developers.')
+@section('meta_description', 'NAAS Developers (Pvt) Ltd — residential, commercial and turnkey construction in Islamabad. Architecture, grey structure, premium finishing. Call/WhatsApp +92 345 2207866.')
 
 @section('content')
 {{-- 1. HERO — Doma Home-02 --}}
@@ -14,14 +14,14 @@
 
     <div class="doma-hero-copy">
         <div class="doma-hero-copy-top fade-up">
-            <h1 class="doma-hero-title">Exclusive Residences<br>Framed By Nature</h1>
+            <h1 class="doma-hero-title">{!! nl2br(e(str_replace(' — ', "\n", config('naas.home_headline')))) !!}</h1>
             <p class="doma-hero-location">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
                 {{ config('naas.address_lines')[2] ?? 'Top City-1' }}, Islamabad, Pakistan
             </p>
         </div>
         <div class="doma-hero-copy-bottom fade-up">
-            <p class="doma-hero-lead">Premium class apartments in a premium location with unmatched amenities.</p>
+            <p class="doma-hero-lead">{{ config('naas.home_support') }} — architecture, construction and premium finishing under one roof.</p>
         </div>
     </div>
 </section>
@@ -32,41 +32,39 @@
         <div class="reveal grid gap-10 lg:grid-cols-2 lg:items-start">
             <div class="hidden lg:block" aria-hidden="true"></div>
             <div>
-                <h2 class="doma-thought-title">Thoughtfully designed apartments combining modern architecture, green spaces, and contemporary comfort.</h2>
+                <h2 class="doma-thought-title">Thoughtfully designed homes and commercial spaces — architecture, construction and finishing coordinated under one Islamabad team.</h2>
             </div>
         </div>
         <div class="reveal mt-14 grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
             <div class="stat-block">
                 <div class="stat-top">
                     <span class="stat-prefix">from</span>
-                    <span class="stat-value"><span data-counter="1240" data-counter-format="comma">0</span></span>
-                    <span class="stat-suffix">sq ft</span>
+                    <span class="stat-value"><span data-counter="1">0</span></span>
+                    <span class="stat-suffix">Kanal</span>
                 </div>
-                <p class="stat-label">Property Size</p>
+                <p class="stat-label">Residential Plots</p>
             </div>
             <div class="stat-block">
                 <div class="stat-top">
-                    <span class="stat-prefix">from</span>
-                    <span class="stat-value"><span data-counter="10.2" data-counter-format="decimal">0</span></span>
-                    <span class="stat-suffix">sq ft</span>
+                    <span class="stat-prefix">up to</span>
+                    <span class="stat-value"><span data-counter="4">0</span></span>
+                    <span class="stat-suffix">Kanal</span>
                 </div>
-                <p class="stat-label">Ceiling Height</p>
+                <p class="stat-label">Estate Residences</p>
             </div>
             <div class="stat-block">
                 <div class="stat-top">
-                    <span class="stat-prefix">from</span>
-                    <span class="stat-value"><span data-counter="260" data-counter-format="comma">0</span></span>
-                    <span class="stat-suffix">sq ft</span>
+                    <span class="stat-value"><span data-counter="8">0</span></span>
+                    <span class="stat-suffix">stages</span>
                 </div>
-                <p class="stat-label">Area of Terraces</p>
+                <p class="stat-label">Defined Process</p>
             </div>
             <div class="stat-block">
                 <div class="stat-top">
-                    <span class="stat-prefix">from</span>
-                    <span class="stat-value"><span data-counter="480" data-counter-format="comma">0</span></span>
-                    <span class="stat-suffix">sq ft</span>
+                    <span class="stat-value"><span data-counter="4">0</span></span>
+                    <span class="stat-suffix">services</span>
                 </div>
-                <p class="stat-label">Area of Private Gardens</p>
+                <p class="stat-label">Integrated Delivery</p>
             </div>
         </div>
     </div>
@@ -80,9 +78,9 @@
         </div>
         <div class="flex flex-col justify-center px-5 py-14 sm:px-10 lg:px-14 lg:py-16">
             <div class="reveal max-w-lg">
-                <p class="eyebrow eyebrow-line">Residential Apartments</p>
+                <p class="eyebrow eyebrow-line">{{ config('naas.tagline') }}</p>
                 <h2 class="mt-5 font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Creating exceptional places to call home</h2>
-                <p class="mt-5 text-[15px] leading-relaxed text-white/70">A refined combination of structure, surface, and finish creates a building designed for longevity, comfort, and visual consistency.</p>
+                <p class="mt-5 text-[15px] leading-relaxed text-white/70">From ready-made designer villas to custom homes and commercial spaces — architectural planning, grey structure and premium finishing under one roof in Islamabad.</p>
                 <a href="{{ route('about') }}" class="btn-text mt-8" aria-label="Learn more">
                     <span class="sr-only">Learn more</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 12" fill="none" class="h-3 w-10 text-accent" aria-hidden="true"><path d="M0 6h38M32 1l7 5-7 5" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -92,12 +90,12 @@
                     <img src="{{ asset('images/doma/agent.jpg') }}" alt="{{ config('naas.ceo.name') }}" class="agent-photo" width="90" height="127" loading="lazy">
                     <div>
                         <p class="font-display text-[22px] text-ink">{{ config('naas.ceo.name') }}</p>
-                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Sales Agent</p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{{ config('naas.ceo.title') }}</p>
                         <p class="mt-3 text-sm text-ink/70">
                             <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
                         </p>
                         <p class="mt-1 text-sm text-ink/70">
-                            <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a>
+                            <a class="hover:text-accent" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
                         </p>
                     </div>
                 </div>
@@ -184,53 +182,54 @@
     </div>
 </section>
 
-{{-- 6. SLIDING PROPERTY TYPE CARDS --}}
+{{-- 6. SLIDING SERVICE / SCOPE CARDS --}}
 <section class="sliding-cards" data-sliding-cards>
     @foreach ([
-        ['label' => 'Duplexes', 'img' => 'banner_1.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'villa'])],
-        ['label' => 'Apartments', 'img' => 'banner_2.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'custom']), 'active' => true],
-        ['label' => 'Penthouses', 'img' => 'banner_3.jpg', 'area' => '1100 - 1600 sf', 'price' => '$480.000', 'cta' => route('contact.show', ['type' => 'commercial'])],
+        ['label' => 'Custom Homes', 'img' => 'banner_1.jpg', 'scope' => '1–4 Kanal plots', 'focus' => 'Design to handover', 'cta' => route('contact.show', ['type' => 'custom'])],
+        ['label' => 'Commercial', 'img' => 'banner_2.jpg', 'scope' => 'Towers & arcades', 'focus' => 'TopCity · Bahria · Blue Area', 'cta' => route('contact.show', ['type' => 'commercial']), 'active' => true],
+        ['label' => 'Turnkey', 'img' => 'banner_3.jpg', 'scope' => 'Grey to finish', 'focus' => 'One coordinated team', 'cta' => route('services.show', 'complete-construction')],
     ] as $i => $type)
         <article class="sliding-card {{ ! empty($type['active']) ? 'is-active' : '' }}" data-sliding-card style="background-image: url('{{ asset('images/doma/'.$type['img']) }}')">
             <button type="button" class="sliding-card-title" data-sliding-trigger>{{ $type['label'] }}</button>
             <div class="sliding-card-body">
                 <div class="sliding-card-meta">
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Area of apartments</p>
-                        <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['area'] }}</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Typical scope</p>
+                        <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['scope'] }}</p>
                     </div>
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Starting from</p>
-                        <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['price'] }}</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">Delivery</p>
+                        <p class="mt-2 font-ui text-xl font-medium text-white sm:text-2xl">{{ $type['focus'] }}</p>
                     </div>
                 </div>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('projects.index') }}" class="btn-secondary">Download</a>
-                    <a href="{{ $type['cta'] }}" class="btn-primary">Availability</a>
+                    <a href="{{ route('projects.index') }}" class="btn-secondary">View projects</a>
+                    <a href="{{ $type['cta'] }}" class="btn-primary">Enquire</a>
                 </div>
             </div>
         </article>
     @endforeach
 </section>
 
-{{-- 7. FEATURED RESIDENCES --}}
+{{-- 7. FEATURED PROJECTS (from NAAS portfolio) --}}
 <section class="section-y bg-ink text-white">
     <div class="container-naas">
-        <div class="reveal">
-            <h2 class="font-display text-[clamp(1.5rem,2.5vw,2.5rem)] font-normal leading-snug text-white max-w-xl">Explore our latest vision of modern residential living</h2>
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 class="font-display text-[clamp(1.5rem,2.5vw,2.5rem)] font-normal leading-snug text-white max-w-xl">Selected works from the NAAS Developers portfolio</h2>
+            <a href="{{ route('projects.index') }}" class="btn-text shrink-0">All projects <span aria-hidden="true">→</span></a>
         </div>
         <div class="mt-12 grid gap-8 md:grid-cols-3">
             @php
-                $fallbackProjects = [
-                    ['title' => 'The Vista', 'beds' => '1', 'baths' => '1', 'sqft' => '1,920', 'img' => 'floor_1.jpg', 'tag' => '1 Bedroom'],
-                    ['title' => 'The Horizon', 'beds' => '2', 'baths' => '2', 'sqft' => '1,920', 'img' => 'floor_2.jpg', 'tag' => '2 Bedroom'],
-                    ['title' => 'The Panorama', 'beds' => '3', 'baths' => '2.5', 'sqft' => '1,920', 'img' => 'floor_3.jpg', 'tag' => '3 Bedroom'],
+                $fallbackCards = [
+                    ['title' => 'Hadi Tower', 'tag' => 'Commercial', 'meta' => 'TopCity-1, Islamabad (near IIAP)', 'img' => 'floor_1.jpg', 'slug' => 'hadi-tower'],
+                    ['title' => 'Bahria Enclave Residence', 'tag' => 'Residential · 2 Kanal', 'meta' => 'Bahria Enclave, Islamabad', 'img' => 'floor_2.jpg', 'slug' => 'bahria-enclave-residence'],
+                    ['title' => 'Eighteen Estate Residence', 'tag' => 'Residential · 4 Kanal', 'meta' => 'Eighteen, Islamabad', 'img' => 'floor_3.jpg', 'slug' => 'eighteen-estate-residence'],
                 ];
             @endphp
-            @foreach ($fallbackProjects as $i => $card)
+            @foreach ($fallbackCards as $i => $card)
                 @php $project = $featured[$i] ?? null; @endphp
                 <article class="featured-card reveal">
-                    <a href="{{ $project ? route('projects.show', $project) : route('projects.index') }}" class="group block" data-ga-event="select_project" data-ga-label="{{ $project->slug ?? $card['title'] }}">
+                    <a href="{{ $project ? route('projects.show', $project) : route('projects.show', $card['slug']) }}" class="group block" data-ga-event="select_project" data-ga-label="{{ $project->slug ?? $card['slug'] }}">
                         <div class="relative aspect-square overflow-hidden bg-ink-soft">
                             <img
                                 src="{{ $project && $project->coverUrl() ? $project->coverUrl() : asset('images/doma/'.$card['img']) }}"
@@ -239,15 +238,15 @@
                                 loading="lazy"
                             >
                         </div>
-                        <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{{ $card['tag'] }}</p>
-                        <h3 class="mt-2 font-display text-[28px] text-white">{{ $project->title ?? $card['title'] }}</h3>
-                        <p class="mt-2 text-sm text-white/70">Starting from $425,000</p>
-                        <p class="mt-4 flex flex-wrap gap-4 text-sm text-white/60">
-                            <span>{{ $card['sqft'] }} sqft</span>
-                            <span>{{ $card['beds'] }} bds</span>
-                            <span>{{ $card['baths'] }} ba</span>
+                        <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+                            {{ $project ? $project->typeLabel() : explode(' · ', $card['tag'])[0] }}
+                            @if ($project?->size || str_contains($card['tag'], 'Kanal'))
+                                · {{ $project->size ?? trim(explode('·', $card['tag'])[1] ?? '') }}
+                            @endif
                         </p>
-                        <span class="btn-text mt-5 !normal-case tracking-normal">Check Availability <span aria-hidden="true">→</span></span>
+                        <h3 class="mt-2 font-display text-[28px] text-white">{{ $project->title ?? $card['title'] }}</h3>
+                        <p class="mt-2 text-sm text-white/70">{{ $project ? $project->metaLine() : $card['meta'] }}</p>
+                        <span class="btn-text mt-5 !normal-case tracking-normal">View project <span aria-hidden="true">→</span></span>
                     </a>
                 </article>
             @endforeach
@@ -258,10 +257,10 @@
 {{-- 8. AMENITIES — full-bleed stacked moving cards --}}
 <section class="bg-ink">
     @foreach ([
-        ['title' => 'Social Spaces', 'sub' => 'Residents Lounge', 'img' => 'amenity_1.jpg'],
-        ['title' => 'Skyline Leisure', 'sub' => 'Rooftop Infinity Pool', 'img' => 'amenity_2.jpg'],
-        ['title' => 'Active Living', 'sub' => 'Fitness Club', 'img' => 'amenity_3.jpg'],
-        ['title' => 'Open Green Spaces', 'sub' => 'Landscaped Central Gardens', 'img' => 'amenity_4.jpg'],
+        ['title' => 'Architecture', 'sub' => 'Planning & 3D visualization', 'img' => 'amenity_1.jpg'],
+        ['title' => 'Construction', 'sub' => 'Grey structure to MEP', 'img' => 'amenity_2.jpg'],
+        ['title' => 'Finishing', 'sub' => 'Interiors built to spec', 'img' => 'amenity_3.jpg'],
+        ['title' => 'Client Portal', 'sub' => 'Milestones you can track', 'img' => 'amenity_4.jpg'],
     ] as $amenity)
         <article class="moving-card" style="background-image: url('{{ asset('images/doma/'.$amenity['img']) }}')">
             <div class="moving-card-label">
@@ -272,25 +271,29 @@
     @endforeach
 </section>
 
-{{-- 9. LOCATION / MAP --}}
+{{-- 9. LOCATION / MAP — office context --}}
 <section class="doma-map">
     <div class="doma-map-bg" style="background-image: url('{{ asset('images/doma/map_bg.jpg') }}')"></div>
     <div class="container-naas relative z-10 py-16 lg:py-20">
+        <div class="reveal mb-10 max-w-xl">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Our office</p>
+            <p class="mt-3 text-sm leading-relaxed text-white/80">{{ config('naas.address') }}</p>
+        </div>
         <div class="reveal grid gap-6 sm:grid-cols-3">
             <div class="map-stat">
-                <p class="stat-value !text-4xl"><span data-counter="10">0</span></p>
-                <p class="mt-2 text-sm text-white/80">minute walk</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Central Community Park</p>
+                <p class="stat-value !text-4xl">IIAP</p>
+                <p class="mt-2 text-sm text-white/80">nearby</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Islamabad Airport</p>
             </div>
             <div class="map-stat">
-                <p class="stat-value !text-4xl"><span data-counter="5">0</span></p>
-                <p class="mt-2 text-sm text-white/80">minute walk</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Children's Playground</p>
+                <p class="stat-value !text-4xl">Top City</p>
+                <p class="mt-2 text-sm text-white/80">Kunwar Block</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Airport Business Centre</p>
             </div>
             <div class="map-stat">
-                <p class="stat-value !text-4xl"><span data-counter="15">0</span></p>
-                <p class="mt-2 text-sm text-white/80">minute drive</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Islamabad Hub</p>
+                <p class="stat-value !text-4xl">ISB</p>
+                <p class="mt-2 text-sm text-white/80">&amp; Rawalpindi</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Project Coverage</p>
             </div>
         </div>
     </div>
@@ -300,13 +303,13 @@
 <section class="section-y bg-cream">
     <div class="container-naas">
         <div class="reveal mx-auto max-w-2xl text-center lg:max-w-[670px]">
-            <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-ink">Expert guidance and support from first inquiry to your new home</h2>
+            <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-ink">{{ config('naas.process_intro') }}</h2>
         </div>
         <div class="mt-14 grid gap-6 md:grid-cols-3">
             @foreach ([
-                ['step' => '01', 'title' => 'Discover', 'body' => 'Explore available residences, compare floor plans, and find the home that matches your lifestyle and aspirations.'],
-                ['step' => '02', 'title' => 'Reserve', 'body' => 'Secure your preferred residence with transparent milestones and dedicated guidance through every decision.'],
-                ['step' => '03', 'title' => 'Move In', 'body' => 'Finishing, inspection, and keys — delivered to the standard we promised, with clarity at every stage.'],
+                ['step' => '01', 'title' => 'Consultation', 'body' => 'We understand your requirements, lifestyle, preferences, budget and project objectives.'],
+                ['step' => '02', 'title' => 'Design & Scope', 'body' => 'Layouts, specifications, estimated costs and the execution plan are established before construction.'],
+                ['step' => '03', 'title' => 'Build & Handover', 'body' => 'Supervised construction, quality control, finishing and final inspection — then keys in your hand.'],
             ] as $step)
                 <article class="step-card reveal text-left">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Step {{ $step['step'] }}</p>
@@ -314,6 +317,9 @@
                     <p class="mt-3 text-sm leading-relaxed text-muted">{{ $step['body'] }}</p>
                 </article>
             @endforeach
+        </div>
+        <div class="mt-10 text-center">
+            <a href="{{ route('process') }}" class="btn-text">Full 8-stage process <span aria-hidden="true">→</span></a>
         </div>
     </div>
 </section>
@@ -324,10 +330,11 @@
     <div class="doma-cta-overlay"></div>
     <div class="container-narrow relative z-10 py-20 text-center lg:py-24">
         <div class="reveal">
-            <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Find the perfect apartment for your lifestyle</h2>
+            <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Plan your next home or commercial build with NAAS</h2>
+            <p class="mx-auto mt-4 max-w-lg text-sm text-white/75">Call or WhatsApp {{ config('naas.phone_display') }} · {{ config('naas.public_email') }}</p>
             <div class="mt-10 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_cta">Schedule A Tour</a>
-                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to request a callback.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">Request A Callback</a>
+                <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_cta">Discuss your project</a>
+                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to request a callback.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
             </div>
         </div>
     </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About NAAS Developers | Islamabad Construction Company')
-@section('meta_description', 'NAAS Developers (Pvt) Ltd — luxurious living through innovation, technology and precision. Meet the team behind residential and commercial builds in Islamabad.')
+@section('meta_description', 'NAAS Developers (Pvt) Ltd — Islamabad residential, commercial and turnkey construction. CEO Ali Hamza Gondal. Office at Airport Business Centre, Top City-1. Call +92 345 2207866.')
 
 @section('content')
 <section class="hero-stage">
@@ -76,7 +76,19 @@
                     {{ $line }}<br>
                 @endforeach
             </p>
-            <p class="mt-4"><a class="text-accent hover:underline" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a></p>
+            <p class="mt-4">
+                <a class="text-accent hover:underline" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
+                <span class="text-mist/40"> · </span>
+                <a class="text-accent hover:underline" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
+            </p>
+            <p class="mt-3 flex flex-wrap gap-4 text-sm">
+                @if (config('naas.linkedin_url'))
+                    <a class="text-accent hover:underline" href="{{ config('naas.linkedin_url') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                @endif
+                @if (config('naas.facebook_url'))
+                    <a class="text-accent hover:underline" href="{{ config('naas.facebook_url') }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+                @endif
+            </p>
         </div>
         <div class="flex items-end">
             <a href="{{ route('contact.show') }}" class="btn-primary">Discuss your project</a>

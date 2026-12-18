@@ -4,15 +4,28 @@
             <a href="{{ route('home') }}" class="inline-block" aria-label="NAAS Developers home">
                 <img src="{{ asset('images/logo-naas.jpg') }}" alt="NAAS Developers" class="h-14 w-auto" width="250" height="92">
             </a>
-            <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">We create thoughtfully designed residential and commercial places that combine contemporary architecture, lasting quality, and exceptional places to call home.</p>
+            <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">NAAS Developers (Pvt) Ltd — residential, commercial and turnkey construction in Islamabad. Architecture, grey structure, premium finishing and renovation under one roof.</p>
             <div class="mt-8 space-y-2 text-sm text-white/80">
                 <p>
                     <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
-                    · <a class="hover:text-accent" href="mailto:{{ config('naas.lead_notification_email') }}">{{ config('naas.lead_notification_email') }}</a>
+                    <span class="text-white/40"> · </span>
+                    <a class="hover:text-accent" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
                 </p>
+                @if (config('naas.phone_alt_display'))
+                    <p><a class="hover:text-accent" href="tel:+{{ config('naas.phone_alt_e164') }}">{{ config('naas.phone_alt_display') }}</a> <span class="text-white/45">(office)</span></p>
+                @endif
                 <p class="max-w-sm text-white/60">{{ config('naas.address') }}</p>
             </div>
-            <ul class="mt-10 flex flex-wrap gap-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
+            <ul class="mt-8 flex flex-wrap gap-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                @if (config('naas.linkedin_url'))
+                    <li><a class="hover:text-accent" href="{{ config('naas.linkedin_url') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                @endif
+                @if (config('naas.facebook_url'))
+                    <li><a class="hover:text-accent" href="{{ config('naas.facebook_url') }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                @endif
+                <li><a class="hover:text-accent" href="{{ config('naas.portal_url') }}" target="_blank" rel="noopener noreferrer">Client Portal</a></li>
+            </ul>
+            <ul class="mt-6 flex flex-wrap gap-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
                 <li><a class="hover:text-accent" href="{{ route('home') }}">Home</a></li>
                 <li><a class="hover:text-accent" href="{{ route('projects.index') }}">Projects</a></li>
                 <li><a class="hover:text-accent" href="{{ route('services.index') }}">Services</a></li>

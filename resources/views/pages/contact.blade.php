@@ -117,9 +117,30 @@
             <div class="border border-ink/10 bg-paper p-6">
                 <h2 class="font-display text-xl font-bold">Direct contact</h2>
                 <ul class="mt-4 space-y-3 text-sm text-ink/80">
-                    <li><a class="link-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a></li>
+                    <li>
+                        <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">Call / WhatsApp</span>
+                        <a class="link-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
+                    </li>
+                    @if (config('naas.phone_alt_display'))
+                        <li>
+                            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">Office</span>
+                            <a class="link-accent" href="tel:+{{ config('naas.phone_alt_e164') }}">{{ config('naas.phone_alt_display') }}</a>
+                        </li>
+                    @endif
+                    <li>
+                        <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">Email</span>
+                        <a class="link-accent" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
+                    </li>
                     <li><a class="link-accent" href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}" target="_blank" rel="noopener noreferrer">WhatsApp chat</a></li>
                     <li class="leading-relaxed pt-2">{{ config('naas.address') }}</li>
+                    <li class="flex flex-wrap gap-4 pt-2">
+                        @if (config('naas.linkedin_url'))
+                            <a class="link-accent" href="{{ config('naas.linkedin_url') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        @endif
+                        @if (config('naas.facebook_url'))
+                            <a class="link-accent" href="{{ config('naas.facebook_url') }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        @endif
+                    </li>
                 </ul>
             </div>
             <div class="overflow-hidden border border-ink/10">
@@ -128,7 +149,7 @@
                     class="h-64 w-full"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
-                    src="https://maps.google.com/maps?q=Airport%20Business%20Centre%20Top%20City-1%20Islamabad&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q={{ urlencode(config('naas.geo.lat').','.config('naas.geo.lng')) }}&z=15&output=embed"
                 ></iframe>
             </div>
         </aside>

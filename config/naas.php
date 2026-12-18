@@ -6,6 +6,11 @@ return [
 
     'phone_display' => env('NAAS_PHONE_DISPLAY', '+92 345 2207866'),
 
+    /** Secondary office line listed on business directories (WhatsApp primary remains above). */
+    'phone_alt_display' => env('NAAS_PHONE_ALT_DISPLAY', '+92 330 4985146'),
+
+    'phone_alt_e164' => env('NAAS_PHONE_ALT_E164', '923304985146'),
+
     'portal_url' => env('NAAS_PORTAL_URL', 'https://naas.remoffsystem.com/'),
 
     'address' => env(
@@ -20,11 +25,20 @@ return [
         'Islamabad, Pakistan',
     ],
 
+    'geo' => [
+        'lat' => 33.58213,
+        'lng' => 72.862954,
+    ],
+
     'facebook_url' => env('NAAS_FACEBOOK_URL', 'https://www.facebook.com/NaasDevelopers/'),
 
     'linkedin_url' => env('NAAS_LINKEDIN_URL', 'https://www.linkedin.com/company/naasdeveloperspk/'),
 
+    'website_url' => env('NAAS_WEBSITE_URL', 'https://naasdeveloperspk.com/'),
+
     'lead_notification_email' => env('LEAD_NOTIFICATION_EMAIL', 'info@naasdeveloperspk.com'),
+
+    'public_email' => env('NAAS_PUBLIC_EMAIL', 'info@naasdeveloperspk.com'),
 
     /** GA4 measurement ID (e.g. G-XXXXXXXX). Leave empty until property is created. */
     'ga4_measurement_id' => env('NAAS_GA4_MEASUREMENT_ID'),
@@ -54,17 +68,17 @@ return [
     'ceo' => [
         'name' => 'Ali Hamza Gondal',
         'title' => 'Chief Executive Officer',
-        'message' => 'Naas Developers (Pvt) Ltd was founded with a passion to create luxurious living through innovation, technology, and precision. My vision is to deliver complete luxury living solutions that redefine the modern lifestyle with elegance, comfort, and perfection.',
+        'message' => 'Naas Developers (Pvt) Ltd was founded with a passion to create luxurious living through innovation, technology, and precision. My vision is to deliver complete luxury living solutions that redefine the modern lifestyle with elegance, comfort, and perfection — bringing international standards and refined design to Islamabad’s residential and commercial market.',
     ],
 
     'about' => [
-        'Naas Developers (Pvt) Ltd was founded with a passion to create luxurious living through innovation, technology, and precision. We deliver complete luxury living solutions that redefine the modern lifestyle with elegance, comfort, and perfection.',
-        'From ready-made designer villas to fully custom homes, our teams take every project from grey structure to premium finishing. Architecture, construction, interiors, and site supervision sit under one roof — so quality stays consistent from the first drawing to the final handover.',
-        'Based in Islamabad, we serve clients who expect international standards in residential and commercial development. An exclusive online Client Portal keeps every milestone visible, so the home you imagined is the home you receive — on time, and to the standard we promised.',
+        'NAAS Developers (Pvt) Ltd is an Islamabad-based construction and development company providing residential, commercial and turnkey building solutions. From ready-made designer villas to custom homes and commercial spaces, we bring architectural planning, construction and premium finishing together under one roof.',
+        'Our services include house design, space planning, 3D visualization, grey structure construction, civil and structural works, interior finishing, renovation and remodeling. We combine professional planning, dedicated supervision, quality control and clear communication — from the first consultation to final inspection and handover.',
+        'Based at Airport Business Centre, Top City-1, we serve clients across Islamabad and Rawalpindi societies who expect lasting craftsmanship. An exclusive online Client Portal keeps every milestone visible, so the home or commercial space you imagined is what you receive — on time, and to the standard we promised.',
     ],
 
     'team' => [
-        ['name' => 'Ali Hamza Gondal', 'role' => 'CEO'],
+        ['name' => 'Ali Hamza Gondal', 'role' => 'CEO · Also Director, Hadi Developers (Pvt) Ltd'],
         ['name' => 'Shahzaib Gondal', 'role' => 'COO'],
         ['name' => 'Muhammad Kashi Afzal', 'role' => 'Chief Engineer'],
         ['name' => 'Zahid Iqbal Gondal', 'role' => 'Marketing Manager'],
@@ -167,20 +181,20 @@ return [
     ],
 
     /*
-    | Placeholder featured works until Phase 2 CMS.
+    | Featured works (CMS featured flag preferred on home; these backfill / marketing).
     */
     'featured_projects' => [
-        [
-            'title' => 'Bahria Enclave Residence',
-            'type' => 'Residential',
-            'meta' => '2 Kanal · Bahria Enclave, Islamabad',
-            'slug' => 'bahria-enclave-residence',
-        ],
         [
             'title' => 'Hadi Tower',
             'type' => 'Commercial',
             'meta' => 'TopCity-1, Islamabad (near IIAP)',
             'slug' => 'hadi-tower',
+        ],
+        [
+            'title' => 'Bahria Enclave Residence',
+            'type' => 'Residential',
+            'meta' => '2 Kanal · Bahria Enclave, Islamabad',
+            'slug' => 'bahria-enclave-residence',
         ],
         [
             'title' => 'Eighteen Estate Residence',
