@@ -4,6 +4,7 @@
 @section('meta_description', 'Browse NAAS Developers selected residential and commercial projects across Islamabad, Rawalpindi, TopCity-1, Bahria, DHA, Eighteen and Murree corridor.')
 
 @section('content')
+@include('partials.blueprint-filter')
 <section class="hero-stage">
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="absolute inset-0 -z-10 hero-grid opacity-60" aria-hidden="true"></div>
@@ -37,7 +38,7 @@
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($projects as $project)
                 <a href="{{ route('projects.show', $project) }}" class="group block overflow-hidden border border-ink/10 bg-stone transition duration-300 hover:border-ink/25" data-ga-event="select_project" data-ga-label="{{ $project->slug }}">
-                    @include('partials.project-cover', ['project' => $project, 'height' => 'h-56'])
+                    @include('partials.project-cover', ['project' => $project, 'height' => 'h-[380px]', 'blueprint' => true])
                     <div class="p-6">
                         <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent-deep">{{ $project->typeLabel() }}</p>
                         <h2 class="mt-2 font-display text-xl font-bold tracking-tight transition group-hover:text-accent-deep">{{ $project->title }}</h2>

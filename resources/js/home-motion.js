@@ -285,7 +285,7 @@ export function initHeroBuild(root) {
 
 export function initProjectWipes(cards) {
     cards.forEach((card) => {
-        const media = card.querySelector('[data-blueprint-media]');
+        const media = card.matches('[data-blueprint-media]') ? card : card.querySelector('[data-blueprint-media]');
         if (!media) return;
 
         const top = media.getBoundingClientRect().top;
