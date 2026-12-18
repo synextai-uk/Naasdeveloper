@@ -15,6 +15,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
-        "@fontsource/selawik": "^5.2.1"
+        "@fontsource/selawik": "^5.2.1",
+        "gsap": "^3.15.1"
     }
 }

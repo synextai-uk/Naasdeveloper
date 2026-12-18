@@ -101,6 +101,21 @@ return [
         ['num' => '08', 'title' => 'Inspection & Handover', 'body' => 'The completed property undergoes final inspection before handover to the client.'],
     ],
 
+    /*
+     * Home "From Plot to Keys" build sequence. One entry per process stage;
+     * `res` / `com` describe what that stage means on a residential vs commercial build.
+     */
+    'build_story' => [
+        ['num' => '01', 'title' => 'Consultation', 'res' => 'Family brief, plot size, budget band and lifestyle needs are recorded before any drawing starts.', 'com' => 'Use case, tenancy mix, floor-area targets and investment horizon are defined with the owner.'],
+        ['num' => '02', 'title' => 'Site & Project Assessment', 'res' => 'Plot boundary, setbacks, levels and access are checked against the society’s by-laws.', 'com' => 'Frontage, permissible height, parking and setback limits are assessed for the commercial plot.'],
+        ['num' => '03', 'title' => 'Design & Planning', 'res' => 'Layouts, elevations and 3D views are developed until the home reads right on paper.', 'com' => 'Podium, typical floors, core and façade are planned for efficiency and leasable area.'],
+        ['num' => '04', 'title' => 'Cost & Scope', 'res' => 'Grey structure and finishing scope, specifications and the payment schedule are fixed in writing.', 'com' => 'BOQ, phasing and milestone-linked payments are agreed before mobilisation.'],
+        ['num' => '05', 'title' => 'Construction', 'res' => 'Foundation, plinth, RCC frame, slabs and brickwork rise floor by floor under supervision.', 'com' => 'Raft, core and typical floors climb in sequence with crane-supported RCC work.'],
+        ['num' => '06', 'title' => 'Quality Control', 'res' => 'Steel, concrete, plumbing and electrical rough-ins are inspected before they are covered.', 'com' => 'Each floor’s structure and MEP risers are checked against drawings before close-up.'],
+        ['num' => '07', 'title' => 'Finishing', 'res' => 'Glazing, stone, timber, fixtures and lighting bring the approved design to life.', 'com' => 'Curtain wall, lobby, common areas and services are completed to specification.'],
+        ['num' => '08', 'title' => 'Inspection & Handover', 'res' => 'A final walkthrough and snag list are closed out, then the keys are handed over.', 'com' => 'Final inspection, as-built documents and handover of a building ready to occupy.'],
+    ],
+
     'services_intro' => 'From the first concept to the final finishing touch, Naas Developers provides integrated construction and development services designed to simplify the building experience.',
 
     'services' => [

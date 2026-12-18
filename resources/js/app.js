@@ -164,6 +164,17 @@ document.addEventListener('DOMContentLoaded', () => {
         reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
+    const buildRoot = document.querySelector('[data-build-story]');
+    const heroBuild = document.querySelector('[data-hero-build]');
+    const blueprintCards = Array.from(document.querySelectorAll('[data-blueprint-media]')).map((m) => m.closest('article') || m);
+    if (!reduceMotion && (buildRoot || heroBuild || blueprintCards.length)) {
+        import('./home-motion').then(({ initBuildStory, initHeroBuild, initProjectWipes }) => {
+            if (heroBuild && getComputedStyle(heroBuild).display !== 'none') initHeroBuild(heroBuild);
+            if (buildRoot) initBuildStory(buildRoot);
+            if (blueprintCards.length) initProjectWipes(blueprintCards);
+        });
+    }
+
     const roomRoot = document.querySelector('[data-room-tabs]');
     if (roomRoot) {
         const titles = [

@@ -7,8 +7,36 @@
 {{-- 1. HERO — Doma Home-02 --}}
 <section class="doma-hero">
     <div class="doma-hero-bg" style="background-image: url('{{ asset('images/doma/background_01.jpg') }}')"></div>
-    <img class="doma-hero-building fade-up" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residence">
-    <img class="doma-hero-building-mobile" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residence">
+    <div class="hero-blueprint-grid" aria-hidden="true"></div>
+    <div class="hero-build" data-hero-build>
+        <img class="hero-build-img" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residence" width="1920" height="1581" fetchpriority="high">
+        <svg class="hero-build-lines" viewBox="0 0 1920 1581" preserveAspectRatio="none" aria-hidden="true">
+            <g class="hero-dim">
+                <path pathLength="1" d="M470 1172 V12 M456 1172 H484 M456 12 H484"/>
+                @for ($y = 1172 - 64; $y > 20; $y -= 64)
+                    <path pathLength="1" d="M462 {{ $y }} H478"/>
+                @endfor
+            </g>
+            <g class="hero-crane">
+                <path pathLength="1" d="M1548 1000 V380 M1580 1000 V380"/>
+                <path pathLength="1" d="M1548 1000 L1580 960 L1548 920 L1580 880 L1548 840 L1580 800 L1548 760 L1580 720 L1548 680 L1580 640 L1548 600 L1580 560 L1548 520 L1580 480 L1548 440 L1580 400"/>
+                <path pathLength="1" d="M1310 380 H1860 M1310 402 H1860"/>
+                <path pathLength="1" d="M1310 402 L1330 380 L1350 402 L1370 380 L1390 402 L1410 380 L1430 402 L1450 380 L1470 402 L1490 380 L1510 402 L1530 380 L1548 402"/>
+                <path pathLength="1" d="M1564 318 L1310 380 M1564 318 L1860 380 M1548 380 L1564 318 L1580 380"/>
+                <rect x="1800" y="402" width="60" height="36" class="hero-crane-solid"/>
+                <g class="hero-crane-hook">
+                    <line x1="1345" y1="402" x2="1345" y2="450"/>
+                    <path d="M1345 450 v12 a8 8 0 1 0 8 8"/>
+                    <path d="M1345 450 L1305 476 M1345 450 L1385 476"/>
+                    <rect x="1295" y="476" width="100" height="12" class="hero-crane-solid"/>
+                </g>
+            </g>
+        </svg>
+        <div class="hero-level" data-hero-level aria-hidden="true">
+            <span class="hero-level-tag">Build <span data-hero-pct>0</span>%</span>
+        </div>
+    </div>
+    <img class="doma-hero-building-mobile hero-build-rise" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residence">
 
     <div class="doma-hero-copy">
         <div class="doma-hero-copy-top fade-up">
@@ -67,6 +95,9 @@
         </div>
     </div>
 </section>
+
+{{-- 2b. FROM PLOT TO KEYS — scroll-built residential + commercial elevation --}}
+@include('partials.home.build-story')
 
 {{-- 3. PLACES — image LEFT, content RIGHT (matches reference) --}}
 <section class="bg-ink text-white">
@@ -210,6 +241,18 @@
 </section>
 
 {{-- 7. FEATURED PROJECTS (from NAAS portfolio) --}}
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <filter id="naas-blueprint" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"/>
+        <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/>
+        <feComponentTransfer>
+            <feFuncR type="linear" slope="3.2"/>
+            <feFuncG type="linear" slope="3.2"/>
+            <feFuncB type="linear" slope="3.2"/>
+        </feComponentTransfer>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.79  0 0 0 0 0.70  0 0 0 0 0.48  0.33 0.33 0.33 0 0"/>
+    </filter>
+</svg>
 <section class="section-y bg-ink text-white">
     <div class="container-naas">
         <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -228,13 +271,19 @@
                 @php $project = $featured[$i] ?? null; @endphp
                 <article class="featured-card reveal">
                     <a href="{{ $project ? route('projects.show', $project) : route('projects.show', $card['slug']) }}" class="group block" data-ga-event="select_project" data-ga-label="{{ $project->slug ?? $card['slug'] }}">
-                        <div class="relative aspect-square overflow-hidden bg-ink-soft">
+                        @php $coverSrc = $project && $project->coverUrl() ? $project->coverUrl() : asset('images/doma/'.$card['img']); @endphp
+                        <div class="blueprint-media relative aspect-square overflow-hidden bg-ink-soft" data-blueprint-media>
                             <img
-                                src="{{ $project && $project->coverUrl() ? $project->coverUrl() : asset('images/doma/'.$card['img']) }}"
+                                src="{{ $coverSrc }}"
                                 alt="{{ $project->title ?? $card['title'] }}"
-                                class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                                class="h-full w-full object-cover"
                                 loading="lazy"
                             >
+                            <div class="blueprint-layer" aria-hidden="true">
+                                <img src="{{ $coverSrc }}" alt="" loading="lazy">
+                            </div>
+                            <span class="blueprint-tag blueprint-tag-draw" aria-hidden="true">Drawing</span>
+                            <span class="blueprint-tag blueprint-tag-built" aria-hidden="true">Built</span>
                         </div>
                         <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
                             {{ $project ? $project->typeLabel() : explode(' · ', $card['tag'])[0] }}
@@ -255,13 +304,14 @@
 {{-- 8. AMENITIES — full-bleed stacked moving cards --}}
 <section class="bg-ink">
     @foreach ([
-        ['title' => 'Architecture', 'sub' => 'Planning & 3D visualization', 'img' => 'amenity_1.jpg'],
-        ['title' => 'Construction', 'sub' => 'Grey structure to MEP', 'img' => 'amenity_2.jpg'],
-        ['title' => 'Finishing', 'sub' => 'Interiors built to spec', 'img' => 'amenity_3.jpg'],
-        ['title' => 'Client Portal', 'sub' => 'Milestones you can track', 'img' => 'amenity_4.jpg'],
+        ['title' => 'Architecture', 'sub' => 'Planning & 3D visualization', 'img' => 'amenity_1.jpg', 'icon' => 'plan'],
+        ['title' => 'Construction', 'sub' => 'Grey structure to MEP', 'img' => 'amenity_2.jpg', 'icon' => 'crane'],
+        ['title' => 'Finishing', 'sub' => 'Interiors built to spec', 'img' => 'amenity_3.jpg', 'icon' => 'tiles'],
+        ['title' => 'Client Portal', 'sub' => 'Milestones you can track', 'img' => 'amenity_4.jpg', 'icon' => 'portal'],
     ] as $amenity)
         <article class="moving-card" style="background-image: url('{{ asset('images/doma/'.$amenity['img']) }}')">
-            <div class="moving-card-label">
+            <div class="moving-card-label reveal">
+                @include('partials.home.trade-icon', ['icon' => $amenity['icon']])
                 <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{{ $amenity['title'] }}</p>
                 <h3 class="mt-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] text-white">{{ $amenity['sub'] }}</h3>
             </div>
@@ -272,6 +322,14 @@
 {{-- 9. LOCATION / MAP — office context --}}
 <section class="doma-map">
     <div class="doma-map-bg" style="background-image: url('{{ asset('images/doma/map_bg.jpg') }}')"></div>
+    <svg class="map-rings reveal" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="90" pathLength="1"/>
+        <circle cx="300" cy="300" r="170" pathLength="1"/>
+        <circle cx="300" cy="300" r="250" pathLength="1"/>
+        <path d="M300 30 V570 M30 300 H570" pathLength="1"/>
+        <circle class="map-pulse" cx="300" cy="300" r="10"/>
+        <circle class="map-pin" cx="300" cy="300" r="6"/>
+    </svg>
     <div class="container-naas relative z-10 py-16 lg:py-20">
         <div class="reveal mb-10 max-w-xl">
             <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Our office</p>
@@ -303,7 +361,15 @@
         <div class="reveal mx-auto max-w-2xl text-center lg:max-w-[670px]">
             <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-ink">{{ config('naas.process_intro') }}</h2>
         </div>
-        <div class="mt-14 grid gap-6 md:grid-cols-3">
+        <div class="schedule-strip reveal mt-12" aria-hidden="true">
+            @foreach (config('naas.process_steps') as $i => $s)
+                <div class="schedule-cell" style="--i: {{ $i }}">
+                    <span class="schedule-num">{{ $s['num'] }}</span>
+                    <span class="schedule-bar"><span></span></span>
+                </div>
+            @endforeach
+        </div>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
             @foreach ([
                 ['step' => '01', 'title' => 'Consultation', 'body' => 'We understand your requirements, lifestyle, preferences, budget and project objectives.'],
                 ['step' => '02', 'title' => 'Design & Scope', 'body' => 'Layouts, specifications, estimated costs and the execution plan are established before construction.'],
@@ -327,7 +393,15 @@
     <div class="doma-cta-bg" style="background-image: url('{{ asset('images/doma/cta_bg.jpg') }}')"></div>
     <div class="doma-cta-overlay"></div>
     <div class="container-narrow relative z-10 py-20 text-center lg:py-24">
-        <div class="reveal">
+        <div class="reveal cta-crane-wrap">
+            <svg class="cta-crane" viewBox="0 0 120 150" aria-hidden="true">
+                <line x1="60" y1="0" x2="60" y2="96" class="cta-crane-cable"/>
+                <g class="cta-crane-hook">
+                    <path d="M60 96 v10 a7 7 0 1 0 7 7"/>
+                    <path d="M60 96 L34 128 M60 96 L86 128"/>
+                    <rect x="28" y="128" width="64" height="14" rx="1"/>
+                </g>
+            </svg>
             <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Plan your next home or commercial build with NAAS</h2>
             <p class="mx-auto mt-4 max-w-lg text-sm text-white/75">Call or WhatsApp {{ config('naas.phone_display') }} · {{ config('naas.public_email') }}</p>
             <div class="mt-10 flex flex-wrap justify-center gap-3">
