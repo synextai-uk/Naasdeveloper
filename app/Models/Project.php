@@ -83,6 +83,10 @@ class Project extends Model
             return null;
         }
 
+        if (str_starts_with($this->cover_path, 'images/')) {
+            return asset($this->cover_path);
+        }
+
         return asset('storage/'.$this->cover_path);
     }
 

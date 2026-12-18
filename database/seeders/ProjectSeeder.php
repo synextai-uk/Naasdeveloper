@@ -201,6 +201,21 @@ If you are planning a large-plot home in Eighteen or a comparable community, con
 TXT,
         ];
 
+        $publicCovers = [
+            'casablanca-murree' => 'images/projects/covers/casablanca-murree.jpg',
+            'hadi-arcade-2' => 'images/projects/covers/hadi-arcade-2.jpg',
+            'hadi-tower' => 'images/projects/covers/hadi-tower.jpg',
+            'business-district-arcade' => 'images/projects/covers/business-district-arcade.jpg',
+            'skyline-corporate-hub' => 'images/projects/covers/skyline-corporate-hub.jpg',
+            'airport-business-centre' => 'images/projects/covers/airport-business-centre.jpg',
+            'bahria-enclave-residence' => 'images/projects/covers/bahria-enclave-residence.jpg',
+            'faisal-town-villa' => 'images/projects/covers/faisal-town-villa.jpg',
+            'topcity-custom-villa' => 'images/projects/covers/topcity-custom-villa.jpg',
+            'eighteen-estate-residence' => 'images/projects/covers/eighteen-estate-residence.jpg',
+            'dha-custom-villa' => 'images/projects/covers/dha-custom-villa.jpg',
+            'bahria-town-residence' => 'images/projects/covers/bahria-town-residence.jpg',
+        ];
+
         foreach ($projects as $data) {
             $project = Project::query()->firstOrNew(['slug' => $data['slug']]);
             $isNew = ! $project->exists;
@@ -220,16 +235,26 @@ TXT,
                     ?? ($data['summary']."\n\nNAAS Developers brings planning, construction and finishing coordination around project requirements. Contact us to discuss a similar build."),
             ]);
 
+            $coverRel = $publicCovers[$data['slug']] ?? null;
+            $coverAbs = $coverRel ? public_path($coverRel) : null;
+            $hasPublicCover = $coverAbs && is_file($coverAbs);
+
             if ($isNew) {
                 $project->is_published = true;
-                $project->is_placeholder_media = true;
                 $project->published_at = now();
             } else {
                 $project->is_published = true;
                 if (! $project->published_at) {
                     $project->published_at = now();
                 }
-                // Preserve cover_path / is_placeholder_media / gallery when re-seeding
+            }
+
+            // Prefer packaged public covers from NAAS/Hadi portfolio media when present.
+            if ($hasPublicCover && (blank($project->cover_path) || str_starts_with((string) $project->cover_path, 'images/projects/'))) {
+                $project->cover_path = $coverRel;
+                $project->is_placeholder_media = false;
+            } elseif ($isNew) {
+                $project->is_placeholder_media = true;
             }
 
             $project->save();
