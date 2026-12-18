@@ -198,12 +198,25 @@
         @apply absolute inset-0 -z-20 bg-cover bg-[center_top] bg-no-repeat;
     }
 
-    .doma-hero-logo-mark {
-        @apply pointer-events-none absolute left-[8%] top-[140px] z-[1] hidden h-auto w-[min(42vw,520px)] max-w-none opacity-95 lg:block;
+    .doma-hero-wordmark {
+        @apply pointer-events-none absolute left-5 top-28 z-[1] lg:left-[8%] lg:top-[140px];
     }
 
-    .doma-hero-logo-mark-mobile {
-        @apply pointer-events-none absolute left-5 top-28 z-[1] h-auto w-[min(70vw,280px)] lg:hidden;
+    .doma-hero-wordmark-frame {
+        @apply relative inline-flex items-center justify-center;
+        color: var(--color-accent);
+        border: 1px solid currentColor;
+        padding: clamp(0.65rem, 1.4vw, 1.15rem) clamp(1rem, 2.4vw, 2rem);
+        outline: 1px solid currentColor;
+        outline-offset: clamp(4px, 0.55vw, 8px);
+    }
+
+    .doma-hero-wordmark-text {
+        @apply font-display font-light leading-none tracking-[0.28em];
+        font-size: clamp(2.75rem, 8.5vw, 6.75rem);
+        color: var(--color-accent);
+        padding-right: 0.08em;
+        text-shadow: 0 1px 0 rgb(28 43 36 / 0.12);
     }
 
     .doma-hero-building {

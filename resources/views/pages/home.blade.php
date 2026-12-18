@@ -7,8 +7,11 @@
 {{-- 1. HERO — Doma Home-02 --}}
 <section class="doma-hero">
     <div class="doma-hero-bg" style="background-image: url('{{ asset('images/doma/background_01.jpg') }}')"></div>
-    <img class="doma-hero-logo-mark fade-up" src="{{ asset('images/logo-naas.jpg') }}" alt="" aria-hidden="true">
-    <img class="doma-hero-logo-mark-mobile fade-up" src="{{ asset('images/logo-naas.jpg') }}" alt="" aria-hidden="true">
+    <div class="doma-hero-wordmark fade-up" aria-hidden="true">
+        <span class="doma-hero-wordmark-frame">
+            <span class="doma-hero-wordmark-text">NAAS</span>
+        </span>
+    </div>
     <img class="doma-hero-building fade-up" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residence">
     <img class="doma-hero-building-mobile" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residence">
 
