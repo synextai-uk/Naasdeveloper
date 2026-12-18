@@ -26,7 +26,8 @@
                 <span class="block h-[2px] w-[14px] bg-current"></span>
             </button>
             <a href="{{ route('home') }}" class="header-logo shrink-0" aria-label="NAAS Developers home">
-                <img src="{{ asset('images/logo-naas.png') }}" alt="NAAS Developers" class="h-10 w-auto sm:h-12" width="250" height="92">
+                <span class="header-logo-mark">NAAS</span>
+                <span class="header-logo-sub">Developers</span>
             </a>
             <nav class="ml-8 hidden items-center gap-8 lg:flex" aria-label="Primary">
                 @foreach ($nav as $item)

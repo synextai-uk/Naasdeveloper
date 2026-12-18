@@ -145,6 +145,24 @@
         @apply text-ink;
     }
 
+    .header-logo {
+        @apply flex flex-col items-start justify-center leading-none;
+    }
+
+    .header-logo-mark {
+        @apply font-display text-[1.55rem] font-light tracking-[0.22em] text-accent sm:text-[1.75rem];
+        padding-right: 0.08em;
+    }
+
+    .header-logo-sub {
+        @apply mt-1 font-ui text-[9px] font-semibold uppercase tracking-[0.42em] text-white/85 sm:text-[10px];
+        padding-right: 0.42em;
+    }
+
+    .site-header.is-scrolled .header-logo-sub {
+        @apply text-ink/70;
+    }
+
     .nav-link {
         @apply relative text-[13px] font-medium text-white/90 transition hover:text-white;
     }
