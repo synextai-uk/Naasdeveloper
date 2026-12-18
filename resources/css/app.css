@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import '@fontsource/selawik/300.css';
+@import '@fontsource/selawik/400.css';
+@import '@fontsource/selawik/600.css';
+@import '@fontsource/selawik/700.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,9 +10,9 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Libre Caslon Text', 'Times New Roman', serif;
-    --font-ui: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Selawik', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Selawik', ui-sans-serif, system-ui, sans-serif;
+    --font-ui: 'Selawik', ui-sans-serif, system-ui, sans-serif;
     --color-ink: #10322d;
     --color-ink-soft: #1a433c;
     --color-mist: #e8efe9;
