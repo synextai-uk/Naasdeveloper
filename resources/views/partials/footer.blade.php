@@ -30,6 +30,12 @@
                 <li><a class="hover:text-accent" href="{{ route('portal') }}">Portal</a></li>
                 <li><a class="hover:text-accent" href="{{ route('why') }}">Why NAAS</a></li>
                 <li><a class="hover:text-accent" href="{{ route('locations.index') }}">Locations</a></li>
+                <li><a class="hover:text-accent" href="{{ route('resources') }}">Resources</a></li>
+                <li><a class="hover:text-accent" href="{{ route('costs.index') }}">Construction Cost</a></li>
+                <li><a class="hover:text-accent" href="{{ route('tools.cost') }}">Cost Calculator</a></li>
+                <li><a class="hover:text-accent" href="{{ route('compare.index') }}">Compare</a></li>
+                <li><a class="hover:text-accent" href="{{ route('checklists.index') }}">Checklists</a></li>
+                <li><a class="hover:text-accent" href="{{ route('glossary') }}">Glossary</a></li>
                 <li><a class="hover:text-accent" href="{{ route('faqs') }}">FAQs</a></li>
                 <li><a class="hover:text-accent" href="{{ route('guides.index') }}">Guides</a></li>
                 <li><a class="hover:text-accent" href="{{ route('tour') }}">Schedule a Tour</a></li>

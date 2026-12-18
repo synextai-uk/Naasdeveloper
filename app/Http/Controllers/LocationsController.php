@@ -28,12 +28,20 @@ class LocationsController extends Controller
             ->limit(6)
             ->get();
 
+        $extras = config('naas_seo.location_extras.'.$slug, []);
+        if (! empty($extras['faqs'])) {
+            $faqs = $extras['faqs'];
+        } else {
+            $faqs = config('naas_content.project_default_faqs.residential');
+        }
+
         return view('pages.locations.show', [
-            'area' => $area,
+            'area' => array_merge($area, $extras),
             'areas' => $areas,
             'projects' => $projects,
             'services' => config('naas.services'),
-            'faqs' => config('naas_content.project_default_faqs.residential'),
+            'faqs' => $faqs,
+            'updatedAt' => config('naas_seo.meta.updated_at'),
         ]);
     }
 }

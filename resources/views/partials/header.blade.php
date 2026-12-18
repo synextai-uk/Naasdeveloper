@@ -5,7 +5,7 @@
         ['label' => 'Services', 'url' => route('services.index'), 'active' => request()->routeIs('services.*')],
         ['label' => 'Process', 'url' => route('process'), 'active' => request()->routeIs('process')],
         ['label' => 'Portal', 'url' => route('portal'), 'active' => request()->routeIs('portal')],
-        ['label' => 'Insights', 'url' => route('insights.index'), 'active' => request()->routeIs('insights.*')],
+        ['label' => 'Resources', 'url' => route('resources'), 'active' => request()->routeIs(['resources', 'tools.*', 'costs.*', 'compare.*', 'checklists.*', 'glossary', 'standards', 'payment', 'guides.*', 'faqs', 'why', 'locations.*'])],
         ['label' => 'About', 'url' => route('about'), 'active' => request()->routeIs('about')],
         ['label' => 'Contact', 'url' => route('contact.show'), 'active' => request()->routeIs('contact.*')],
     ];
@@ -51,6 +51,8 @@
             @foreach ($nav as $item)
                 <a href="{{ $item['url'] }}" class="py-3 text-base font-medium text-ink">{{ $item['label'] }}</a>
             @endforeach
+            <a href="{{ route('resources') }}" class="py-3 text-base font-medium text-ink">Resources &amp; tools</a>
+            <a href="{{ route('costs.index') }}" class="py-3 text-base font-medium text-ink">Construction cost</a>
             <a href="{{ route('portal') }}" class="py-3 text-base font-medium text-ink">Client Portal</a>
             <a href="{{ \App\Support\Naas::whatsappUrl() }}" class="btn-primary mt-3" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </nav>

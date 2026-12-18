@@ -26,10 +26,40 @@
 <section class="section-y bg-white">
     <div class="container-naas grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-            <h2 class="heading-md">What NAAS delivers here</h2>
+            @if (! empty($area['direct_answer']))
+                @include('partials.seo-answer', ['answer' => $area['direct_answer'], 'updatedAt' => $updatedAt ?? null])
+            @endif
+
+            <h2 class="mt-12 heading-md">What NAAS delivers here</h2>
             <p class="mt-4 prose-naas text-base sm:text-lg">
                 {{ $area['body'] ?? ('In '.$area['name'].', we coordinate architecture & planning, complete construction, interior finishing and renovation so society rules, lifestyle briefs and commercial operations stay aligned from drawings to handover.') }}
             </p>
+
+            @if (! empty($area['cost_note']))
+                <div class="mt-8 border border-ink/10 bg-paper p-5 text-sm text-ink/80">
+                    <p class="font-semibold text-ink">Cost planning note</p>
+                    <p class="mt-2">{{ $area['cost_note'] }}</p>
+                    <a href="{{ route('costs.index') }}" class="link-accent mt-3 inline-flex text-sm">Open Islamabad cost hub</a>
+                </div>
+            @endif
+
+            @if (! empty($area['decision_questions']))
+                <h2 class="mt-12 heading-md">Questions to decide before drawings</h2>
+                <ul class="mt-4 space-y-2">
+                    @foreach ($area['decision_questions'] as $q)
+                        <li class="border border-ink/10 px-4 py-3 text-sm">{{ $q }}</li>
+                    @endforeach
+                </ul>
+            @endif
+
+            @if (! empty($area['local_factors']))
+                <h2 class="mt-12 heading-md">Local factors</h2>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                    @foreach ($area['local_factors'] as $factor)
+                        <li class="border border-ink/10 px-3 py-1.5 text-xs font-medium uppercase tracking-wide">{{ $factor }}</li>
+                    @endforeach
+                </ul>
+            @endif
 
             <h2 class="mt-12 heading-md">Services for this area</h2>
             <ul class="mt-6 grid gap-3 sm:grid-cols-2">

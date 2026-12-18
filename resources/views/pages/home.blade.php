@@ -331,8 +331,9 @@
             <h2 class="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Plan your next home or commercial build with NAAS</h2>
             <p class="mx-auto mt-4 max-w-lg text-sm text-white/75">Call or WhatsApp {{ config('naas.phone_display') }} · {{ config('naas.public_email') }}</p>
             <div class="mt-10 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('contact.show') }}" class="btn-primary" data-ga-event="cta_contact" data-ga-label="home_cta">Discuss your project</a>
-                <a href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to request a callback.') }}" class="btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                <a href="{{ route('tour') }}" class="btn-primary" data-ga-event="cta_tour" data-ga-label="home_cta">Schedule a tour</a>
+                <a href="{{ route('tools.cost') }}" class="btn-secondary">Cost calculator</a>
+                <a href="{{ route('resources') }}" class="btn-secondary">Resources hub</a>
             </div>
         </div>
     </div>

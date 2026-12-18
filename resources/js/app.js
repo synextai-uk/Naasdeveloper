@@ -219,4 +219,125 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    function formatPkrCrore(value) {
+        const crore = value / 10000000;
+        if (crore >= 1) {
+            return `PKR ${crore.toFixed(2)} Cr`;
+        }
+        const lakh = value / 100000;
+        return `PKR ${lakh.toFixed(1)} Lakh`;
+    }
+
+    const costForm = document.querySelector('[data-cost-calculator]');
+    if (costForm) {
+        const rates = JSON.parse(costForm.getAttribute('data-rates') || '{}');
+        const coveredInput = costForm.querySelector('[data-cost-covered]');
+        const preset = costForm.querySelector('[data-cost-preset]');
+        const tierSelect = costForm.querySelector('[data-cost-tier]');
+        const run = costForm.querySelector('[data-cost-run]');
+
+        const finishBands = {
+            standard: [rates.finish_standard_min, rates.finish_standard_max],
+            premium: [rates.finish_premium_min, rates.finish_premium_max],
+            luxury: [rates.finish_luxury_min, rates.finish_luxury_max],
+        };
+
+        const calc = () => {
+            const covered = Number(coveredInput?.value || 0);
+            const tier = tierSelect?.value || 'premium';
+            const [fMin, fMax] = finishBands[tier] || finishBands.premium;
+            const greyMin = covered * (rates.grey_min || 3000);
+            const greyMax = covered * (rates.grey_max || 4400);
+            const finishMin = covered * fMin;
+            const finishMax = covered * fMax;
+            const turnMin = greyMin + finishMin;
+            const turnMax = greyMax + finishMax;
+
+            const set = (sel, text) => {
+                const el = document.querySelector(sel);
+                if (el) el.textContent = text;
+            };
+            set('[data-out-grey]', `${formatPkrCrore(greyMin)} – ${formatPkrCrore(greyMax)}`);
+            set('[data-out-finish]', `${formatPkrCrore(finishMin)} – ${formatPkrCrore(finishMax)}`);
+            set('[data-out-turnkey]', `${formatPkrCrore(turnMin)} – ${formatPkrCrore(turnMax)}`);
+            set('[data-out-note]', `${covered.toLocaleString()} sq ft · ${tier} finishing · excludes land & approvals`);
+            trackEvent('tool_cost_calculate', { event_label: tier, value: covered });
+        };
+
+        preset?.addEventListener('change', () => {
+            if (preset.value) coveredInput.value = preset.value;
+        });
+        run?.addEventListener('click', calc);
+        calc();
+    }
+
+    const timelineForm = document.querySelector('[data-timeline-tool]');
+    if (timelineForm) {
+        const base = [
+            { label: 'Consultation & brief', months: 0.5 },
+            { label: 'Design & revisions', months: 1.5 },
+            { label: 'Approvals (variable)', months: 2 },
+            { label: 'Grey structure', months: 5 },
+            { label: 'Finishing', months: 4 },
+            { label: 'Inspection & handover', months: 0.5 },
+        ];
+
+        const run = () => {
+            const scale = Number(timelineForm.querySelector('[data-tl-scale]')?.value || 1);
+            const finish = Number(timelineForm.querySelector('[data-tl-finish]')?.value || 1);
+            const basement = timelineForm.querySelector('[data-tl-basement]')?.checked ? 1.2 : 1;
+            let total = 0;
+            const breakdown = document.querySelector('[data-tl-breakdown]');
+            if (breakdown) breakdown.innerHTML = '';
+            base.forEach((stage) => {
+                let m = stage.months * scale;
+                if (stage.label.includes('Finishing')) m *= finish;
+                if (stage.label.includes('Grey')) m *= basement;
+                total += m;
+                if (breakdown) {
+                    const li = document.createElement('li');
+                    li.className = 'flex justify-between border-b border-ink/10 pb-2';
+                    li.innerHTML = `<span>${stage.label}</span><span class="font-semibold">${m.toFixed(1)} mo</span>`;
+                    breakdown.appendChild(li);
+                }
+            });
+            const totalEl = document.querySelector('[data-tl-total]');
+            if (totalEl) totalEl.textContent = `~${Math.round(total)}`;
+            trackEvent('tool_timeline_calculate', { value: Math.round(total) });
+        };
+
+        timelineForm.querySelector('[data-tl-run]')?.addEventListener('click', run);
+        run();
+    }
+
+    const plotForm = document.querySelector('[data-plot-converter]');
+    if (plotForm) {
+        const toSqft = (unit, amount) => {
+            if (unit === 'sqft') return amount;
+            if (unit === 'sqyd') return amount * 9;
+            if (unit === 'marla') return amount * 225;
+            if (unit === 'kanal') return amount * 4500;
+            return amount;
+        };
+
+        const run = () => {
+            const unit = plotForm.querySelector('[data-plot-unit]')?.value || 'marla';
+            const amount = Number(plotForm.querySelector('[data-plot-amount]')?.value || 0);
+            const sqft = toSqft(unit, amount);
+            const set = (sel, val) => {
+                const el = document.querySelector(sel);
+                if (el) el.textContent = val;
+            };
+            set('[data-out-sqft]', sqft.toLocaleString(undefined, { maximumFractionDigits: 2 }));
+            set('[data-out-sqyd]', (sqft / 9).toLocaleString(undefined, { maximumFractionDigits: 2 }));
+            set('[data-out-marla]', (sqft / 225).toLocaleString(undefined, { maximumFractionDigits: 2 }));
+            set('[data-out-kanal]', (sqft / 4500).toLocaleString(undefined, { maximumFractionDigits: 3 }));
+        };
+
+        plotForm.querySelector('[data-plot-run]')?.addEventListener('click', run);
+        plotForm.querySelector('[data-plot-amount]')?.addEventListener('input', run);
+        plotForm.querySelector('[data-plot-unit]')?.addEventListener('change', run);
+        run();
+    }
 });

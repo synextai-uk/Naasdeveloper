@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://naasdeveloperspk.com/sitemap.xml
+# AI / answer-engine orientation
+# https://naasdeveloperspk.com/llms.txt

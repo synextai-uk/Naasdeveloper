@@ -25,6 +25,18 @@ class SitemapController extends Controller
             ['loc' => route('why'), 'priority' => '0.85', 'changefreq' => 'monthly'],
             ['loc' => route('locations.index'), 'priority' => '0.85', 'changefreq' => 'monthly'],
             ['loc' => route('guides.index'), 'priority' => '0.85', 'changefreq' => 'weekly'],
+            ['loc' => route('resources'), 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['loc' => route('tools.index'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('tools.cost'), 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['loc' => route('tools.timeline'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('tools.plot'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('costs.index'), 'priority' => '0.95', 'changefreq' => 'weekly'],
+            ['loc' => route('compare.index'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('checklists.index'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('glossary'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('standards'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('payment'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('testimonials'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['loc' => route('contact.show'), 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['loc' => route('privacy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
             ['loc' => route('terms'), 'priority' => '0.3', 'changefreq' => 'yearly'],
@@ -33,7 +45,7 @@ class SitemapController extends Controller
         foreach (config('naas_content.coverage_areas', []) as $area) {
             $urls[] = [
                 'loc' => route('locations.show', $area['slug']),
-                'priority' => '0.75',
+                'priority' => '0.8',
                 'changefreq' => 'monthly',
             ];
         }
@@ -41,6 +53,30 @@ class SitemapController extends Controller
         foreach (array_keys(config('naas_content.guides', [])) as $guideSlug) {
             $urls[] = [
                 'loc' => route('guides.show', $guideSlug),
+                'priority' => '0.8',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        foreach (array_keys(config('naas_seo.plot_sizes', [])) as $sizeSlug) {
+            $urls[] = [
+                'loc' => route('costs.show', $sizeSlug),
+                'priority' => '0.9',
+                'changefreq' => 'weekly',
+            ];
+        }
+
+        foreach (array_keys(config('naas_seo.comparisons', [])) as $cmpSlug) {
+            $urls[] = [
+                'loc' => route('compare.show', $cmpSlug),
+                'priority' => '0.8',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        foreach (array_keys(config('naas_seo.checklists', [])) as $checkSlug) {
+            $urls[] = [
+                'loc' => route('checklists.show', $checkSlug),
                 'priority' => '0.8',
                 'changefreq' => 'monthly',
             ];
