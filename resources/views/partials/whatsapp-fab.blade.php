@@ -1,6 +1,6 @@
 <a
     href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS Developers, I’d like to discuss a project in Islamabad.') }}"
-    class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center bg-accent text-white transition duration-300 hover:bg-accent-deep lg:bottom-8 lg:right-8"
+    class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center bg-accent text-ink transition duration-300 hover:bg-accent-deep lg:bottom-8 lg:right-8"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"

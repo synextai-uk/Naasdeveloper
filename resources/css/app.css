@@ -13,13 +13,13 @@
     --font-sans: 'Selawik', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Selawik', ui-sans-serif, system-ui, sans-serif;
     --font-ui: 'Selawik', ui-sans-serif, system-ui, sans-serif;
-    --color-ink: #10322d;
-    --color-ink-soft: #1a433c;
+    --color-ink: #1c2b24;
+    --color-ink-soft: #243830;
     --color-mist: #e8efe9;
     --color-paper: #ffffff;
     --color-cream: #f5eddf;
-    --color-accent: #ad7851;
-    --color-accent-deep: #946643;
+    --color-accent: #c9b37a;
+    --color-accent-deep: #a8945c;
     --color-charcoal: #333333;
     --color-muted: #6b6b6b;
 }
@@ -91,11 +91,11 @@
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2.5 bg-accent px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-white transition duration-300 hover:bg-accent-deep;
+        @apply inline-flex items-center justify-center gap-2.5 bg-accent px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-ink transition duration-300 hover:bg-accent-deep;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2.5 border border-white/70 bg-transparent px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-white transition duration-300 hover:border-accent hover:bg-accent;
+        @apply inline-flex items-center justify-center gap-2.5 border border-white/70 bg-transparent px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-white transition duration-300 hover:border-accent hover:bg-accent hover:text-ink;
     }
 
     .btn-ink {
@@ -139,7 +139,6 @@
         @apply fixed bg-white/95 shadow-[0_1px_0_rgba(16,50,45,0.08)] backdrop-blur-md;
     }
 
-    .site-header.is-scrolled .header-logo,
     .site-header.is-scrolled .nav-link,
     .site-header.is-scrolled .header-phone,
     .site-header.is-scrolled .menu-toggle {
@@ -171,7 +170,7 @@
     .hero-atmosphere {
         background:
             radial-gradient(ellipse 70% 55% at 70% 30%, rgba(173, 120, 81, 0.18), transparent 55%),
-            linear-gradient(155deg, #0a221e 0%, #10322d 45%, #061814 100%);
+            linear-gradient(155deg, #121c18 0%, #1c2b24 45%, #0e1612 100%);
     }
 
     .hero-grid {
@@ -200,11 +199,11 @@
     }
 
     .doma-hero-logo-mark {
-        @apply pointer-events-none absolute left-[12.5%] top-[160px] z-[1] hidden h-auto w-[min(74vw,1064px)] max-w-none lg:block;
+        @apply pointer-events-none absolute left-[8%] top-[140px] z-[1] hidden h-auto w-[min(42vw,520px)] max-w-none opacity-95 lg:block;
     }
 
     .doma-hero-logo-mark-mobile {
-        @apply pointer-events-none absolute left-5 top-28 z-[1] select-none font-ui text-[clamp(4rem,18vw,7rem)] font-bold lowercase leading-none tracking-[-0.05em] text-white lg:hidden;
+        @apply pointer-events-none absolute left-5 top-28 z-[1] h-auto w-[min(70vw,280px)] lg:hidden;
     }
 
     .doma-hero-building {

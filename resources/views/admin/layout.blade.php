@@ -12,7 +12,10 @@
         <header class="border-b border-ink/10 bg-white">
             <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
                 <div class="flex items-center gap-6">
-                    <a href="{{ route('admin.dashboard') }}" class="font-display font-extrabold">NAAS Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-3" aria-label="NAAS Admin">
+                        <img src="{{ asset('images/logo-naas.jpg') }}" alt="NAAS Developers" class="h-9 w-auto" width="250" height="92">
+                        <span class="text-sm font-semibold tracking-wide text-ink/70">Admin</span>
+                    </a>
                     <nav class="hidden gap-4 text-sm sm:flex">
                         <a href="{{ route('admin.projects.index') }}" class="hover:text-accent-deep">Projects</a>
                         <a href="{{ route('admin.posts.index') }}" class="hover:text-accent-deep">Insights</a>

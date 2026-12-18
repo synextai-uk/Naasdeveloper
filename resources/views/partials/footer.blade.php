@@ -1,7 +1,9 @@
 <footer class="bg-ink text-white">
     <div class="container-naas section-y grid gap-12 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16">
         <div>
-            <a href="{{ route('home') }}" class="font-ui text-[28px] font-bold lowercase tracking-tight text-white">naas</a>
+            <a href="{{ route('home') }}" class="inline-block" aria-label="NAAS Developers home">
+                <img src="{{ asset('images/logo-naas.jpg') }}" alt="NAAS Developers" class="h-14 w-auto" width="250" height="92">
+            </a>
             <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">We create thoughtfully designed residential and commercial places that combine contemporary architecture, lasting quality, and exceptional places to call home.</p>
             <div class="mt-8 space-y-2 text-sm text-white/80">
                 <p>
