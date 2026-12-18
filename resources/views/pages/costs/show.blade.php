@@ -46,7 +46,13 @@
                     </tbody>
                 </table>
             </div>
-            <p class="mt-3 text-xs text-ink/55">{{ $rates['disclaimer'] }} Typical covered area assumed ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft.</p>
+            @if (! empty($bandBasis))
+                <p class="mt-3 text-xs text-ink/55">{{ $bandBasis }}</p>
+            @endif
+            <p class="mt-2 text-xs text-ink/55">{{ $rates['disclaimer'] }} Typical covered area assumed ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft.</p>
+            @if (! empty($size['measurement_note']))
+                <p class="mt-2 text-xs text-ink/55">{{ $size['measurement_note'] }}</p>
+            @endif
 
             <h2 class="mt-12 heading-md">FAQs</h2>
             @include('partials.faq', ['faqs' => $size['faqs']])

@@ -14,11 +14,27 @@
 <section class="section-y bg-white">
     <div class="container-naas max-w-3xl">
         @include('partials.seo-answer', ['answer' => $item['direct_answer'], 'updatedAt' => $updatedAt])
+
+        @foreach ($item['sections'] ?? [] as $section)
+            <h2 class="mt-12 heading-md">{{ $section['h'] }}</h2>
+            <p class="mt-4 prose-naas text-base sm:text-lg">{{ $section['p'] }}</p>
+        @endforeach
+
         <ol class="mt-10 space-y-3">
             @foreach ($item['items'] as $i => $line)
+                @php
+                    $num = is_array($line) ? ($line['n'] ?? ($i + 1)) : ($i + 1);
+                    $title = is_array($line) ? ($line['title'] ?? '') : $line;
+                    $detail = is_array($line) ? ($line['detail'] ?? null) : null;
+                @endphp
                 <li class="flex gap-4 border border-ink/10 bg-paper px-4 py-4 text-sm">
-                    <span class="font-display text-lg font-bold text-accent">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                    <span class="pt-0.5">{{ $line }}</span>
+                    <span class="font-display text-lg font-bold text-accent">{{ str_pad((string) $num, 2, '0', STR_PAD_LEFT) }}</span>
+                    <div class="pt-0.5">
+                        <p class="font-semibold text-ink">{{ $title }}</p>
+                        @if ($detail)
+                            <p class="mt-1 text-ink/70">{{ $detail }}</p>
+                        @endif
+                    </div>
                 </li>
             @endforeach
         </ol>

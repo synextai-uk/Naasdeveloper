@@ -14,27 +14,52 @@
 <section class="section-y bg-white">
     <div class="container-naas max-w-4xl">
         @include('partials.seo-answer', ['answer' => $item['direct_answer'], 'updatedAt' => $updatedAt])
-        <div class="mt-10 overflow-x-auto border border-ink/10">
-            <table class="w-full min-w-[560px] text-left text-sm">
-                <thead class="bg-ink text-paper">
-                    <tr>
-                        <th class="px-4 py-3">Criteria</th>
-                        <th class="px-4 py-3">{{ $item['left'] }}</th>
-                        <th class="px-4 py-3">{{ $item['right'] }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($item['rows'] as $row)
-                        <tr class="border-t border-ink/10">
-                            <td class="px-4 py-3 font-medium">{{ $row[0] }}</td>
-                            <td class="px-4 py-3">{{ $row[1] }}</td>
-                            <td class="px-4 py-3">{{ $row[2] }}</td>
+
+        @if (! empty($item['table']['rows']))
+            <div class="mt-10 overflow-x-auto border border-ink/10">
+                <table class="w-full min-w-[560px] text-left text-sm">
+                    <thead class="bg-ink text-paper">
+                        <tr>
+                            @foreach (($item['table']['headers'] ?? ['Criteria', 'Option A', 'Option B']) as $header)
+                                <th class="px-4 py-3">{{ $header }}</th>
+                            @endforeach
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-        @foreach ($item['sections'] as $section)
+                    </thead>
+                    <tbody>
+                        @foreach ($item['table']['rows'] as $row)
+                            <tr class="border-t border-ink/10">
+                                @foreach ($row as $i => $cell)
+                                    <td class="px-4 py-3 {{ $i === 0 ? 'font-medium' : '' }}">{{ $cell }}</td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @elseif (! empty($item['rows']))
+            <div class="mt-10 overflow-x-auto border border-ink/10">
+                <table class="w-full min-w-[560px] text-left text-sm">
+                    <thead class="bg-ink text-paper">
+                        <tr>
+                            <th class="px-4 py-3">Criteria</th>
+                            <th class="px-4 py-3">{{ $item['left'] ?? 'Option A' }}</th>
+                            <th class="px-4 py-3">{{ $item['right'] ?? 'Option B' }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($item['rows'] as $row)
+                            <tr class="border-t border-ink/10">
+                                <td class="px-4 py-3 font-medium">{{ $row[0] }}</td>
+                                <td class="px-4 py-3">{{ $row[1] }}</td>
+                                <td class="px-4 py-3">{{ $row[2] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+
+        @foreach ($item['sections'] ?? [] as $section)
             <h2 class="mt-12 heading-md">{{ $section['h'] }}</h2>
             <p class="mt-4 prose-naas text-base sm:text-lg">{{ $section['p'] }}</p>
         @endforeach

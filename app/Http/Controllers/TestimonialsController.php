@@ -10,7 +10,7 @@ class TestimonialsController extends Controller
     {
         return view('pages.testimonials', [
             'items' => config('naas_seo.testimonials', []),
-            'faqs' => config('naas_seo.testimonials_faqs', []),
+            'faqs' => config('naas_seo.testimonials_faqs', config('naas_seo.testimonials_page.faqs', [])),
             'updatedAt' => config('naas_seo.meta.updated_at'),
         ]);
     }

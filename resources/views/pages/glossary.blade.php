@@ -13,10 +13,13 @@
 </section>
 <section class="section-y bg-white">
     <div class="container-naas max-w-3xl">
-        @include('partials.seo-answer', ['answer' => $directAnswer, 'updatedAt' => $updatedAt])
+        @include('partials.seo-answer', [
+            'answer' => config('naas_seo.glossary_page.direct_answer', $directAnswer),
+            'updatedAt' => $updatedAt,
+        ])
         <div class="mt-10 space-y-4">
             @foreach ($terms as $term)
-                <article id="{{ \Illuminate\Support\Str::slug($term['term']) }}" class="border border-ink/10 p-5">
+                <article id="{{ $term['slug'] ?? \Illuminate\Support\Str::slug($term['term']) }}" class="border border-ink/10 p-5">
                     <h2 class="font-display text-xl font-bold">{{ $term['term'] }}</h2>
                     <p class="mt-2 text-sm leading-relaxed text-ink/75">{{ $term['definition'] }}</p>
                 </article>
