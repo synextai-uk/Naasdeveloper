@@ -128,21 +128,15 @@
 
     /* —— Doma header —— */
     .site-header {
-        @apply absolute inset-x-0 top-0 z-50 transition duration-300;
+        @apply absolute inset-x-0 top-0 z-50 bg-ink transition duration-300;
     }
 
     .site-header[data-home-header='1'] {
-        background: rgba(16, 50, 45, 0.28);
+        @apply bg-ink;
     }
 
     .site-header.is-scrolled {
-        @apply fixed bg-white/95 shadow-[0_1px_0_rgba(16,50,45,0.08)] backdrop-blur-md;
-    }
-
-    .site-header.is-scrolled .nav-link,
-    .site-header.is-scrolled .header-phone,
-    .site-header.is-scrolled .menu-toggle {
-        @apply text-ink;
+        @apply fixed bg-ink shadow-[0_1px_0_rgba(0,0,0,0.18)];
     }
 
     .header-logo {
@@ -150,17 +144,13 @@
     }
 
     .header-logo-mark {
-        @apply font-display text-[1.55rem] font-bold tracking-[0.22em] text-accent sm:text-[1.75rem];
+        @apply font-display text-[1.55rem] font-medium tracking-[0.22em] text-accent sm:text-[1.75rem];
         padding-right: 0.08em;
     }
 
     .header-logo-sub {
-        @apply mt-1 font-ui text-[9px] font-semibold uppercase tracking-[0.42em] text-white/85 sm:text-[10px];
+        @apply mt-1 font-ui text-[9px] font-medium uppercase tracking-[0.42em] text-white/80 sm:text-[10px];
         padding-right: 0.42em;
-    }
-
-    .site-header.is-scrolled .header-logo-sub {
-        @apply text-ink/70;
     }
 
     .nav-link {
@@ -174,10 +164,6 @@
     .nav-link-active::after {
         content: '';
         @apply absolute inset-x-1 -bottom-2 h-px bg-accent;
-    }
-
-    .site-header.is-scrolled .nav-link-active::after {
-        @apply bg-accent;
     }
 
     /* —— Inner page heroes (non-home) —— */
@@ -216,27 +202,6 @@
         @apply absolute inset-0 -z-20 bg-cover bg-[center_top] bg-no-repeat;
     }
 
-    .doma-hero-wordmark {
-        @apply pointer-events-none absolute left-5 top-28 z-[1] lg:left-[8%] lg:top-[140px];
-    }
-
-    .doma-hero-wordmark-frame {
-        @apply relative inline-flex items-center justify-center;
-        color: var(--color-accent);
-        border: 1px solid currentColor;
-        padding: clamp(0.65rem, 1.4vw, 1.15rem) clamp(1rem, 2.4vw, 2rem);
-        outline: 1px solid currentColor;
-        outline-offset: clamp(4px, 0.55vw, 8px);
-    }
-
-    .doma-hero-wordmark-text {
-        @apply font-display font-light leading-none tracking-[0.28em];
-        font-size: clamp(2.75rem, 8.5vw, 6.75rem);
-        color: var(--color-accent);
-        padding-right: 0.08em;
-        text-shadow: 0 1px 0 rgb(28 43 36 / 0.12);
-    }
-
     .doma-hero-building {
         @apply pointer-events-none absolute bottom-0 left-0 z-[2] hidden h-auto w-[min(100%,1425px)] max-w-none lg:block;
     }
@@ -263,11 +228,11 @@
     }
 
     .doma-hero-copy-bottom {
-        @apply relative z-10 mt-auto max-w-[368px] pb-8 pt-16 lg:pb-12 lg:pt-0;
+        @apply relative z-10 mt-auto max-w-[540px] pb-8 pt-16 lg:pb-12 lg:pt-0;
     }
 
     .doma-hero-lead {
-        @apply font-ui text-[clamp(1.25rem,2.2vw,32px)] font-normal leading-[1.3] text-white;
+        @apply font-ui text-[clamp(1.55rem,3vw,42px)] font-normal leading-[1.3] text-white;
     }
 
     .doma-thought-title {
