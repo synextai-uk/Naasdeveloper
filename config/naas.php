@@ -36,6 +36,10 @@ return [
 
     'website_url' => env('NAAS_WEBSITE_URL', 'https://naasdeveloperspk.com/'),
 
+    'maps_url' => env('NAAS_MAPS_URL', 'https://www.google.com/maps/search/?api=1&query=33.58213,72.862954'),
+
+    'yellpk_url' => env('NAAS_YELLPK_URL', 'https://naas-developers.yellpk.com/'),
+
     'lead_notification_email' => env('LEAD_NOTIFICATION_EMAIL', 'info@naasdeveloperspk.com'),
 
     'public_email' => env('NAAS_PUBLIC_EMAIL', 'info@naasdeveloperspk.com'),
@@ -117,6 +121,8 @@ return [
                 ['q' => 'Do you handle society and authority approvals?', 'a' => 'We support approvals and documentation as part of pre-construction planning. Requirements vary by location and project type — we clarify scope during consultation.'],
                 ['q' => 'Can you work from an existing plot and lifestyle brief?', 'a' => 'Yes. Consultation captures how you live, host, and move through the home so layouts reflect daily use — not only elevations.'],
                 ['q' => 'Is 3D visualization included?', 'a' => '3D visualization is part of our architecture and planning capability. We confirm deliverables when the design scope is set.'],
+                ['q' => 'Can architecture be commissioned without construction?', 'a' => 'Yes. Architecture & planning can be engaged as a standalone service, or as the first phase of a turnkey build with NAAS.'],
+                ['q' => 'How long does design typically take?', 'a' => 'Duration depends on plot complexity, revision cycles and approval requirements. We outline a design programme after consultation and site assessment.'],
             ],
         ],
         'complete-construction' => [
@@ -137,6 +143,8 @@ return [
                 ['q' => 'What does grey structure include?', 'a' => 'Grey structure covers the structural shell and related civil works defined in your agreed scope. We document inclusions and exclusions before construction starts.'],
                 ['q' => 'How do you supervise each project?', 'a' => 'Our approach combines professional planning, dedicated supervision and transparent communication through each stage of execution.'],
                 ['q' => 'Can construction progress be tracked online?', 'a' => 'Yes. Clients use our exclusive Client Portal for milestone visibility during the build.'],
+                ['q' => 'Do you manage electrical, plumbing and HVAC?', 'a' => 'MEP coordination is part of complete construction packages as defined in your scope — electrical, plumbing and HVAC are planned with the structure, not as afterthoughts.'],
+                ['q' => 'What if site conditions change mid-build?', 'a' => 'Material or sequence changes are documented for cost and programme impact before execution, so decisions stay transparent.'],
             ],
         ],
         'interior-finishing' => [
@@ -158,6 +166,8 @@ return [
                 ['q' => 'Can finishing selections be customized?', 'a' => 'Yes. Finishes are tailored to modern, luxury or classic directions based on your brief and approved samples.'],
                 ['q' => 'Should samples be reviewed on site?', 'a' => 'Where practical, review samples in the space where they will be installed — light and surrounding materials change how finishes read.'],
                 ['q' => 'Do you coordinate finishing with construction?', 'a' => 'Turnkey projects keep planning, construction and finishing under one coordinated team so decisions stay aligned.'],
+                ['q' => 'Which rooms are typically included?', 'a' => 'Scopes often cover flooring, kitchens, bathrooms, woodwork, false ceilings, paint, lighting and decorative finishes — confirmed item by item in your package.'],
+                ['q' => 'Can finishing start on an existing grey structure?', 'a' => 'Yes. We assess the existing shell and define a finishing scope that matches its condition and your design direction.'],
             ],
         ],
         'renovation-remodeling' => [
@@ -176,6 +186,8 @@ return [
                 ['q' => 'Should renovation start with finishes or layout?', 'a' => 'Start by identifying what needs to change functionally — circulation, storage, lighting — then select finishes that support those priorities.'],
                 ['q' => 'Can you renovate without a full rebuild?', 'a' => 'Often yes. We assess existing conditions and define a scope that separates essential improvements from purely cosmetic changes.'],
                 ['q' => 'How do we define renovation scope?', 'a' => 'Consultation and site assessment establish priorities, then cost and scope are agreed before work proceeds.'],
+                ['q' => 'Can occupied homes be renovated in phases?', 'a' => 'Where practical, we phase work to reduce disruption — kitchens, baths or floors sequenced around how you use the home.'],
+                ['q' => 'Do renovations include MEP updates?', 'a' => 'Electrical, plumbing or HVAC updates can be included when the assessment shows they are required for safety or the new layout.'],
             ],
         ],
     ],

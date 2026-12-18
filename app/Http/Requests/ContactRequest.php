@@ -26,6 +26,10 @@ class ContactRequest extends FormRequest
             'preferred_contact' => ['required', Rule::in(['whatsapp', 'call', 'email'])],
             'consent' => ['accepted'],
             'website' => ['nullable', 'string'], // honeypot — discarded in controller
+            'tour_intent' => ['nullable', 'string', 'max:80'],
+            'preferred_slot' => ['nullable', 'string', 'max:120'],
+            'attendees' => ['nullable', 'string', 'max:40'],
+            'from_tour' => ['nullable', 'boolean'],
         ];
     }
 

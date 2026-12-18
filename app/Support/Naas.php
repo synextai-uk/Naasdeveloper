@@ -29,6 +29,30 @@ class Naas
             return null;
         }
 
-        return array_merge($services[$slug], ['slug' => $slug]);
+        $service = array_merge($services[$slug], ['slug' => $slug]);
+        $extras = config('naas_content.service_extras.'.$slug, []);
+
+        return array_merge($service, $extras);
+    }
+
+    public static function projectFaqs(string $slug, string $type): array
+    {
+        $specific = config('naas_content.project_faqs.'.$slug);
+
+        if (is_array($specific) && count($specific) >= 5) {
+            return $specific;
+        }
+
+        $defaults = config('naas_content.project_default_faqs.'.$type, config('naas_content.project_default_faqs.residential', []));
+
+        return array_values(array_filter(array_merge($specific ?? [], $defaults)));
+    }
+
+    public static function socialLinks(): array
+    {
+        return array_values(array_filter(
+            config('naas_content.social', []),
+            fn ($item) => filled($item['url'] ?? null)
+        ));
     }
 }

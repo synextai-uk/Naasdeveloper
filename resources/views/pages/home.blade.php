@@ -130,7 +130,7 @@
             <h3 class="mt-4 font-display text-[clamp(1.5rem,2.5vw,2rem)] text-white" data-room-title>Premium Glazing</h3>
             <p class="mt-4 text-[15px] leading-relaxed text-white/75" data-room-copy>High-performance glass improves efficiency and natural illumination.</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('contact.show') }}" class="btn-primary">Schedule A Tour</a>
+                <a href="{{ route('tour') }}" class="btn-primary">Schedule A Tour</a>
                 <a href="{{ route('projects.index') }}" class="btn-secondary">Download</a>
             </div>
         </div>

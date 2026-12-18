@@ -4,6 +4,7 @@
         ['label' => 'Projects', 'url' => route('projects.index'), 'active' => request()->routeIs('projects.*')],
         ['label' => 'Services', 'url' => route('services.index'), 'active' => request()->routeIs('services.*')],
         ['label' => 'Process', 'url' => route('process'), 'active' => request()->routeIs('process')],
+        ['label' => 'Portal', 'url' => route('portal'), 'active' => request()->routeIs('portal')],
         ['label' => 'Insights', 'url' => route('insights.index'), 'active' => request()->routeIs('insights.*')],
         ['label' => 'About', 'url' => route('about'), 'active' => request()->routeIs('about')],
         ['label' => 'Contact', 'url' => route('contact.show'), 'active' => request()->routeIs('contact.*')],
@@ -38,7 +39,7 @@
                 @endforeach
             </nav>
             <a href="tel:+{{ config('naas.whatsapp_e164') }}" class="header-phone hidden text-[14px] font-medium text-white xl:inline">{{ config('naas.phone_display') }}</a>
-            <a href="{{ route('contact.show') }}" class="btn-primary !py-3.5 !text-[12px] sm:!px-5" data-ga-event="cta_contact" data-ga-label="header">
+            <a href="{{ route('tour') }}" class="btn-primary !py-3.5 !text-[12px] sm:!px-5" data-ga-event="cta_tour" data-ga-label="header">
                 Schedule A Tour
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             </a>

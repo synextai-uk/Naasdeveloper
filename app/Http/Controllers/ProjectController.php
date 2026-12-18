@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Support\Naas;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -49,6 +50,8 @@ class ProjectController extends Controller
             'project' => $project->load('images'),
             'related' => $related,
             'services' => $services,
+            'faqs' => Naas::projectFaqs($project->slug, $project->type),
+            'why' => config('naas_content.why_pillars'),
         ]);
     }
 }

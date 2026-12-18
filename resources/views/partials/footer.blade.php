@@ -17,19 +17,22 @@
                 <p class="max-w-sm text-white/60">{{ config('naas.address') }}</p>
             </div>
             <ul class="mt-8 flex flex-wrap gap-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                @if (config('naas.linkedin_url'))
-                    <li><a class="hover:text-accent" href="{{ config('naas.linkedin_url') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                @endif
-                @if (config('naas.facebook_url'))
-                    <li><a class="hover:text-accent" href="{{ config('naas.facebook_url') }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                @endif
-                <li><a class="hover:text-accent" href="{{ config('naas.portal_url') }}" target="_blank" rel="noopener noreferrer">Client Portal</a></li>
+                @foreach (\App\Support\Naas::socialLinks() as $social)
+                    <li><a class="hover:text-accent" href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer">{{ $social['label'] }}</a></li>
+                @endforeach
+                <li><a class="hover:text-accent" href="{{ config('naas.portal_url') }}" target="_blank" rel="noopener noreferrer">Client Portal Login</a></li>
             </ul>
             <ul class="mt-6 flex flex-wrap gap-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">
                 <li><a class="hover:text-accent" href="{{ route('home') }}">Home</a></li>
                 <li><a class="hover:text-accent" href="{{ route('projects.index') }}">Projects</a></li>
                 <li><a class="hover:text-accent" href="{{ route('services.index') }}">Services</a></li>
                 <li><a class="hover:text-accent" href="{{ route('process') }}">Process</a></li>
+                <li><a class="hover:text-accent" href="{{ route('portal') }}">Portal</a></li>
+                <li><a class="hover:text-accent" href="{{ route('why') }}">Why NAAS</a></li>
+                <li><a class="hover:text-accent" href="{{ route('locations.index') }}">Locations</a></li>
+                <li><a class="hover:text-accent" href="{{ route('faqs') }}">FAQs</a></li>
+                <li><a class="hover:text-accent" href="{{ route('guides.index') }}">Guides</a></li>
+                <li><a class="hover:text-accent" href="{{ route('tour') }}">Schedule a Tour</a></li>
                 <li><a class="hover:text-accent" href="{{ route('contact.show') }}">Contact</a></li>
             </ul>
         </div>

@@ -13,6 +13,10 @@ class AboutController extends Controller
             'ceo' => config('naas.ceo'),
             'team' => config('naas.team'),
             'commitments' => config('naas.commitments'),
+            'values' => config('naas_content.about_values'),
+            'milestones' => config('naas_content.about_milestones'),
+            'coverage' => config('naas_content.coverage_areas'),
+            'stats' => config('naas_content.stats'),
         ]);
     }
 }

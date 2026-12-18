@@ -14,16 +14,37 @@ class SitemapController extends Controller
     {
         $urls = [
             ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
-            ['loc' => route('about'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => route('about'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('services.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('projects.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('process'), 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['loc' => route('insights.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
-            ['loc' => route('portal'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => route('portal'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('tour'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('faqs'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('why'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('locations.index'), 'priority' => '0.85', 'changefreq' => 'monthly'],
+            ['loc' => route('guides.index'), 'priority' => '0.85', 'changefreq' => 'weekly'],
             ['loc' => route('contact.show'), 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['loc' => route('privacy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
             ['loc' => route('terms'), 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
+
+        foreach (config('naas_content.coverage_areas', []) as $area) {
+            $urls[] = [
+                'loc' => route('locations.show', $area['slug']),
+                'priority' => '0.75',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        foreach (array_keys(config('naas_content.guides', [])) as $guideSlug) {
+            $urls[] = [
+                'loc' => route('guides.show', $guideSlug),
+                'priority' => '0.8',
+                'changefreq' => 'monthly',
+            ];
+        }
 
         foreach (array_keys(Naas::services()) as $slug) {
             $urls[] = [
