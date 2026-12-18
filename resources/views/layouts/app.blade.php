@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="google-site-verification" content="i7kbxyTAncJ-Akh001ZNf4A7BKpcOlSUNtK6uCdhTFw" />
     <title>@yield('title', config('app.name').' | Luxury Construction in Islamabad')</title>
     <meta name="description" content="@yield('meta_description', 'NAAS Developers — residential and commercial construction in Islamabad. Architecture, turnkey build, premium finishing. Luxury. Precision. Permanence.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
