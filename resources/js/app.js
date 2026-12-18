@@ -81,6 +81,59 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const logoRoot = document.querySelector('[data-logo-typewriter]');
+    if (logoRoot) {
+        const markLine = logoRoot.querySelector('.header-logo-mark');
+        const subLine = logoRoot.querySelector('.header-logo-sub');
+        const markTyped = markLine?.querySelector('.header-logo-typed');
+        const subTyped = subLine?.querySelector('.header-logo-typed');
+        const markText = markLine?.getAttribute('data-logo-type') || 'NAAS';
+        const subText = subLine?.getAttribute('data-logo-type') || 'DEVELOPERS';
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        const typeInto = async (el, text, speed = 110) => {
+            el.textContent = '';
+            for (let i = 0; i < text.length; i += 1) {
+                el.textContent += text[i];
+                await wait(speed);
+            }
+        };
+
+        const eraseFrom = async (el, speed = 55) => {
+            while (el.textContent.length > 0) {
+                el.textContent = el.textContent.slice(0, -1);
+                await wait(speed);
+            }
+        };
+
+        const runLogoTypewriter = async () => {
+            if (!markTyped || !subTyped) return;
+
+            if (reduceMotion) {
+                markTyped.textContent = markText;
+                subTyped.textContent = subText;
+                return;
+            }
+
+            while (true) {
+                logoRoot.classList.remove('is-typing-sub');
+                await typeInto(markTyped, markText, 120);
+                await wait(280);
+                logoRoot.classList.add('is-typing-sub');
+                await typeInto(subTyped, subText, 70);
+                await wait(2200);
+                await eraseFrom(subTyped, 40);
+                logoRoot.classList.remove('is-typing-sub');
+                await eraseFrom(markTyped, 50);
+                await wait(450);
+            }
+        };
+
+        runLogoTypewriter();
+    }
+
     const reveals = document.querySelectorAll('.reveal');
 
     if (reduceMotion) {

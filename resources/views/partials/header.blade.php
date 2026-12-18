@@ -25,9 +25,9 @@
                 <span class="block h-[2px] w-6 bg-current"></span>
                 <span class="block h-[2px] w-[14px] bg-current"></span>
             </button>
-            <a href="{{ route('home') }}" class="header-logo shrink-0" aria-label="NAAS Developers home">
-                <span class="header-logo-mark">NAAS</span>
-                <span class="header-logo-sub">Developers</span>
+            <a href="{{ route('home') }}" class="header-logo shrink-0" aria-label="NAAS Developers home" data-logo-typewriter>
+                <span class="header-logo-mark" data-logo-type="NAAS"><span class="header-logo-typed"></span><span class="header-logo-caret" aria-hidden="true"></span></span>
+                <span class="header-logo-sub" data-logo-type="DEVELOPERS"><span class="header-logo-typed"></span></span>
             </a>
         </div>
 
