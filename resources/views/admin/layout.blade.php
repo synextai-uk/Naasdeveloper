@@ -13,7 +13,7 @@
             <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-3" aria-label="NAAS Admin">
-                        <img src="{{ asset('images/logo-naas.jpg') }}" alt="NAAS Developers" class="h-9 w-auto" width="250" height="92">
+                        <img src="{{ asset('images/logo-naas.png') }}" alt="NAAS Developers" class="h-9 w-auto" width="250" height="92">
                         <span class="text-sm font-semibold tracking-wide text-ink/70">Admin</span>
                     </a>
                     <nav class="hidden gap-4 text-sm sm:flex">

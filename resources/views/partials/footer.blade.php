@@ -2,7 +2,7 @@
     <div class="container-naas section-y grid gap-12 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16">
         <div>
             <a href="{{ route('home') }}" class="inline-block" aria-label="NAAS Developers home">
-                <img src="{{ asset('images/logo-naas.jpg') }}" alt="NAAS Developers" class="h-14 w-auto" width="250" height="92">
+                <img src="{{ asset('images/logo-naas.png') }}" alt="NAAS Developers" class="h-14 w-auto" width="250" height="92">
             </a>
             <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">NAAS Developers (Pvt) Ltd — residential, commercial and turnkey construction in Islamabad. Architecture, grey structure, premium finishing and renovation under one roof.</p>
             <div class="mt-8 space-y-2 text-sm text-white/80">
