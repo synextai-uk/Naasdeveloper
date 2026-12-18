@@ -333,14 +333,4 @@
     </div>
 </section>
 
-{{-- 12. IMAGE STRIP — large stacked images --}}
-<section class="bg-cream">
-    <div class="image-stack">
-        @foreach (['grid_1.jpg','grid_2.jpg','grid_3.jpg','grid_4.jpg','grid_5.jpg'] as $img)
-            <div class="image-stack-item">
-                <img src="{{ asset('images/doma/'.$img) }}" alt="" loading="lazy">
-            </div>
-        @endforeach
-    </div>
-</section>
 @endsection
