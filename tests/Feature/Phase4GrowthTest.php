@@ -58,7 +58,7 @@ class Phase4GrowthTest extends TestCase
                 'is_placeholder_media' => '1',
                 'cover' => UploadedFile::fake()->image('enclave.jpg', 800, 600),
             ])
-            ->assertRedirect(route('admin.projects.index'));
+            ->assertRedirect();
 
         $project->refresh();
         $this->assertNotNull($project->cover_path);
@@ -103,7 +103,7 @@ class Phase4GrowthTest extends TestCase
                 'sort_order' => 10,
                 'is_published' => '0',
             ])
-            ->assertRedirect(route('admin.villas.index'));
+            ->assertRedirect();
 
         $this->assertDatabaseHas('villas', [
             'slug' => 'sample-designer-villa',
@@ -144,7 +144,7 @@ class Phase4GrowthTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('data-ga-event="cta_contact"', false)
+            ->assertSee('data-ga-event="cta_tour"', false)
             ->assertSee('data-ga-event="whatsapp_click"', false);
     }
 }

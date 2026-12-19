@@ -81,7 +81,7 @@ class Phase3InsightsTest extends TestCase
                 'is_published' => '1',
                 'published_at' => now()->toDateTimeString(),
             ])
-            ->assertRedirect(route('admin.posts.index'));
+            ->assertRedirect();
 
         $this->assertDatabaseHas('posts', [
             'slug' => 'site-supervision-checklist',

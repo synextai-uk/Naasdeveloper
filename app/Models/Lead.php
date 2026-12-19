@@ -17,7 +17,18 @@ class Lead extends Model
         'message',
         'preferred_contact',
         'source_url',
+        'form_origin',
+        'is_read',
+        'ip',
+        'user_agent',
         'status',
         'notes',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_read' => 'boolean',
+        ];
+    }
 }

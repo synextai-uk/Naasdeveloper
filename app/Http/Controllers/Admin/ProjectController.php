@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\ProjectImage;
+use App\Support\CmsWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,9 +15,16 @@ use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $projects = Project::query()->orderBy('sort_order')->orderBy('title')->paginate(20);
+        $projects = Project::query()
+            ->with('seoAudit')
+            ->when($request->string('q')->toString(), fn ($q, $term) => $q->where('title', 'like', '%'.$term.'%'))
+            ->when($request->string('type')->toString(), fn ($q, $type) => $q->where('type', $type))
+            ->orderBy('sort_order')
+            ->orderBy('title')
+            ->paginate(20)
+            ->withQueryString();
 
         return view('admin.projects.index', compact('projects'));
     }
@@ -24,34 +32,35 @@ class ProjectController extends Controller
     public function create(): View
     {
         return view('admin.projects.form', [
-            'project' => new Project(['is_published' => true, 'is_placeholder_media' => true]),
+            'project' => new Project(['is_published' => true, 'is_placeholder_media' => true, 'type' => 'residential']),
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
         $data['scope_tags'] = $this->parseTags($request->input('scope_tags_text'));
         $data['published_at'] = ($data['is_published'] ?? false) ? now() : null;
 
         $project = Project::query()->create($data);
-        $this->storeMedia($request, $project);
+        $this->storeMedia($request, $project, $writer);
+        $writer->sync($project, $request, $this->auditExtra($project));
 
-        return redirect()->route('admin.projects.index')->with('success', 'Project created.');
+        return redirect()->route('admin.projects.edit', $project)->with('success', 'Project created.');
     }
 
     public function edit(Project $project): View
     {
-        $project->load('images');
+        $project->load(['images', 'faqs', 'seo', 'seoAudit']);
 
         return view('admin.projects.form', compact('project'));
     }
 
-    public function update(Request $request, Project $project): RedirectResponse
+    public function update(Request $request, Project $project, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request, $project->id);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
         $data['scope_tags'] = $this->parseTags($request->input('scope_tags_text'));
 
         if (($data['is_published'] ?? false) && ! $project->published_at) {
@@ -59,7 +68,7 @@ class ProjectController extends Controller
         }
 
         $project->update($data);
-        $this->storeMedia($request, $project->fresh());
+        $this->storeMedia($request, $project->fresh(), $writer);
 
         if ($request->boolean('remove_cover') && $project->cover_path) {
             Storage::disk('public')->delete($project->cover_path);
@@ -79,7 +88,9 @@ class ProjectController extends Controller
             $project->update(['is_placeholder_media' => false]);
         }
 
-        return redirect()->route('admin.projects.index')->with('success', 'Project updated.');
+        $writer->sync($project->fresh(['images', 'faqs', 'seo']), $request, $this->auditExtra($project->fresh()));
+
+        return redirect()->route('admin.projects.edit', $project)->with('success', 'Project updated.');
     }
 
     public function destroy(Project $project): RedirectResponse
@@ -90,18 +101,21 @@ class ProjectController extends Controller
         foreach ($project->images as $image) {
             Storage::disk('public')->delete($image->path);
         }
+        $project->faqs()->delete();
+        $project->seo()->delete();
+        $project->seoAudit()->delete();
         $project->delete();
 
         return redirect()->route('admin.projects.index')->with('success', 'Project deleted.');
     }
 
-    private function storeMedia(Request $request, Project $project): void
+    private function storeMedia(Request $request, Project $project, CmsWriter $writer): void
     {
         if ($request->hasFile('cover')) {
             if ($project->cover_path) {
                 Storage::disk('public')->delete($project->cover_path);
             }
-            $path = $request->file('cover')->store('projects/'.$project->slug, 'public');
+            $path = $writer->storeUpload($request->file('cover'), 'projects/'.$project->slug, $request->input('cover_alt', $project->title));
             $project->update([
                 'cover_path' => $path,
                 'is_placeholder_media' => false,
@@ -112,7 +126,7 @@ class ProjectController extends Controller
             $sort = (int) ($project->images()->max('sort_order') ?? 0);
             foreach ($request->file('gallery') as $file) {
                 $sort += 10;
-                $path = $file->store('projects/'.$project->slug, 'public');
+                $path = $writer->storeUpload($file, 'projects/'.$project->slug, $project->title);
                 ProjectImage::query()->create([
                     'project_id' => $project->id,
                     'path' => $path,
@@ -136,24 +150,19 @@ class ProjectController extends Controller
             'body' => ['nullable', 'string'],
             'scope_tags_text' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'seo_title' => ['nullable', 'string', 'max:180'],
-            'seo_description' => ['nullable', 'string', 'max:300'],
             'is_featured' => ['sometimes', 'boolean'],
             'is_published' => ['sometimes', 'boolean'],
             'is_placeholder_media' => ['sometimes', 'boolean'],
             'cover' => ['nullable', 'image', 'max:5120'],
             'gallery' => ['nullable', 'array'],
             'gallery.*' => ['image', 'max:5120'],
-            'remove_cover' => ['sometimes', 'boolean'],
-            'remove_images' => ['nullable', 'array'],
-            'remove_images.*' => ['integer'],
         ]);
 
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_published'] = $request->boolean('is_published');
         $data['is_placeholder_media'] = $request->boolean('is_placeholder_media');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
-        unset($data['scope_tags_text'], $data['cover'], $data['gallery'], $data['remove_cover'], $data['remove_images']);
+        unset($data['cover'], $data['gallery']);
 
         return $data;
     }
@@ -164,10 +173,19 @@ class ProjectController extends Controller
             return [];
         }
 
-        return collect(explode(',', $text))
-            ->map(fn ($t) => trim($t))
-            ->filter()
-            ->values()
-            ->all();
+        return collect(explode(',', $text))->map(fn ($t) => trim($t))->filter()->values()->all();
+    }
+
+    private function auditExtra(Project $project): array
+    {
+        return [
+            'body' => trim(($project->summary ?? '').' '.($project->body ?? '')),
+            'has_image' => $project->hasRealMedia(),
+            'alts_ok' => $project->hasRealMedia(),
+            'money_page' => true,
+            'min_words' => 80,
+            'canonical' => route('projects.show', $project),
+            'internal_links' => 2,
+        ];
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Support\CmsWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -14,7 +15,7 @@ class PostController extends Controller
 {
     public function index(): View
     {
-        $posts = Post::query()->orderByDesc('published_at')->orderBy('sort_order')->paginate(20);
+        $posts = Post::query()->with('seoAudit')->orderByDesc('published_at')->orderBy('sort_order')->paginate(20);
 
         return view('admin.posts.index', compact('posts'));
     }
@@ -26,44 +27,63 @@ class PostController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
 
         if (($data['is_published'] ?? false) && empty($data['published_at'])) {
             $data['published_at'] = now();
         }
 
-        Post::query()->create($data);
+        $post = Post::query()->create($data);
+        $this->storeCover($request, $post, $writer);
+        $writer->sync($post, $request, $this->auditExtra($post));
 
-        return redirect()->route('admin.posts.index')->with('success', 'Insight published.');
+        return redirect()->route('admin.posts.edit', $post)->with('success', 'Insight saved.');
     }
 
     public function edit(Post $post): View
     {
+        $post->load(['faqs', 'seo', 'seoAudit']);
+
         return view('admin.posts.form', compact('post'));
     }
 
-    public function update(Request $request, Post $post): RedirectResponse
+    public function update(Request $request, Post $post, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request, $post->id);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
 
         if (($data['is_published'] ?? false) && empty($data['published_at'])) {
             $data['published_at'] = $post->published_at ?? now();
         }
 
         $post->update($data);
+        $this->storeCover($request, $post->fresh(), $writer);
+        $writer->sync($post->fresh(), $request, $this->auditExtra($post->fresh()));
 
-        return redirect()->route('admin.posts.index')->with('success', 'Insight updated.');
+        return redirect()->route('admin.posts.edit', $post)->with('success', 'Insight updated.');
     }
 
     public function destroy(Post $post): RedirectResponse
     {
+        $post->faqs()->delete();
+        $post->seo()->delete();
+        $post->seoAudit()->delete();
         $post->delete();
 
         return redirect()->route('admin.posts.index')->with('success', 'Insight deleted.');
+    }
+
+    private function storeCover(Request $request, Post $post, CmsWriter $writer): void
+    {
+        if ($request->hasFile('cover')) {
+            $post->update([
+                'cover_path' => $writer->storeUpload($request->file('cover'), 'insights/'.$post->slug, $request->input('cover_alt', $post->title)),
+                'cover_alt' => $request->input('cover_alt', $post->title),
+            ]);
+        }
     }
 
     private function validated(Request $request, ?int $ignoreId = null): array
@@ -74,25 +94,32 @@ class PostController extends Controller
             'category' => ['nullable', 'string', 'max:80'],
             'excerpt' => ['required', 'string', 'max:500'],
             'body' => ['required', 'string'],
-            'cover_path' => ['nullable', 'string', 'max:255'],
+            'cover_alt' => ['nullable', 'string', 'max:160'],
             'published_at' => ['nullable', 'date'],
-            'seo_title' => ['nullable', 'string', 'max:180'],
-            'seo_description' => ['nullable', 'string', 'max:300'],
             'related_service_slug' => ['nullable', 'string', 'max:80'],
             'related_project_slug' => ['nullable', 'string', 'max:180'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_published' => ['sometimes', 'boolean'],
+            'cover' => ['nullable', 'image', 'max:5120'],
         ]);
 
         $data['is_published'] = $request->boolean('is_published');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
-        $data['related_service_slug'] = ($data['related_service_slug'] ?? null) ?: null;
-        $data['related_project_slug'] = ($data['related_project_slug'] ?? null) ?: null;
-        $data['category'] = ($data['category'] ?? null) ?: null;
-        $data['cover_path'] = ($data['cover_path'] ?? null) ?: null;
-        $data['seo_title'] = ($data['seo_title'] ?? null) ?: null;
-        $data['seo_description'] = ($data['seo_description'] ?? null) ?: null;
+        unset($data['cover']);
 
         return $data;
+    }
+
+    private function auditExtra(Post $post): array
+    {
+        return [
+            'body' => trim(($post->excerpt ?? '').' '.($post->body ?? '')),
+            'has_image' => filled($post->cover_path),
+            'money_page' => false,
+            'min_words' => 150,
+            'canonical' => route('insights.show', $post),
+            'schema_type' => 'Article',
+            'internal_links' => 2,
+        ];
     }
 }

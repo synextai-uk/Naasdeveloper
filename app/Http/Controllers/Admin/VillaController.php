@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Villa;
+use App\Support\CmsWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +16,7 @@ class VillaController extends Controller
 {
     public function index(): View
     {
-        $villas = Villa::query()->orderBy('sort_order')->orderBy('title')->paginate(20);
+        $villas = Villa::query()->with('seoAudit')->orderBy('sort_order')->orderBy('title')->paginate(20);
 
         return view('admin.villas.index', compact('villas'));
     }
@@ -27,35 +28,40 @@ class VillaController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
 
         $villa = Villa::query()->create($data);
-        $this->storeCover($request, $villa);
+        $this->storeCover($request, $villa, $writer);
+        $writer->sync($villa, $request, $this->auditExtra($villa));
 
-        return redirect()->route('admin.villas.index')->with('success', 'Villa created.');
+        return redirect()->route('admin.villas.edit', $villa)->with('success', 'Villa created.');
     }
 
     public function edit(Villa $villa): View
     {
+        $villa->load(['faqs', 'seo', 'seoAudit']);
+
         return view('admin.villas.form', compact('villa'));
     }
 
-    public function update(Request $request, Villa $villa): RedirectResponse
+    public function update(Request $request, Villa $villa, CmsWriter $writer): RedirectResponse
     {
         $data = $this->validated($request, $villa->id);
-        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['slug'] = ($data['slug'] ?? null) ?: Str::slug($data['title']);
         $villa->update($data);
-        $this->storeCover($request, $villa->fresh());
+        $this->storeCover($request, $villa->fresh(), $writer);
 
         if ($request->boolean('remove_cover') && $villa->cover_path) {
             Storage::disk('public')->delete($villa->cover_path);
             $villa->update(['cover_path' => null]);
         }
 
-        return redirect()->route('admin.villas.index')->with('success', 'Villa updated.');
+        $writer->sync($villa->fresh(), $request, $this->auditExtra($villa->fresh()));
+
+        return redirect()->route('admin.villas.edit', $villa)->with('success', 'Villa updated.');
     }
 
     public function destroy(Villa $villa): RedirectResponse
@@ -63,12 +69,15 @@ class VillaController extends Controller
         if ($villa->cover_path) {
             Storage::disk('public')->delete($villa->cover_path);
         }
+        $villa->faqs()->delete();
+        $villa->seo()->delete();
+        $villa->seoAudit()->delete();
         $villa->delete();
 
         return redirect()->route('admin.villas.index')->with('success', 'Villa deleted.');
     }
 
-    private function storeCover(Request $request, Villa $villa): void
+    private function storeCover(Request $request, Villa $villa, CmsWriter $writer): void
     {
         if (! $request->hasFile('cover')) {
             return;
@@ -78,8 +87,7 @@ class VillaController extends Controller
             Storage::disk('public')->delete($villa->cover_path);
         }
 
-        $path = $request->file('cover')->store('villas/'.$villa->slug, 'public');
-        $villa->update(['cover_path' => $path]);
+        $villa->update(['cover_path' => $writer->storeUpload($request->file('cover'), 'villas/'.$villa->slug, $villa->title)]);
     }
 
     private function validated(Request $request, ?int $ignoreId = null): array
@@ -96,19 +104,25 @@ class VillaController extends Controller
             'summary' => ['required', 'string', 'max:2000'],
             'body' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'seo_title' => ['nullable', 'string', 'max:180'],
-            'seo_description' => ['nullable', 'string', 'max:300'],
             'is_published' => ['sometimes', 'boolean'],
             'cover' => ['nullable', 'image', 'max:5120'],
-            'remove_cover' => ['sometimes', 'boolean'],
         ]);
 
         $data['is_published'] = $request->boolean('is_published');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
-        $data['beds'] = isset($data['beds']) ? (int) $data['beds'] : null;
-        $data['baths'] = isset($data['baths']) ? (int) $data['baths'] : null;
-        unset($data['cover'], $data['remove_cover']);
+        unset($data['cover']);
 
         return $data;
+    }
+
+    private function auditExtra(Villa $villa): array
+    {
+        return [
+            'body' => trim(($villa->summary ?? '').' '.($villa->body ?? '')),
+            'has_image' => filled($villa->cover_path),
+            'min_words' => 60,
+            'canonical' => route('villas.show', $villa),
+            'internal_links' => 2,
+        ];
     }
 }

@@ -10,12 +10,18 @@
 
 | Task | Where |
 |------|--------|
-| Add / edit / unpublish a project | Admin → Projects |
+| Add / edit / unpublish a project | Admin → Projects (Content, FAQs, SEO, SEO Audit) |
+| Add / edit a service | Admin → Services |
+| Update any static or resource page | Admin → Pages |
 | Add / edit / unpublish an Insight article | Admin → Insights |
-| Review and update enquiry status | Admin → Leads |
-| Change WhatsApp / NAP / portal URL | Hosting `.env` (ask developer) or request a change |
+| Review contact form submissions | Admin → Inquiries |
+| Review tour bookings | Admin → Tour Data |
+| Change logo, favicon, phones, address, socials | Admin → Settings |
+| Change username, email or password | Admin → Account |
 
-Default admin credentials are in the server `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`). **Change the password after first login.**
+Sign in with username `admin` or email `admin@gmail.com`. Use **Forgot password?** if needed. Admin login values are kept in the server `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`, optional `ADMIN_USERNAME`). **Change the password after first login.**
+
+Every project, service, page, insight and villa uses the same editor: **Content · FAQs · SEO · SEO Audit**. The audit score is an on-page completeness score out of 100. It does not claim a Google ranking.
 
 ---
 
@@ -50,12 +56,13 @@ Launch set includes 7 articles (quotations, milestones, privacy layout, kitchen,
 
 ---
 
-## Leads (contact form)
+## Inquiries and tour requests
 
-- New enquiries appear under **Leads** with status `new`.
-- Open a lead to read the message, mark contacted / closed.
-- Email notifications go to `LEAD_NOTIFICATION_EMAIL` (confirm inbox is monitored).
-- WhatsApp remains the fast path for many clients — keep the FAB number current.
+- Contact form submissions appear under **Inquiries**.
+- Tour form submissions appear under **Tour Data**, with intent, slot and party size.
+- Open a record to read it, update status, add notes, or export CSV.
+- Email notifications go to the notification inbox in **Settings** (confirm that inbox is monitored).
+- WhatsApp remains the fast path for many clients — keep the FAB number current in Settings.
 
 ---
 
@@ -71,17 +78,13 @@ Portal accounts, progress photos and financials are managed in Remoff — not in
 ## Analytics & Search Console (client actions)
 
 1. Create a **GA4** property for `naasdeveloperspk.com`.
-2. Put the measurement ID in production `.env`:
-   ```
-   NAAS_GA4_MEASUREMENT_ID=G-XXXXXXXXXX
-   ```
-3. Clear config cache on the server (`php artisan config:cache`) or redeploy.
-4. In **Google Search Console**, add the domain (or URL-prefix) property.
-5. Submit sitemap: `https://naasdeveloperspk.com/sitemap.xml`.
+2. Put the measurement ID in **Admin → Settings**, or in production `.env` as `NAAS_GA4_MEASUREMENT_ID`.
+3. In **Google Search Console**, add the domain (or URL-prefix) property.
+4. Submit sitemap: `https://naasdeveloperspk.com/sitemap.xml`.
 
-Until `NAAS_GA4_MEASUREMENT_ID` is set, no analytics script is loaded.
+Until a GA4 ID is saved, no analytics script is loaded.
 
-Optional Meta Pixel: `NAAS_META_PIXEL_ID=…` (fires PageView + Lead on form success).
+Optional Meta Pixel can also be set in Settings.
 
 Tracked clicks (when GA4 is live): `whatsapp_click`, `cta_contact`, `cta_projects`, `select_project`, `portal_login_click`, `generate_lead`.
 
@@ -92,7 +95,7 @@ Content rhythm: `docs/CONTENT_OPS_PLAYBOOK.md`.
 ## Deployments
 
 - Push to `main` runs GitHub Actions: tests → SSH deploy → Vite asset upload.
-- Deploy runs migrations and re-seeds projects, posts, and admin user (idempotent updateOrCreate).
+- Deploy runs migrations and seeds projects, posts, the admin user, and CMS content. CMS seed creates missing records only, so later admin edits are kept.
 - Do **not** put secrets in the repo; keep them in Hostinger `.env` and GitHub Actions secrets.
 
 ---

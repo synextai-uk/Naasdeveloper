@@ -40,14 +40,14 @@
 
     <div class="doma-hero-copy">
         <div class="doma-hero-copy-top fade-up">
-            <h1 class="doma-hero-title">{!! nl2br(e(str_replace(' — ', "\n", config('naas.home_headline')))) !!}</h1>
+            <h1 class="doma-hero-title">{!! nl2br(e(str_replace(' — ', "\n", $page?->field('hero_title', config('naas.home_headline')) ?? config('naas.home_headline')))) !!}</h1>
             <p class="doma-hero-location">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
                 {{ config('naas.address_lines')[2] ?? 'Top City-1' }}, Islamabad, Pakistan
             </p>
         </div>
         <div class="doma-hero-copy-bottom fade-up">
-            <p class="doma-hero-lead">{{ config('naas.home_support') }} — architecture, construction and premium finishing under one roof.</p>
+            <p class="doma-hero-lead">{{ $page?->field('hero_support', config('naas.home_support')) ?? config('naas.home_support') }} — architecture, construction and premium finishing under one roof.</p>
         </div>
     </div>
 </section>
@@ -376,6 +376,34 @@
         </div>
     </div>
 </section>
+
+@if (! empty($insights) && $insights->isNotEmpty())
+<section class="section-y bg-paper">
+    <div class="container-naas">
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="eyebrow">Insights</p>
+                <h2 class="mt-2 heading-lg">Planning with clarity</h2>
+            </div>
+            <a href="{{ route('insights.index') }}" class="btn-text shrink-0">All insights <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+            @foreach ($insights as $insight)
+                <article class="flex flex-col border border-ink/10 bg-white p-6">
+                    @if ($insight->category)
+                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-deep">{{ $insight->category }}</p>
+                    @endif
+                    <h3 class="mt-3 font-display text-xl font-bold leading-snug">
+                        <a href="{{ route('insights.show', $insight) }}" class="hover:text-accent-deep">{{ $insight->title }}</a>
+                    </h3>
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/70">{{ $insight->excerpt }}</p>
+                    <a href="{{ route('insights.show', $insight) }}" class="link-accent mt-5 text-sm">Read</a>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- 11. CTA BAND --}}
 <section class="doma-cta">

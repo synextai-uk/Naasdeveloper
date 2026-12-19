@@ -94,10 +94,18 @@ jobs:
             fi
             composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
             $PHP artisan package:discover --ansi
+            $PHP artisan config:clear
+            if [ -f .env ]; then
+              grep -q '^ADMIN_NAME=' .env && sed -i 's/^ADMIN_NAME=.*/ADMIN_NAME="NAAS Admin"/' .env || echo 'ADMIN_NAME="NAAS Admin"' >> .env
+              grep -q '^ADMIN_USERNAME=' .env && sed -i 's/^ADMIN_USERNAME=.*/ADMIN_USERNAME="admin"/' .env || echo 'ADMIN_USERNAME="admin"' >> .env
+              grep -q '^ADMIN_EMAIL=' .env && sed -i 's/^ADMIN_EMAIL=.*/ADMIN_EMAIL="admin@gmail.com"/' .env || echo 'ADMIN_EMAIL="admin@gmail.com"' >> .env
+              grep -q '^ADMIN_PASSWORD=' .env && sed -i 's/^ADMIN_PASSWORD=.*/ADMIN_PASSWORD="Admin@123"/' .env || echo 'ADMIN_PASSWORD="Admin@123"' >> .env
+            fi
             $PHP artisan migrate --force
             $PHP artisan db:seed --class=Database\\Seeders\\ProjectSeeder --force
             $PHP artisan db:seed --class=Database\\Seeders\\PostSeeder --force
             $PHP artisan db:seed --class=Database\\Seeders\\AdminUserSeeder --force
+            $PHP artisan db:seed --class=Database\\Seeders\\CmsContentSeeder --force
             $PHP artisan storage:link || true
             $PHP artisan config:cache
             $PHP artisan route:cache

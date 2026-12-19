@@ -1,48 +1,43 @@
 @extends('admin.layout')
-
 @section('title', 'Dashboard')
-
 @section('content')
-<h1 class="font-display text-3xl font-bold">Dashboard</h1>
-<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Projects</p><p class="mt-2 font-display text-3xl font-bold">{{ $projectCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Published</p><p class="mt-2 font-display text-3xl font-bold">{{ $publishedCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Real media</p><p class="mt-2 font-display text-3xl font-bold">{{ $mediaReadyCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Insights</p><p class="mt-2 font-display text-3xl font-bold">{{ $postCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">New leads</p><p class="mt-2 font-display text-3xl font-bold">{{ $leadCount }}</p></div>
-    <div class="border border-ink/10 bg-white p-5"><p class="text-xs uppercase tracking-wide text-ink/50">Villas live</p><p class="mt-2 font-display text-3xl font-bold">{{ $publishedVillaCount }}/{{ $villaCount }}</p></div>
+<h1 class="text-2xl font-semibold text-ink">Dashboard</h1>
+<p class="mt-1 text-sm text-muted">Update the website, review enquiries, and lift SEO scores from one place.</p>
+
+<div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="admin-card"><p class="text-xs uppercase tracking-wide text-muted">New inquiries</p><p class="mt-2 text-3xl font-semibold">{{ $leadCount }}</p></div>
+    <div class="admin-card"><p class="text-xs uppercase tracking-wide text-muted">New tours</p><p class="mt-2 text-3xl font-semibold">{{ $tourCount }}</p></div>
+    <div class="admin-card"><p class="text-xs uppercase tracking-wide text-muted">Avg SEO score</p><p class="mt-2 text-3xl font-semibold">{{ $avgScore ?: '—' }}</p></div>
+    <div class="admin-card"><p class="text-xs uppercase tracking-wide text-muted">Pages under 80</p><p class="mt-2 text-3xl font-semibold">{{ $lowScoreCount }}</p></div>
 </div>
 
-<div class="mt-10 flex flex-wrap gap-3">
-    <a href="{{ route('admin.projects.index') }}" class="btn-ink">Manage projects</a>
-    <a href="{{ route('admin.posts.index') }}" class="btn-ghost">Manage insights</a>
-    <a href="{{ route('admin.villas.index') }}" class="btn-ghost">Manage villas</a>
-    <a href="{{ route('admin.leads.index') }}" class="btn-ghost">View leads</a>
+<div class="mt-6 flex flex-wrap gap-2">
+    <a href="{{ route('admin.projects.create') }}" class="admin-btn">New project</a>
+    <a href="{{ route('admin.services.create') }}" class="admin-btn-ghost">New service</a>
+    <a href="{{ route('admin.pages.index') }}" class="admin-btn-ghost">Edit pages</a>
+    <a href="{{ route('admin.settings.edit') }}" class="admin-btn-ghost">Settings</a>
 </div>
 
-<h2 class="mt-12 font-display text-xl font-bold">Recent leads</h2>
-<div class="mt-4 overflow-x-auto border border-ink/10 bg-white">
-    <table class="min-w-full text-left text-sm">
-        <thead class="border-b border-ink/10 bg-paper text-xs uppercase tracking-wide text-ink/50">
-            <tr>
-                <th class="px-4 py-3">Name</th>
-                <th class="px-4 py-3">Type</th>
-                <th class="px-4 py-3">Status</th>
-                <th class="px-4 py-3"></th>
-            </tr>
-        </thead>
-        <tbody>
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <div class="admin-card">
+        <h2 class="font-semibold">Recent inquiries</h2>
+        <ul class="mt-4 space-y-3 text-sm">
             @forelse ($recentLeads as $lead)
-                <tr class="border-b border-ink/5">
-                    <td class="px-4 py-3">{{ $lead->name }}</td>
-                    <td class="px-4 py-3">{{ $lead->project_type }}</td>
-                    <td class="px-4 py-3">{{ $lead->status }}</td>
-                    <td class="px-4 py-3 text-right"><a class="link-accent" href="{{ route('admin.leads.show', $lead) }}">Open</a></td>
-                </tr>
+                <li class="flex justify-between gap-3"><span>{{ $lead->name }}</span><a class="text-accent-deep" href="{{ route('admin.inquiries.show', $lead) }}">Open</a></li>
             @empty
-                <tr><td class="px-4 py-6 text-ink/50" colspan="4">No leads yet.</td></tr>
+                <li class="text-muted">No inquiries yet.</li>
             @endforelse
-        </tbody>
-    </table>
+        </ul>
+    </div>
+    <div class="admin-card">
+        <h2 class="font-semibold">Recent tours</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+            @forelse ($recentTours as $tour)
+                <li class="flex justify-between gap-3"><span>{{ $tour->name }}</span><a class="text-accent-deep" href="{{ route('admin.tours.show', $tour) }}">Open</a></li>
+            @empty
+                <li class="text-muted">No tour requests yet.</li>
+            @endforelse
+        </ul>
+    </div>
 </div>
 @endsection

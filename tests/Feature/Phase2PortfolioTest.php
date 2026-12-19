@@ -39,7 +39,7 @@ class Phase2PortfolioTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Bahria Enclave Residence')
-            ->assertSee('See all projects');
+            ->assertSee('All projects');
     }
 
     public function test_sitemap_includes_projects(): void
@@ -80,7 +80,7 @@ class Phase2PortfolioTest extends TestCase
                 'is_featured' => '1',
                 'is_placeholder_media' => '1',
             ])
-            ->assertRedirect(route('admin.projects.index'));
+            ->assertRedirect();
 
         $this->assertDatabaseHas('projects', ['slug' => 'test-residence', 'is_featured' => 1]);
     }

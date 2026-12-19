@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCms;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
+    use HasCms;
+
     protected $fillable = [
         'title',
         'slug',
@@ -14,6 +17,7 @@ class Post extends Model
         'excerpt',
         'body',
         'cover_path',
+        'cover_alt',
         'is_published',
         'published_at',
         'seo_title',

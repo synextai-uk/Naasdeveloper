@@ -9,6 +9,9 @@
         <h1 class="heading-lg">Privacy Policy</h1>
         <p class="mt-2 text-sm text-ink/55">Last updated: {{ date('F j, Y') }}</p>
         <div class="prose-naas mt-8 space-y-4">
+            @if (!empty($page?->content['body']))
+                <p class="whitespace-pre-line">{{ $page->content['body'] }}</p>
+            @else
             <p>NAAS Developers (Pvt) Ltd (“we”) operates naasdeveloperspk.com. This notice explains how we handle information submitted through our website.</p>
             <h2 class="heading-md !text-xl">Information we collect</h2>
             <p>When you submit the contact form we collect your name, phone number, email address, project details and message. We may also receive technical data such as IP address and browser type via hosting and analytics tools.</p>
@@ -20,6 +23,7 @@
             <p>We may use essential cookies for site operation and analytics tools to understand aggregate traffic. Non-essential cookies will be disclosed when enabled.</p>
             <h2 class="heading-md !text-xl">Contact</h2>
             <p>For privacy requests, contact us via the <a class="link-accent" href="{{ route('contact.show') }}">contact form</a> or WhatsApp at {{ config('naas.phone_display') }}.</p>
+            @endif
         </div>
     </div>
 </section>

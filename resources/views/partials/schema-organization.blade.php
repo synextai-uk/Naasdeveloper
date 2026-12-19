@@ -2,8 +2,8 @@
 $schema = [
     '@context' => 'https://schema.org',
     '@type' => ['Organization', 'LocalBusiness'],
-    'name' => 'NAAS Developers',
-    'legalName' => 'NAAS Developers (Pvt) Ltd',
+    'name' => \App\Support\SiteSettings::get('site_name', 'NAAS Developers'),
+    'legalName' => \App\Support\SiteSettings::get('legal_name', 'NAAS Developers (Pvt) Ltd'),
     'url' => config('app.url'),
     'email' => config('naas.public_email'),
     'telephone' => '+'.config('naas.whatsapp_e164'),
@@ -25,7 +25,7 @@ $schema = [
         config('naas.website_url'),
     ])),
     'slogan' => config('naas.tagline'),
-    'description' => 'Islamabad-based residential, commercial and turnkey construction — architecture, grey structure, premium finishing and renovation.',
+    'description' => \App\Support\SiteSettings::get('schema_description', 'Islamabad-based residential, commercial and turnkey construction — architecture, grey structure, premium finishing and renovation.'),
 ];
 @endphp
 <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>

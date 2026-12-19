@@ -42,7 +42,7 @@ class SitemapController extends Controller
             ['loc' => route('terms'), 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
-        foreach (config('naas_content.coverage_areas', []) as $area) {
+        foreach (\App\Support\Cms::collection('location') as $area) {
             $urls[] = [
                 'loc' => route('locations.show', $area['slug']),
                 'priority' => '0.8',
@@ -50,7 +50,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (array_keys(config('naas_content.guides', [])) as $guideSlug) {
+        foreach (array_keys(\App\Support\Cms::collection('guide')) as $guideSlug) {
             $urls[] = [
                 'loc' => route('guides.show', $guideSlug),
                 'priority' => '0.8',
@@ -58,7 +58,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (array_keys(config('naas_seo.plot_sizes', [])) as $sizeSlug) {
+        foreach (array_keys(\App\Support\Cms::collection('cost')) as $sizeSlug) {
             $urls[] = [
                 'loc' => route('costs.show', $sizeSlug),
                 'priority' => '0.9',
@@ -66,7 +66,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (array_keys(config('naas_seo.comparisons', [])) as $cmpSlug) {
+        foreach (array_keys(\App\Support\Cms::collection('compare')) as $cmpSlug) {
             $urls[] = [
                 'loc' => route('compare.show', $cmpSlug),
                 'priority' => '0.8',
@@ -74,7 +74,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (array_keys(config('naas_seo.checklists', [])) as $checkSlug) {
+        foreach (array_keys(\App\Support\Cms::collection('checklist')) as $checkSlug) {
             $urls[] = [
                 'loc' => route('checklists.show', $checkSlug),
                 'priority' => '0.8',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Cms;
 use Illuminate\View\View;
 
 class GuidesController extends Controller
@@ -9,13 +10,13 @@ class GuidesController extends Controller
     public function index(): View
     {
         return view('pages.guides.index', [
-            'guides' => config('naas_content.guides', []),
+            'guides' => Cms::collection('guide'),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $guides = config('naas_content.guides', []);
+        $guides = Cms::collection('guide');
         abort_unless(isset($guides[$slug]), 404);
 
         $guide = $guides[$slug];

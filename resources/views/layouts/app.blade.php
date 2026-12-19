@@ -4,20 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="google-site-verification" content="i7kbxyTAncJ-Akh001ZNf4A7BKpcOlSUNtK6uCdhTFw" />
-    <title>@yield('title', config('app.name').' | Luxury Construction in Islamabad')</title>
-    <meta name="description" content="@yield('meta_description', 'NAAS Developers — residential and commercial construction in Islamabad. Architecture, turnkey build, premium finishing. Luxury. Precision. Permanence.')">
-    <link rel="canonical" href="@yield('canonical', url()->current())">
-    <meta property="og:title" content="@yield('title', config('app.name'))">
-    <meta property="og:description" content="@yield('meta_description', 'Islamabad residential & commercial construction — Luxury. Precision. Permanence.')">
-    <meta property="og:type" content="@yield('og_type', 'website')">
+    @php
+        $site = $site ?? \App\Support\SiteSettings::all();
+        $cmsSeo = $seo ?? null;
+        if (! $cmsSeo && isset($page) && $page instanceof \App\Models\Page) {
+            $cmsSeo = \App\Support\SeoPresenter::fromModel($page);
+        } elseif (! $cmsSeo && request()->routeIs('projects.show') && isset($project) && $project instanceof \App\Models\Project) {
+            $cmsSeo = \App\Support\SeoPresenter::fromModel($project, ['title' => $project->seo_title ?: $project->title, 'description' => $project->seo_description ?: $project->summary]);
+        } elseif (! $cmsSeo && request()->routeIs('insights.show') && isset($post) && $post instanceof \App\Models\Post) {
+            $cmsSeo = \App\Support\SeoPresenter::fromModel($post, ['title' => $post->seo_title ?: $post->title, 'description' => $post->seo_description ?: $post->excerpt, 'og_type' => 'article']);
+        } elseif (! $cmsSeo && request()->routeIs('villas.show') && isset($villa) && $villa instanceof \App\Models\Villa) {
+            $cmsSeo = \App\Support\SeoPresenter::fromModel($villa, ['title' => $villa->seo_title ?: $villa->title, 'description' => $villa->seo_description ?: $villa->summary]);
+        }
+        $favicon = \App\Support\SiteSettings::faviconUrl();
+    @endphp
+    @if (!empty($site['gsc_verification']))
+        <meta name="google-site-verification" content="{{ $site['gsc_verification'] }}" />
+    @endif
+    @if ($favicon)
+        <link rel="icon" href="{{ $favicon }}">
+    @endif
+    <title>{{ $cmsSeo['title'] ?? trim($__env->yieldContent('title', config('app.name').' | Luxury Construction in Islamabad')) }}</title>
+    <meta name="description" content="{{ $cmsSeo['description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
+    <meta name="robots" content="{{ $cmsSeo['robots'] ?? ($site['seo_default_robots'] ?? 'index,follow') }}">
+    <link rel="canonical" href="{{ $cmsSeo['canonical'] ?? trim($__env->yieldContent('canonical', url()->current())) }}">
+    <meta property="og:title" content="{{ $cmsSeo['og_title'] ?? trim($__env->yieldContent('title', config('app.name'))) }}">
+    <meta property="og:description" content="{{ $cmsSeo['og_description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
+    <meta property="og:type" content="{{ $cmsSeo['og_type'] ?? trim($__env->yieldContent('og_type', 'website')) }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:site_name" content="NAAS Developers">
+    <meta property="og:site_name" content="{{ $site['site_name'] ?? 'NAAS Developers' }}">
     <meta property="og:locale" content="en_PK">
     @hasSection('og_image')
         <meta property="og:image" content="@yield('og_image')">
     @else
-        <meta property="og:image" content="{{ url('/images/og-default.svg') }}">
+        <meta property="og:image" content="{{ $cmsSeo['og_image'] ?? url('/images/og-default.svg') }}">
     @endif
     <meta name="twitter:card" content="summary_large_image">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

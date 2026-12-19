@@ -54,9 +54,18 @@
 
             @if (! empty($area['local_factors']))
                 <h2 class="mt-12 heading-md">Local factors</h2>
-                <ul class="mt-4 flex flex-wrap gap-2">
+                <ul class="mt-4 space-y-3">
                     @foreach ($area['local_factors'] as $factor)
-                        <li class="border border-ink/10 px-3 py-1.5 text-xs font-medium uppercase tracking-wide">{{ $factor }}</li>
+                        <li class="border border-ink/10 p-4">
+                            @if (is_array($factor))
+                                <p class="text-sm font-semibold text-ink">{{ $factor['title'] ?? '' }}</p>
+                                @if (! empty($factor['detail']))
+                                    <p class="mt-2 text-sm leading-relaxed text-ink/70">{{ $factor['detail'] }}</p>
+                                @endif
+                            @else
+                                <p class="text-xs font-medium uppercase tracking-wide">{{ $factor }}</p>
+                            @endif
+                        </li>
                     @endforeach
                 </ul>
             @endif

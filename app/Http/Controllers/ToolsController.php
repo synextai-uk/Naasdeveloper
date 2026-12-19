@@ -18,8 +18,8 @@ class ToolsController extends Controller
     {
         return view('pages.tools.cost-calculator', [
             'rates' => config('naas_seo.cost_rates'),
-            'plotSizes' => config('naas_seo.plot_sizes'),
-            'faqs' => config('naas_seo.cost_hub.faqs', []),
+            'plotSizes' => \App\Support\Cms::collection('cost'),
+            'faqs' => \App\Support\Cms::publishedPage('tools-cost')?->faqPairs() ?: config('naas_seo.cost_hub.faqs', []),
             'updatedAt' => config('naas_seo.meta.updated_at'),
             'directAnswer' => config('naas_seo.cost_hub.direct_answer'),
         ]);
@@ -29,7 +29,7 @@ class ToolsController extends Controller
     {
         return view('pages.tools.timeline', [
             'stages' => config('naas.process_steps'),
-            'faqs' => config('naas_seo.timeline_faqs', []),
+            'faqs' => \App\Support\Cms::publishedPage('tools-timeline')?->faqPairs() ?: config('naas_seo.timeline_faqs', []),
             'updatedAt' => config('naas_seo.meta.updated_at'),
         ]);
     }
@@ -37,7 +37,7 @@ class ToolsController extends Controller
     public function plotConverter(): View
     {
         return view('pages.tools.plot-converter', [
-            'faqs' => config('naas_seo.plot_converter_faqs', []),
+            'faqs' => \App\Support\Cms::publishedPage('tools-plot')?->faqPairs() ?: config('naas_seo.plot_converter_faqs', []),
             'updatedAt' => config('naas_seo.meta.updated_at'),
         ]);
     }

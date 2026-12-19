@@ -25,6 +25,7 @@ class LeadSubmitted extends Mailable
     public function content(): Content
     {
         return new Content(
+            view: 'emails.inquiry',
             text: 'emails.lead-submitted',
         );
     }

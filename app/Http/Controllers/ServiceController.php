@@ -13,6 +13,7 @@ class ServiceController extends Controller
     {
         return view('pages.services.index', [
             'services' => Naas::services(),
+            'page' => \App\Support\Cms::publishedPage('services-index'),
         ]);
     }
 
@@ -22,6 +23,11 @@ class ServiceController extends Controller
 
         if (! $service) {
             abort(404);
+        }
+
+        $serviceModel = \App\Models\Service::query()->where('slug', $slug)->first();
+        if ($serviceModel && $serviceModel->faqPairs()) {
+            $service['faqs'] = $serviceModel->faqPairs();
         }
 
         $relatedProjects = Project::query()

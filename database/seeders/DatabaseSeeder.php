@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             ProjectSeeder::class,
             PostSeeder::class,
+            CmsContentSeeder::class,
         ]);
     }
 }

@@ -23,7 +23,7 @@
                         {{ $line }}<br>
                     @endforeach
                 </p>
-                <p class="mt-4 text-sm text-ink/60">Mon–Sat · 10:00 AM – 6:00 PM · By appointment preferred</p>
+                <p class="mt-4 text-sm text-ink/60">{{ \App\Support\SiteSettings::get('office_hours', 'Mon–Sat · 10:00 AM – 6:00 PM · By appointment preferred') }}</p>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">

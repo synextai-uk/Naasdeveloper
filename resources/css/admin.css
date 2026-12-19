@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@import '@fontsource/selawik/400.css';
+@import '@fontsource/selawik/600.css';
+@import '@fontsource/selawik/700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views/admin/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Selawik', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #1c2b24;
+    --color-ink-soft: #243830;
+    --color-mist: #e8efe9;
+    --color-paper: #f6f4ef;
+    --color-cream: #f5eddf;
+    --color-accent: #c9b37a;
+    --color-accent-deep: #a8945c;
+    --color-charcoal: #333333;
+    --color-muted: #6b6b6b;
+}
+
+@layer base {
+    body { @apply bg-paper font-sans text-charcoal antialiased; }
+}
+
+@layer components {
+    .admin-shell { @apply min-h-screen lg:grid lg:grid-cols-[260px_1fr]; }
+    .admin-sidebar { @apply bg-ink text-white; }
+    .admin-nav-link { @apply flex items-center justify-between rounded-sm px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white; }
+    .admin-nav-link.is-active { @apply bg-white/10 text-accent; }
+    .admin-card { @apply border border-ink/10 bg-white p-5 sm:p-6; }
+    .admin-label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70; }
+    .admin-input { @apply w-full border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition placeholder:text-muted/70 focus:border-accent; }
+    .admin-btn { @apply inline-flex items-center justify-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-soft; }
+    .admin-btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-ink/15 bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent; }
+    .admin-tab { @apply border-b-2 border-transparent px-3 py-2 text-sm font-medium text-ink/55 transition hover:text-ink; }
+    .admin-tab.is-active { @apply border-ink bg-ink text-white; }
+    .score-pill { @apply inline-flex min-w-10 items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold; }
+    .score-high { @apply bg-emerald-50 text-emerald-800; }
+    .score-mid { @apply bg-amber-50 text-amber-800; }
+    .score-low { @apply bg-red-50 text-red-800; }
+}

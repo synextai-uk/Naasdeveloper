@@ -109,8 +109,8 @@
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($coverage as $area)
                 <a href="{{ route('locations.show', $area['slug']) }}" class="border border-ink/10 p-5 transition hover:border-accent">
-                    <h3 class="font-display text-lg font-bold">{{ $area['name'] }}</h3>
-                    <p class="mt-2 text-sm text-ink/65">{{ $area['blurb'] }}</p>
+                    <h3 class="font-display text-lg font-bold">{{ $area['name'] ?? $area['title'] ?? '' }}</h3>
+                    <p class="mt-2 text-sm text-ink/65">{{ $area['blurb'] ?? $area['excerpt'] ?? '' }}</p>
                 </a>
             @endforeach
         </div>

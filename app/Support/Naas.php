@@ -18,21 +18,12 @@ class Naas
 
     public static function services(): array
     {
-        return config('naas.services', []);
+        return Cms::services();
     }
 
     public static function service(string $slug): ?array
     {
-        $services = self::services();
-
-        if (! isset($services[$slug])) {
-            return null;
-        }
-
-        $service = array_merge($services[$slug], ['slug' => $slug]);
-        $extras = config('naas_content.service_extras.'.$slug, []);
-
-        return array_merge($service, $extras);
+        return Cms::service($slug);
     }
 
     public static function projectFaqs(string $slug, string $type): array

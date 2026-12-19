@@ -8,7 +8,8 @@ class GlossaryController extends Controller
 {
     public function __invoke(): View
     {
-        $terms = collect(config('naas_seo.glossary', []))
+        $page = \App\Support\Cms::publishedPage('glossary');
+        $terms = collect($page?->field('terms', config('naas_seo.glossary', [])) ?? config('naas_seo.glossary', []))
             ->sortBy('term', SORT_NATURAL | SORT_FLAG_CASE)
             ->values()
             ->all();

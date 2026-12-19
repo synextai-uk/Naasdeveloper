@@ -1,11 +1,19 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Admin\InquiryController;
+use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\PasswordResetController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\SeoOverviewController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\TourAdminController;
 use App\Http\Controllers\Admin\VillaController as AdminVillaController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ChecklistController;
@@ -86,15 +94,51 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AdminAuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::get('forgot-password', [PasswordResetController::class, 'requestForm'])->name('password.request');
+    Route::post('forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('reset-password/{token}', [PasswordResetController::class, 'resetForm'])->name('password.reset');
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 
     Route::middleware('auth')->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+
         Route::resource('projects', AdminProjectController::class)->except(['show']);
+        Route::resource('services', AdminServiceController::class)->except(['show']);
+        Route::resource('pages', AdminPageController::class)->except(['show']);
         Route::resource('posts', AdminPostController::class)->except(['show']);
         Route::resource('villas', AdminVillaController::class)->except(['show']);
-        Route::get('leads', [AdminLeadController::class, 'index'])->name('leads.index');
-        Route::get('leads/{lead}', [AdminLeadController::class, 'show'])->name('leads.show');
-        Route::patch('leads/{lead}', [AdminLeadController::class, 'update'])->name('leads.update');
+
+        Route::get('media', [MediaController::class, 'index'])->name('media.index');
+        Route::post('media', [MediaController::class, 'store'])->name('media.store');
+        Route::patch('media/{medium}', [MediaController::class, 'update'])->name('media.update');
+        Route::delete('media/{medium}', [MediaController::class, 'destroy'])->name('media.destroy');
+
+        Route::get('inquiries/export', [InquiryController::class, 'export'])->name('inquiries.export');
+        Route::get('inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
+        Route::get('inquiries/{lead}', [InquiryController::class, 'show'])->name('inquiries.show');
+        Route::patch('inquiries/{lead}', [InquiryController::class, 'update'])->name('inquiries.update');
+        Route::delete('inquiries/{lead}', [InquiryController::class, 'destroy'])->name('inquiries.destroy');
+
+        Route::get('tours/export', [TourAdminController::class, 'export'])->name('tours.export');
+        Route::get('tours', [TourAdminController::class, 'index'])->name('tours.index');
+        Route::get('tours/{tour}', [TourAdminController::class, 'show'])->name('tours.show');
+        Route::patch('tours/{tour}', [TourAdminController::class, 'update'])->name('tours.update');
+        Route::delete('tours/{tour}', [TourAdminController::class, 'destroy'])->name('tours.destroy');
+
+        Route::get('seo', [SeoOverviewController::class, 'index'])->name('seo.index');
+
+        Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::post('settings/test-mail', [SettingsController::class, 'sendTest'])->name('settings.test-mail');
+
+        Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('account/profile', [AccountController::class, 'updateProfile'])->name('account.profile');
+        Route::put('account/email', [AccountController::class, 'updateEmail'])->name('account.email');
+        Route::get('account/confirm-email/{token}', [AccountController::class, 'confirmEmail'])->name('account.confirm-email');
+        Route::put('account/password', [AccountController::class, 'updatePassword'])->name('account.password');
+
+        Route::redirect('leads', '/admin/inquiries');
+        Route::get('leads/{lead}', fn ($lead) => redirect()->route('admin.inquiries.show', $lead));
     });
 });

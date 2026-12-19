@@ -43,14 +43,14 @@ class ProjectController extends Controller
             ->limit(3)
             ->get();
 
-        $services = collect(config('naas.services'))
+        $services = collect(\App\Support\Naas::services())
             ->take(3);
 
         return view('pages.projects.show', [
             'project' => $project->load('images'),
             'related' => $related,
             'services' => $services,
-            'faqs' => Naas::projectFaqs($project->slug, $project->type),
+            'faqs' => \App\Support\Cms::projectFaqs($project),
             'why' => config('naas_content.why_pillars'),
         ]);
     }

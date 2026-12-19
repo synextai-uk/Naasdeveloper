@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCms;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Villa extends Model
 {
+    use HasCms;
+
     protected $fillable = [
         'title',
         'slug',

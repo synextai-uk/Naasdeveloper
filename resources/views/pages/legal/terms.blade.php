@@ -9,6 +9,9 @@
         <h1 class="heading-lg">Terms of Use</h1>
         <p class="mt-2 text-sm text-ink/55">Last updated: {{ date('F j, Y') }}</p>
         <div class="prose-naas mt-8 space-y-4">
+            @if (!empty($page?->content['body']))
+                <p class="whitespace-pre-line">{{ $page->content['body'] }}</p>
+            @else
             <p>By using naasdeveloperspk.com you agree to these terms. If you do not agree, please do not use the site.</p>
             <h2 class="heading-md !text-xl">Informational content</h2>
             <p>Project descriptions, services and process information on this website are for general information. They do not constitute a binding quotation, specification or construction contract. Formal agreements are issued separately.</p>
@@ -20,6 +23,7 @@
             <p>We aim to keep information accurate but do not warrant completeness. To the fullest extent permitted by law, NAAS is not liable for losses arising from reliance on website content alone.</p>
             <h2 class="heading-md !text-xl">Contact</h2>
             <p>Questions about these terms: use our <a class="link-accent" href="{{ route('contact.show') }}">contact page</a>.</p>
+            @endif
         </div>
     </div>
 </section>

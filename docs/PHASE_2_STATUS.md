@@ -22,7 +22,7 @@
 
 1. Seed: `php artisan db:seed` (or migrate:fresh --seed)
 2. Login: `/admin/login`
-3. Default (change immediately): `admin@naasdeveloperspk.com` / `ChangeMeNow!2026`  
+3. Sign in with username `admin` or email `admin@gmail.com`.  
    Override via `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`
 
 ## Public URLs
