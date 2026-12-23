@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://naasdeveloperspk.com/sitemap.xml
+
+# LLM / answer-engine orientation
+# https://naasdeveloperspk.com/llms.txt
+# https://naasdeveloperspk.com/llms-full.txt

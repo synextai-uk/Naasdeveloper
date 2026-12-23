@@ -23,10 +23,14 @@
         <meta name="google-site-verification" content="{{ $site['gsc_verification'] }}" />
     @endif
     @include('partials.brand-icons')
+    <meta name="theme-color" content="#1c2b24">
+    <meta name="format-detection" content="telephone=yes">
     <title>{{ $cmsSeo['title'] ?? trim($__env->yieldContent('title', config('app.name').' | Luxury Construction in Islamabad')) }}</title>
     <meta name="description" content="{{ $cmsSeo['description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
-    <meta name="robots" content="{{ $cmsSeo['robots'] ?? ($site['seo_default_robots'] ?? 'index,follow') }}">
+    <meta name="robots" content="@hasSection('robots')@yield('robots')@else{{ $cmsSeo['robots'] ?? ($site['seo_default_robots'] ?? 'index,follow') }}@endif">
     <link rel="canonical" href="{{ $cmsSeo['canonical'] ?? trim($__env->yieldContent('canonical', url()->current())) }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
+    <link rel="alternate" type="text/plain" title="LLM overview" href="{{ url('/llms.txt') }}">
     <meta property="og:title" content="{{ $cmsSeo['og_title'] ?? trim($__env->yieldContent('title', config('app.name'))) }}">
     <meta property="og:description" content="{{ $cmsSeo['og_description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
     <meta property="og:type" content="{{ $cmsSeo['og_type'] ?? trim($__env->yieldContent('og_type', 'website')) }}">
@@ -53,6 +57,7 @@
     @include('partials.analytics')
     @stack('head')
     @include('partials.schema-organization')
+    @include('partials.schema-website')
 </head>
 <body class="flex min-h-screen flex-col bg-paper text-charcoal">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-white">Skip to content</a>

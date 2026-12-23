@@ -3,7 +3,7 @@
 @section('title', 'Sign in')
 
 @section('content')
-<div class="admin-card">
+<div>
     <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-deep">Admin</p>
     <h2 class="mt-2 text-2xl font-semibold text-ink">Sign in</h2>
     <p class="mt-2 text-sm text-muted">Use your username or email to manage the website.</p>

@@ -27,7 +27,11 @@ class Phase1PagesTest extends TestCase
             '/contact',
             '/privacy',
             '/terms',
+            '/sitemap',
             '/sitemap.xml',
+            '/llms.txt',
+            '/llms-full.txt',
+            '/robots.txt',
         ];
 
         foreach ($paths as $path) {
@@ -58,7 +62,9 @@ class Phase1PagesTest extends TestCase
 
     public function test_unknown_service_returns_404(): void
     {
-        $this->get('/services/not-a-real-service')->assertNotFound();
+        $this->get('/services/not-a-real-service')
+            ->assertNotFound()
+            ->assertSee('This page is not on the site');
     }
 
     public function test_contact_form_stores_lead_and_sends_mail(): void

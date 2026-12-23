@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#1c2b24">
     <title>@yield('title', 'Admin') — NAAS</title>
     @include('partials.brand-icons')
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
@@ -20,7 +21,7 @@
             <div class="pointer-events-none absolute -right-16 -bottom-16 h-72 w-72 rounded-full border border-accent/20"></div>
         </aside>
         <main class="flex items-center justify-center bg-paper px-5 py-12 text-charcoal">
-            <div class="w-full max-w-md">
+            <div class="admin-guest-panel w-full max-w-md">
                 @if (session('success'))
                     <div class="mb-5 border border-accent/40 bg-accent/10 px-4 py-3 text-sm">{{ session('success') }}</div>
                 @endif

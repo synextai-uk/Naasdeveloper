@@ -11,9 +11,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const sidebar = document.querySelector('[data-admin-sidebar]');
+    const overlay = document.querySelector('[data-admin-overlay]');
+    const closeSidebar = () => {
+        sidebar?.classList.remove('is-open');
+        overlay?.classList.remove('is-open');
+    };
     document.querySelector('[data-admin-menu]')?.addEventListener('click', () => {
-        sidebar?.classList.toggle('hidden');
-        sidebar?.classList.toggle('flex');
+        sidebar?.classList.toggle('is-open');
+        overlay?.classList.toggle('is-open');
+    });
+    overlay?.addEventListener('click', closeSidebar);
+
+    const userMenu = document.querySelector('[data-user-menu]');
+    const userToggle = document.querySelector('[data-user-toggle]');
+    const userDropdown = document.querySelector('[data-user-dropdown]');
+    const closeUserMenu = () => {
+        userDropdown?.classList.add('hidden');
+        userToggle?.setAttribute('aria-expanded', 'false');
+    };
+    userToggle?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const open = userDropdown?.classList.contains('hidden');
+        userDropdown?.classList.toggle('hidden', !open);
+        userToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (event) => {
+        if (!userMenu?.contains(event.target)) closeUserMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeUserMenu();
+            closeSidebar();
+        }
     });
 
     document.querySelectorAll('[data-editor]').forEach((editor) => {

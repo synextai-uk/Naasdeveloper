@@ -91,6 +91,7 @@ jobs:
             # Document root is public_html; replace any leftover empty icons.
             cp -f public/favicon.ico favicon.ico
             cp -f public/apple-touch-icon.png apple-touch-icon.png
+            cp -f public/robots.txt robots.txt
             # Keep production root rewrite if missing
             if [ ! -f .htaccess ]; then
               printf '%s\n' '<IfModule mod_rewrite.c>' '    RewriteEngine On' '    RewriteRule ^(.*)$ public/$1 [L]' '</IfModule>' > .htaccess

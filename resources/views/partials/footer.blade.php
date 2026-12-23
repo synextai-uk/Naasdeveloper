@@ -38,6 +38,8 @@
                 <li><a class="hover:text-accent" href="{{ route('glossary') }}">Glossary</a></li>
                 <li><a class="hover:text-accent" href="{{ route('faqs') }}">FAQs</a></li>
                 <li><a class="hover:text-accent" href="{{ route('guides.index') }}">Guides</a></li>
+                <li><a class="hover:text-accent" href="{{ route('insights.index') }}">Insights</a></li>
+                <li><a class="hover:text-accent" href="{{ route('sitemap.page') }}">Sitemap</a></li>
                 <li><a class="hover:text-accent" href="{{ route('tour') }}">Schedule a Tour</a></li>
                 <li><a class="hover:text-accent" href="{{ route('contact.show') }}">Contact</a></li>
             </ul>
@@ -66,7 +68,8 @@
     <div class="border-t border-white/10 py-5">
         <div class="container-naas flex flex-col gap-3 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ date('Y') }} NAAS Developers (Pvt) Ltd. All rights reserved.</p>
-            <div class="flex gap-5">
+            <div class="flex flex-wrap gap-5">
+                <a class="hover:text-accent" href="{{ route('sitemap.page') }}">Sitemap</a>
                 <a class="hover:text-accent" href="{{ route('privacy') }}">Privacy Policy</a>
                 <a class="hover:text-accent" href="{{ route('terms') }}">Terms of Service</a>
             </div>

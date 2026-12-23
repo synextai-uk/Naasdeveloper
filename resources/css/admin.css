@@ -11,7 +11,7 @@
     --color-ink: #1c2b24;
     --color-ink-soft: #243830;
     --color-mist: #e8efe9;
-    --color-paper: #f6f4ef;
+    --color-paper: #f4f1ea;
     --color-cream: #f5eddf;
     --color-accent: #c9b37a;
     --color-accent-deep: #a8945c;
@@ -24,19 +24,46 @@
 }
 
 @layer components {
-    .admin-shell { @apply min-h-screen lg:grid lg:grid-cols-[260px_1fr]; }
-    .admin-sidebar { @apply bg-ink text-white; }
-    .admin-nav-link { @apply flex items-center justify-between rounded-sm px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white; }
-    .admin-nav-link.is-active { @apply bg-white/10 text-accent; }
-    .admin-card { @apply border border-ink/10 bg-white p-5 sm:p-6; }
+    .admin-shell { @apply min-h-screen lg:grid lg:grid-cols-[272px_1fr]; }
+    .admin-overlay { @apply fixed inset-0 z-30 hidden bg-ink/45 lg:hidden; }
+    .admin-overlay.is-open { @apply block; }
+    .admin-sidebar {
+        @apply fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col bg-ink text-white shadow-2xl lg:sticky lg:top-0 lg:z-20 lg:flex lg:h-dvh lg:shadow-none;
+    }
+    .admin-sidebar.is-open { @apply flex; }
+    .admin-sidebar-brand { @apply border-b border-white/10 px-5 py-5; }
+    .admin-sidebar-nav { @apply flex-1 space-y-6 overflow-y-auto px-3 py-5; }
+    .admin-sidebar-foot { @apply border-t border-white/10 px-5 py-4; }
+    .admin-nav-group { @apply px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35; }
+    .admin-nav-link { @apply flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-white/70 transition hover:bg-white/6 hover:text-white; }
+    .admin-nav-link.is-active { @apply bg-accent/15 text-accent shadow-[inset_0_0_0_1px_rgba(201,179,122,0.25)]; }
+    .admin-nav-icon { @apply inline-flex h-4 w-4 items-center justify-center text-current; }
+    .admin-nav-icon svg { @apply h-4 w-4; }
+    .admin-count { @apply rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-ink; }
+    .admin-main { @apply min-w-0; }
+    .admin-topbar { @apply sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-ink/8 bg-white/90 px-4 py-3 backdrop-blur-md lg:px-8; }
+    .admin-content { @apply px-4 py-6 lg:px-8 lg:py-8; }
+    .admin-user-btn { @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white py-1 pr-2 pl-1 transition hover:border-accent; }
+    .admin-avatar { @apply inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold tracking-wide text-accent; }
+    .admin-dropdown { @apply absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-ink/10 bg-white py-1 shadow-[0_18px_50px_rgba(28,43,36,0.16)]; }
+    .admin-dropdown-link { @apply block px-3 py-2.5 text-sm text-ink transition hover:bg-cream; }
+    .admin-card { @apply rounded-2xl border border-ink/8 bg-white p-5 shadow-[0_10px_30px_rgba(28,43,36,0.04)] sm:p-6; }
     .admin-label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70; }
-    .admin-input { @apply w-full border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition placeholder:text-muted/70 focus:border-accent; }
-    .admin-btn { @apply inline-flex items-center justify-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-soft; }
-    .admin-btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-ink/15 bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent; }
-    .admin-tab { @apply border-b-2 border-transparent px-3 py-2 text-sm font-medium text-ink/55 transition hover:text-ink; }
-    .admin-tab.is-active { @apply border-ink bg-ink text-white; }
+    .admin-input { @apply w-full rounded-xl border border-ink/12 bg-white px-3.5 py-2.5 text-sm text-charcoal outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20; }
+    .admin-btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-soft; }
+    .admin-btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/12 bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent hover:bg-cream/60; }
+    .admin-tab { @apply rounded-full border border-transparent px-3.5 py-2 text-sm font-medium text-ink/55 transition hover:text-ink; }
+    .admin-tab.is-active { @apply bg-ink text-white; }
+    .admin-flash { @apply mb-6 rounded-2xl px-4 py-3 text-sm; }
+    .admin-flash-success { @apply border border-accent/40 bg-accent/10; }
+    .admin-flash-error { @apply border border-red-200 bg-red-50 text-red-800; }
     .score-pill { @apply inline-flex min-w-10 items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold; }
     .score-high { @apply bg-emerald-50 text-emerald-800; }
     .score-mid { @apply bg-amber-50 text-amber-800; }
     .score-low { @apply bg-red-50 text-red-800; }
+
+    .admin-content table { @apply min-w-full text-left text-sm; }
+    .admin-content .overflow-x-auto { @apply rounded-2xl; }
+    .admin-content tbody tr { @apply transition hover:bg-cream/40; }
+    .admin-guest-panel { @apply rounded-[28px] border border-ink/8 bg-white p-7 shadow-[0_20px_60px_rgba(28,43,36,0.08)] sm:p-8; }
 }

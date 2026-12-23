@@ -218,6 +218,24 @@ class AdminPanelTest extends TestCase
         $this->get('/contact')->assertOk()->assertSee('+92 300 0000000');
     }
 
+    public function test_admin_shell_has_view_site_and_user_menu(): void
+    {
+        $user = User::factory()->create([
+            'name' => 'NAAS Admin',
+            'username' => 'admin',
+            'email' => 'admin@gmail.com',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('View site')
+            ->assertSee('Settings')
+            ->assertSee('Logout')
+            ->assertSee('data-user-toggle', false)
+            ->assertSee('admin-sidebar', false);
+    }
+
     public function test_admin_can_update_username(): void
     {
         $user = User::factory()->create(['username' => 'oldname']);

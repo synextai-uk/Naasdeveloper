@@ -1,7 +1,8 @@
 @extends('admin.layout')
 @section('title', 'Dashboard')
 @section('content')
-<h1 class="text-2xl font-semibold text-ink">Dashboard</h1>
+<p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-deep">Overview</p>
+<h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink">Dashboard</h1>
 <p class="mt-1 text-sm text-muted">Update the website, review enquiries, and lift SEO scores from one place.</p>
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

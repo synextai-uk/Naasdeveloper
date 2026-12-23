@@ -23,9 +23,11 @@ use App\Http\Controllers\FaqPageController;
 use App\Http\Controllers\GlossaryController;
 use App\Http\Controllers\GuidesController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HtmlSitemapController;
 use App\Http\Controllers\InsightController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LlmsTxtController;
+use App\Http\Controllers\RobotsTxtController;
 use App\Http\Controllers\LocationsController;
 use App\Http\Controllers\PaymentMilestonesController;
 use App\Http\Controllers\PortalController;
@@ -83,6 +85,9 @@ Route::get('/quality-standards', StandardsController::class)->name('standards');
 Route::get('/payment-milestones', PaymentMilestonesController::class)->name('payment');
 Route::get('/testimonials', TestimonialsController::class)->name('testimonials');
 Route::get('/llms.txt', LlmsTxtController::class)->name('llms');
+Route::get('/llms-full.txt', [LlmsTxtController::class, 'full'])->name('llms.full');
+Route::get('/robots.txt', RobotsTxtController::class)->name('robots');
+Route::get('/sitemap', HtmlSitemapController::class)->name('sitemap.page');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
