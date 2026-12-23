@@ -211,8 +211,8 @@
 
     /* —— Home hero (Doma Home-02) —— */
     .doma-hero {
-        @apply relative isolate overflow-hidden text-white;
-        background: #8ec0df;
+        @apply relative isolate overflow-hidden text-ink;
+        background: var(--color-accent);
         min-height: 100svh;
     }
 
@@ -224,6 +224,14 @@
 
     .doma-hero-bg {
         @apply absolute inset-0 -z-20 bg-cover bg-[center_top] bg-no-repeat;
+    }
+
+    .doma-hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: color-mix(in srgb, var(--color-accent) 78%, transparent);
     }
 
     .doma-hero-building {
@@ -244,11 +252,11 @@
     }
 
     .doma-hero-title {
-        @apply font-display text-[clamp(2rem,3.6vw,52px)] font-normal leading-[1.175] tracking-[-1px] text-white;
+        @apply font-display text-[clamp(2rem,3.6vw,52px)] font-normal leading-[1.175] tracking-[-1px] text-ink;
     }
 
     .doma-hero-location {
-        @apply mt-5 inline-flex items-center justify-end gap-2 text-base text-white;
+        @apply mt-5 inline-flex items-center justify-end gap-2 text-base text-ink;
     }
 
     .doma-hero-copy-bottom {
@@ -256,7 +264,48 @@
     }
 
     .doma-hero-lead {
-        @apply font-ui text-[clamp(1.55rem,3vw,42px)] font-normal leading-[1.3] text-accent;
+        @apply font-ui text-[clamp(1.55rem,3vw,42px)] font-normal leading-[1.3] text-ink;
+    }
+
+    @media (max-width: 1023px) {
+        .doma-hero {
+            display: flex;
+            min-height: 100svh;
+            flex-direction: column;
+        }
+
+        .doma-hero-copy {
+            order: 1;
+            min-height: 0;
+            justify-content: flex-start;
+            padding-top: 6.25rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .doma-hero-copy-top {
+            padding-top: 0.5rem;
+        }
+
+        .doma-hero-copy-bottom {
+            margin-top: 1.25rem;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .hero-build-mobile {
+            order: 2;
+            margin-top: auto;
+        }
+
+        .doma-hero-building-mobile {
+            position: relative;
+            inset: auto;
+            z-index: 2;
+            display: block;
+            max-height: none;
+            width: 100%;
+            max-width: none;
+        }
     }
 
     .doma-thought-title {
@@ -502,8 +551,8 @@
         z-index: 1;
         pointer-events: none;
         background-image:
-            linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+            linear-gradient(rgba(28, 43, 36, 0.18) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(28, 43, 36, 0.18) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 62%);
         opacity: 0.35;
@@ -518,11 +567,19 @@
         display: block;
         width: 100%;
         height: auto;
-        animation: hero-rise 2.6s cubic-bezier(0.65, 0, 0.25, 1) 0.25s both;
+        animation: hero-rise 3.4s cubic-bezier(0.65, 0, 0.25, 1) 0.2s both;
     }
 
     .hero-build-rise {
-        animation: hero-rise-m 2.2s cubic-bezier(0.65, 0, 0.25, 1) 0.2s both;
+        animation: hero-rise-m 3s cubic-bezier(0.65, 0, 0.25, 1) 0.15s both;
+    }
+
+    .hero-build-mobile {
+        @apply relative z-[2] lg:hidden;
+    }
+
+    .hero-mobile-frame {
+        position: relative;
     }
 
     .hero-build-lines {
@@ -532,10 +589,10 @@
         height: 100%;
         overflow: visible;
         fill: none;
-        stroke: rgba(255, 255, 255, 0.82);
+        stroke: rgba(28, 43, 36, 0.72);
         stroke-width: 2.6;
         stroke-linecap: round;
-        filter: drop-shadow(0 1px 2px rgba(28, 43, 36, 0.35));
+        filter: drop-shadow(0 1px 2px rgba(245, 237, 223, 0.35));
     }
 
     .hero-build-lines [pathLength] {
@@ -545,7 +602,7 @@
     }
 
     .hero-dim [pathLength] {
-        stroke: rgba(255, 255, 255, 0.85);
+        stroke: rgba(28, 43, 36, 0.78);
         stroke-width: 2.5;
         animation-delay: 0.4s;
         animation-duration: 2.4s;
@@ -567,30 +624,182 @@
         animation: fade-in 0.5s ease 2.3s forwards;
     }
 
-    .hero-crane-hook {
+    .hero-floors [pathLength] {
+        stroke: rgba(201, 179, 122, 0.72);
+        stroke-width: 1.5;
+        animation-duration: 0.55s;
+    }
+
+    .doma-hero.is-built .hero-floors {
+        opacity: 0;
+        transition: opacity 0.9s ease 0.15s;
+    }
+
+    .hero-crane-trolley {
         opacity: 0;
         transform-box: view-box;
-        transform-origin: 1345px 402px;
         animation:
-            fade-in 0.6s ease 2.4s forwards,
-            hook-sway 4.5s ease-in-out 3s infinite alternate;
+            fade-in 0.45s ease 2.35s forwards,
+            trolley-run 9s ease-in-out 3.1s infinite;
+    }
+
+    .hero-crane-hook {
+        transform-box: view-box;
+        transform-origin: 1345px 402px;
+        animation: hook-sway 4.5s ease-in-out 3s infinite alternate;
     }
 
     .hero-level {
         position: absolute;
         inset: 0;
         pointer-events: none;
-        border-top: 1.5px dashed rgba(255, 255, 255, 0.95);
+        border-top: 1.5px dashed rgba(28, 43, 36, 0.55);
         animation:
-            hero-level 2.6s cubic-bezier(0.65, 0, 0.25, 1) 0.25s both,
-            fade-out 0.7s ease 3.2s forwards;
+            hero-level 3.4s cubic-bezier(0.65, 0, 0.25, 1) 0.2s both,
+            fade-out 0.7s ease 4.1s forwards;
+    }
+
+    .hero-level-mobile {
+        animation:
+            hero-level 3s cubic-bezier(0.65, 0, 0.25, 1) 0.15s both,
+            fade-out 0.7s ease 3.6s forwards;
     }
 
     .hero-level-tag {
         @apply absolute bg-ink px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent;
-        left: 73%;
+        left: 18%;
         top: 0;
         transform: translateY(-50%);
+    }
+
+    .doma-hero.is-built .hero-level {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .hero-build-hud {
+        position: absolute;
+        left: max(1.25rem, calc((100% - 1300px) / 2));
+        top: 7.5rem;
+        z-index: 4;
+        width: min(270px, calc(100% - 2.5rem));
+        padding: 1rem 1.05rem 0.95rem;
+        background: rgba(28, 43, 36, 0.92);
+        color: #f5eddf;
+        box-shadow: 0 16px 40px rgba(28, 43, 36, 0.18);
+    }
+
+    @media (max-width: 1023px) {
+        .doma-hero > .hero-build-hud {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .hero-build-hud-mobile {
+            display: none;
+        }
+    }
+
+    .hero-build-hud-mobile {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        margin: 0 1.25rem 1rem;
+    }
+
+    .hero-build-kicker {
+        @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-accent;
+    }
+
+    .hero-build-stage {
+        @apply mt-2 font-display text-[1.35rem] leading-tight text-white;
+    }
+
+    .hero-build-scope {
+        @apply mt-1 text-[13px] leading-snug text-white/70;
+    }
+
+    .hero-build-meter {
+        @apply mt-3 h-1 overflow-hidden bg-white/15;
+    }
+
+    .hero-build-meter span {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform: scaleX(1);
+        transform-origin: 0 50%;
+        background: linear-gradient(90deg, var(--color-accent-deep), var(--color-accent));
+    }
+
+    .hero-build-modes {
+        @apply mt-3 flex gap-2;
+    }
+
+    .hero-build-modes span {
+        @apply border border-white/15 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55;
+    }
+
+    .hero-build-modes span.is-active,
+    .doma-hero:not(.is-constructing) .hero-build-modes span {
+        @apply border-accent bg-accent text-ink;
+    }
+
+    .hero-callout {
+        position: absolute;
+        z-index: 3;
+        margin: 0;
+        padding: 0.45rem 0.7rem;
+        background: rgba(245, 237, 223, 0.94);
+        color: var(--color-ink);
+        font-size: 12px;
+        line-height: 1.3;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .hero-callout span {
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-accent-deep);
+    }
+
+    .hero-callout-res {
+        top: 14%;
+        left: 54%;
+    }
+
+    .hero-callout-com {
+        top: 33%;
+        left: 70%;
+    }
+
+    .hero-mobile-frame .hero-callout-res {
+        top: 16%;
+        left: auto;
+        right: 6%;
+    }
+
+    .hero-mobile-frame .hero-callout-com {
+        top: 52%;
+        left: 6%;
+    }
+
+    .doma-hero.is-built .hero-callout,
+    .doma-hero:not(.is-constructing) .hero-callout {
+        opacity: 1;
+        transform: none;
+    }
+
+    .doma-hero.is-constructing .hero-callout {
+        opacity: 0;
+        transform: translateY(8px);
     }
 
     /* —— From plot to keys —— */
@@ -1156,6 +1365,7 @@
         .hero-build-img,
         .hero-build-rise,
         .hero-crane-hook,
+        .hero-crane-trolley,
         .hero-crane > .hero-crane-solid,
         .cta-crane,
         .cta-crane-cable,
@@ -1179,11 +1389,21 @@
         }
 
         .hero-crane-hook,
+        .hero-crane-trolley,
         .hero-crane > .hero-crane-solid,
         .cta-crane-hook,
         .ti-tile {
             opacity: 1;
             transform: none;
+        }
+
+        .hero-callout {
+            opacity: 1;
+            transform: none;
+        }
+
+        .hero-floors {
+            display: none;
         }
 
         .cta-crane-cable,
@@ -1262,6 +1482,12 @@
 @keyframes hook-sway {
     from { rotate: -2.5deg; }
     to { rotate: 2.5deg; }
+}
+
+@keyframes trolley-run {
+    0%, 100% { transform: translateX(0); }
+    35% { transform: translateX(180px); }
+    70% { transform: translateX(70px); }
 }
 
 @keyframes compass-swing {

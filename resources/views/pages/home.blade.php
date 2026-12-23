@@ -5,16 +5,22 @@
 
 @section('content')
 {{-- 1. HERO — Doma Home-02 --}}
-<section class="doma-hero">
+<section class="doma-hero" data-hero-build>
     <div class="doma-hero-bg" style="background-image: url('{{ asset('images/doma/background_01.jpg') }}')"></div>
+    <div class="doma-hero-overlay" aria-hidden="true"></div>
     <div class="hero-blueprint-grid" aria-hidden="true"></div>
-    <div class="hero-build" data-hero-build>
-        <img class="hero-build-img" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residence" width="1920" height="1581" fetchpriority="high">
+    <div class="hero-build">
+        <img class="hero-build-img" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residential towers above a commercial podium" width="1920" height="1581" fetchpriority="high">
         <svg class="hero-build-lines" viewBox="0 0 1920 1581" preserveAspectRatio="none" aria-hidden="true">
             <g class="hero-dim">
                 <path pathLength="1" d="M470 1172 V12 M456 1172 H484 M456 12 H484"/>
                 @for ($y = 1172 - 64; $y > 20; $y -= 64)
-                    <path pathLength="1" d="M462 {{ $y }} H478"/>
+                    <path pathLength="1" d="M462 {{ $y }} H478" style="animation-delay: {{ number_format(0.35 + ((1172 - $y) / 1160) * 2.15, 2) }}s"/>
+                @endfor
+            </g>
+            <g class="hero-floors">
+                @for ($i = 0; $i < 9; $i++)
+                    <path pathLength="1" d="M620 {{ 980 - ($i * 78) }} H1188" style="animation-delay: {{ number_format(0.7 + ($i * 0.18), 2) }}s"/>
                 @endfor
             </g>
             <g class="hero-crane">
@@ -24,19 +30,52 @@
                 <path pathLength="1" d="M1310 402 L1330 380 L1350 402 L1370 380 L1390 402 L1410 380 L1430 402 L1450 380 L1470 402 L1490 380 L1510 402 L1530 380 L1548 402"/>
                 <path pathLength="1" d="M1564 318 L1310 380 M1564 318 L1860 380 M1548 380 L1564 318 L1580 380"/>
                 <rect x="1800" y="402" width="60" height="36" class="hero-crane-solid"/>
-                <g class="hero-crane-hook">
-                    <line x1="1345" y1="402" x2="1345" y2="450"/>
-                    <path d="M1345 450 v12 a8 8 0 1 0 8 8"/>
-                    <path d="M1345 450 L1305 476 M1345 450 L1385 476"/>
-                    <rect x="1295" y="476" width="100" height="12" class="hero-crane-solid"/>
+                <g class="hero-crane-trolley">
+                    <g class="hero-crane-hook">
+                        <line x1="1345" y1="402" x2="1345" y2="450"/>
+                        <path d="M1345 450 v12 a8 8 0 1 0 8 8"/>
+                        <path d="M1345 450 L1305 476 M1345 450 L1385 476"/>
+                        <rect x="1295" y="476" width="100" height="12" class="hero-crane-solid"/>
+                    </g>
                 </g>
             </g>
         </svg>
         <div class="hero-level" data-hero-level aria-hidden="true">
-            <span class="hero-level-tag">Build <span data-hero-pct>0</span>%</span>
+            <span class="hero-level-tag">Build <span data-hero-pct>100</span>%</span>
+        </div>
+        <p class="hero-callout hero-callout-res" aria-hidden="true"><span>Residential</span> Towers and homes</p>
+        <p class="hero-callout hero-callout-com" aria-hidden="true"><span>Commercial</span> Podium, lobby and frontage</p>
+    </div>
+    <div class="hero-build-hud" aria-hidden="true">
+        <p class="hero-build-kicker">NAAS construction</p>
+        <p class="hero-build-stage" data-hero-stage>Residential &amp; commercial</p>
+        <p class="hero-build-scope" data-hero-scope>Homes and commercial buildings, built to occupy</p>
+        <div class="hero-build-meter"><span data-hero-meter></span></div>
+        <div class="hero-build-modes">
+            <span data-hero-mode="commercial">Commercial</span>
+            <span data-hero-mode="residential">Residential</span>
         </div>
     </div>
-    <img class="doma-hero-building-mobile hero-build-rise" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residence">
+    <div class="hero-build-mobile">
+        <div class="hero-build-hud hero-build-hud-mobile" aria-hidden="true">
+            <p class="hero-build-kicker">NAAS construction</p>
+            <p class="hero-build-stage" data-hero-stage>Residential &amp; commercial</p>
+            <p class="hero-build-scope" data-hero-scope>Homes and commercial buildings, built to occupy</p>
+            <div class="hero-build-meter"><span data-hero-meter></span></div>
+            <div class="hero-build-modes">
+                <span data-hero-mode="commercial">Commercial</span>
+                <span data-hero-mode="residential">Residential</span>
+            </div>
+        </div>
+        <div class="hero-mobile-frame">
+            <img class="doma-hero-building-mobile hero-build-rise" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residential towers above a commercial podium">
+            <div class="hero-level hero-level-mobile" data-hero-level aria-hidden="true">
+                <span class="hero-level-tag">Build <span data-hero-pct>100</span>%</span>
+            </div>
+            <p class="hero-callout hero-callout-res" aria-hidden="true"><span>Residential</span> Towers</p>
+            <p class="hero-callout hero-callout-com" aria-hidden="true"><span>Commercial</span> Podium</p>
+        </div>
+    </div>
 
     <div class="doma-hero-copy">
         <div class="doma-hero-copy-top fade-up">

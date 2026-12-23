@@ -249,18 +249,61 @@ export function initBuildStory(root) {
     });
 }
 
+const HERO_STAGES = [
+    { max: 16, stage: 'Setting out', scope: 'Plot, levels and the site plan', mode: 'commercial' },
+    { max: 44, stage: 'Commercial podium', scope: 'Lobby, parking and street frontage', mode: 'commercial' },
+    { max: 76, stage: 'Residential floors', scope: 'Homes rising floor by floor', mode: 'residential' },
+    { max: 99, stage: 'Finishing', scope: 'Facade, glazing and final handover', mode: 'residential' },
+    { max: 100, stage: 'Residential & commercial', scope: 'Homes and commercial buildings, built to occupy', mode: 'both' },
+];
+
+function heroStageFor(value) {
+    return HERO_STAGES.find((stage) => value <= stage.max) || HERO_STAGES[HERO_STAGES.length - 1];
+}
+
+function paintHeroBuild(root, value) {
+    const stage = heroStageFor(value);
+    root.querySelectorAll('[data-hero-pct]').forEach((el) => {
+        el.textContent = String(value);
+    });
+    root.querySelectorAll('[data-hero-stage]').forEach((el) => {
+        el.textContent = stage.stage;
+    });
+    root.querySelectorAll('[data-hero-scope]').forEach((el) => {
+        el.textContent = stage.scope;
+    });
+    root.querySelectorAll('[data-hero-meter]').forEach((el) => {
+        el.style.transform = `scaleX(${value / 100})`;
+    });
+    root.querySelectorAll('[data-hero-mode]').forEach((el) => {
+        const mode = el.getAttribute('data-hero-mode');
+        const on = stage.mode === 'both' || stage.mode === mode || (value >= 100);
+        el.classList.toggle('is-active', on);
+    });
+    root.dataset.heroPhase = stage.mode;
+}
+
 export function initHeroBuild(root) {
-    const line = root.querySelector('[data-hero-level]');
-    const pct = root.querySelector('[data-hero-pct]');
-    if (!line || !pct) return;
+    const lines = Array.from(root.querySelectorAll('[data-hero-level]'));
+    const line = lines.find((el) => el.getClientRects().length > 0) || lines[0];
+    if (!line) return;
+
+    root.classList.add('is-constructing');
+    paintHeroBuild(root, 0);
 
     const anim = line.getAnimations?.().find((a) => a.animationName === 'hero-level');
+    const finish = () => {
+        paintHeroBuild(root, 100);
+        root.classList.remove('is-constructing');
+        root.classList.add('is-built');
+    };
+
     if (!anim || anim.playState === 'finished') {
-        pct.textContent = '100';
+        finish();
         return;
     }
 
-    const height = root.getBoundingClientRect().height || 1;
+    const height = line.getBoundingClientRect().height || root.getBoundingClientRect().height || 1;
     const startRatio = 0.62;
     let done = false;
 
@@ -269,7 +312,7 @@ export function initHeroBuild(root) {
         const matrix = new DOMMatrixReadOnly(getComputedStyle(line).transform);
         const ratio = Math.max(0, Math.min(1, matrix.m42 / height));
         const value = Math.round(((startRatio - ratio) / startRatio) * 100);
-        pct.textContent = String(Math.max(0, Math.min(100, value)));
+        paintHeroBuild(root, Math.max(0, Math.min(100, value)));
         requestAnimationFrame(tick);
     };
 
@@ -277,7 +320,7 @@ export function initHeroBuild(root) {
         .catch(() => {})
         .then(() => {
             done = true;
-            pct.textContent = '100';
+            finish();
         });
 
     requestAnimationFrame(tick);

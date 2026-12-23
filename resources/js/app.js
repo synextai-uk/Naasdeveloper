@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const blueprintCards = Array.from(document.querySelectorAll('[data-blueprint-media]')).map((m) => m.closest('article') || m);
     if (!reduceMotion && (buildRoot || heroBuild || blueprintCards.length)) {
         import('./home-motion').then(({ initBuildStory, initHeroBuild, initProjectWipes }) => {
-            if (heroBuild && getComputedStyle(heroBuild).display !== 'none') initHeroBuild(heroBuild);
+            if (heroBuild) initHeroBuild(heroBuild);
             if (buildRoot) initBuildStory(buildRoot);
             if (blueprintCards.length) initProjectWipes(blueprintCards);
         });
