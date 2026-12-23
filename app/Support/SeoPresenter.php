@@ -23,7 +23,7 @@ class SeoPresenter
 
         $ogImage = $seo?->og_image
             ? SiteSettings::assetUrl($seo->og_image)
-            : ($fallback['og_image'] ?? SiteSettings::assetUrl($settings['og_image_path'] ?? '', 'images/og-default.svg'));
+            : ($fallback['og_image'] ?? SiteSettings::ogImageUrl());
 
         return [
             'title' => $title,

@@ -16,14 +16,13 @@
         } elseif (! $cmsSeo && request()->routeIs('villas.show') && isset($villa) && $villa instanceof \App\Models\Villa) {
             $cmsSeo = \App\Support\SeoPresenter::fromModel($villa, ['title' => $villa->seo_title ?: $villa->title, 'description' => $villa->seo_description ?: $villa->summary]);
         }
-        $favicon = \App\Support\SiteSettings::faviconUrl();
+        $ogImage = $cmsSeo['og_image'] ?? \App\Support\SiteSettings::ogImageUrl();
+        $ogIsDefault = str_contains($ogImage, '/images/og-default.jpg') || str_ends_with($ogImage, 'images/og-default.jpg');
     @endphp
     @if (!empty($site['gsc_verification']))
         <meta name="google-site-verification" content="{{ $site['gsc_verification'] }}" />
     @endif
-    @if ($favicon)
-        <link rel="icon" href="{{ $favicon }}">
-    @endif
+    @include('partials.brand-icons')
     <title>{{ $cmsSeo['title'] ?? trim($__env->yieldContent('title', config('app.name').' | Luxury Construction in Islamabad')) }}</title>
     <meta name="description" content="{{ $cmsSeo['description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
     <meta name="robots" content="{{ $cmsSeo['robots'] ?? ($site['seo_default_robots'] ?? 'index,follow') }}">
@@ -37,9 +36,19 @@
     @hasSection('og_image')
         <meta property="og:image" content="@yield('og_image')">
     @else
-        <meta property="og:image" content="{{ $cmsSeo['og_image'] ?? url('/images/og-default.svg') }}">
+        <meta property="og:image" content="{{ $ogImage }}">
+        <meta property="og:image:secure_url" content="{{ $ogImage }}">
+        <meta property="og:image:alt" content="NAAS Developers residential towers above a commercial podium in Islamabad">
+        @if ($ogIsDefault)
+            <meta property="og:image:type" content="image/jpeg">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+        @endif
     @endif
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $cmsSeo['og_title'] ?? trim($__env->yieldContent('title', config('app.name'))) }}">
+    <meta name="twitter:description" content="{{ $cmsSeo['og_description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
+    <meta name="twitter:image" content="@hasSection('og_image')@yield('og_image')@else{{ $ogImage }}@endif">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.analytics')
     @stack('head')

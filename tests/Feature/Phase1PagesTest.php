@@ -35,6 +35,27 @@ class Phase1PagesTest extends TestCase
         }
     }
 
+    public function test_home_exposes_favicon_and_share_image(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('favicon.ico', false)
+            ->assertSee('apple-touch-icon.png', false)
+            ->assertSee('/images/og-default.jpg', false)
+            ->assertSee('og:image:width" content="1200"', false)
+            ->assertSee('og:image:height" content="630"', false)
+            ->assertSee('twitter:image', false);
+
+        $this->assertFileExists(public_path('favicon.ico'));
+        $this->assertGreaterThan(500, filesize(public_path('favicon.ico')));
+        $this->assertFileExists(public_path('images/og-default.jpg'));
+
+        $size = getimagesize(public_path('images/og-default.jpg'));
+        $this->assertSame(1200, $size[0]);
+        $this->assertSame(630, $size[1]);
+        $this->assertSame('image/jpeg', $size['mime']);
+    }
+
     public function test_unknown_service_returns_404(): void
     {
         $this->get('/services/not-a-real-service')->assertNotFound();

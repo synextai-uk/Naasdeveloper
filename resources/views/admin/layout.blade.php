@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>@yield('title', 'Admin') — NAAS</title>
+    @include('partials.brand-icons')
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body>

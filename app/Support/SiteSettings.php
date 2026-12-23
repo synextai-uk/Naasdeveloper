@@ -24,8 +24,8 @@ class SiteSettings
             'subtitle' => $naas['subtitle'] ?? '',
             'logo_path' => 'images/logo-naas.png',
             'logo_dark_path' => 'images/logo-naas.png',
-            'favicon_path' => '',
-            'og_image_path' => 'images/og-default.svg',
+            'favicon_path' => 'images/favicon-32x32.png',
+            'og_image_path' => 'images/og-default.jpg',
             'whatsapp_e164' => $naas['whatsapp_e164'] ?? '923452207866',
             'whatsapp_message' => 'Hi NAAS Developers, I’d like to discuss a project in Islamabad.',
             'phone_display' => $naas['phone_display'] ?? '',
@@ -77,10 +77,10 @@ class SiteSettings
         $defaults = self::defaults();
 
         if (! self::ready()) {
-            return $defaults;
+            return self::normalizeBrandAssets($defaults);
         }
 
-        return Cache::remember(self::CACHE_KEY, 3600, function () use ($defaults) {
+        $merged = Cache::remember(self::CACHE_KEY, 3600, function () use ($defaults) {
             $stored = Setting::query()->pluck('value', 'key')->all();
             $merged = $defaults;
 
@@ -91,6 +91,8 @@ class SiteSettings
 
             return $merged;
         });
+
+        return self::normalizeBrandAssets($merged);
     }
 
     public static function get(string $key, mixed $fallback = null): mixed
@@ -204,11 +206,33 @@ class SiteSettings
         return self::assetUrl(self::get('logo_path'), 'images/logo-naas.png');
     }
 
-    public static function faviconUrl(): ?string
+    public static function faviconUrl(): string
     {
-        $path = self::get('favicon_path');
+        $path = self::get('favicon_path') ?: 'images/favicon-32x32.png';
 
-        return $path ? self::assetUrl($path) : null;
+        return self::assetUrl($path, 'images/favicon-32x32.png');
+    }
+
+    public static function ogImageUrl(): string
+    {
+        $path = self::get('og_image_path') ?: 'images/og-default.jpg';
+
+        return self::assetUrl($path, 'images/og-default.jpg');
+    }
+
+    /** @param  array<string, mixed>  $settings */
+    private static function normalizeBrandAssets(array $settings): array
+    {
+        $og = (string) ($settings['og_image_path'] ?? '');
+        if ($og === '' || str_ends_with($og, 'og-default.svg')) {
+            $settings['og_image_path'] = 'images/og-default.jpg';
+        }
+
+        if (empty($settings['favicon_path'])) {
+            $settings['favicon_path'] = 'images/favicon-32x32.png';
+        }
+
+        return $settings;
     }
 
     private static function ready(): bool
