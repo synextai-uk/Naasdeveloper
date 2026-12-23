@@ -7,12 +7,15 @@ const fontCacheRevision = '20261223';
 function bustFontCacheUrls() {
     return {
         name: 'bust-font-cache-urls',
-        generateBundle(_options, bundle) {
-            for (const item of Object.values(bundle)) {
-                if (item.type === 'asset' && item.fileName.endsWith('.css') && typeof item.source === 'string') {
-                    item.source = item.source.replace(/\.(woff2?)(?!\?)/g, '.$1?v=' + fontCacheRevision);
+        generateBundle: {
+            order: 'pre',
+            handler(_options, bundle) {
+                for (const item of Object.values(bundle)) {
+                    if (item.type === 'asset' && item.fileName.endsWith('.css') && typeof item.source === 'string') {
+                        item.source = item.source.replace(/\.(woff2?)(?!\?)/g, '.$1?v=' + fontCacheRevision);
+                    }
                 }
-            }
+            },
         },
     };
 }
