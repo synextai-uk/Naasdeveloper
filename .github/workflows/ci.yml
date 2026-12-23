@@ -88,6 +88,9 @@ jobs:
             PHP="php -d disable_functions="
             git fetch origin main
             git reset --hard origin/main
+            # Document root is public_html; replace any leftover empty icons.
+            cp -f public/favicon.ico favicon.ico
+            cp -f public/apple-touch-icon.png apple-touch-icon.png
             # Keep production root rewrite if missing
             if [ ! -f .htaccess ]; then
               printf '%s\n' '<IfModule mod_rewrite.c>' '    RewriteEngine On' '    RewriteRule ^(.*)$ public/$1 [L]' '</IfModule>' > .htaccess
