@@ -15,7 +15,7 @@
             <span class="text-mist">{{ $project->title }}</span>
         </nav>
         <p class="mt-6 inline-flex rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $project->typeLabel() }}</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $project->title }}</h1>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $project->seoValue('h1', $project->title) }}</h1>
         <p class="mt-4 text-lg text-mist/85">{{ $project->metaLine() }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour', ['type' => $project->type === 'commercial' ? 'commercial' : 'custom', 'intent' => $project->type === 'commercial' ? 'commercial_walkthrough' : 'plot_visit']) }}" class="btn-primary" data-ga-event="cta_tour" data-ga-label="project_{{ $project->slug }}">Schedule a tour</a>

@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Tool</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Plot size converter</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">Uses the common Islamabad planning convention: 1 Marla = 25 sq yd (225 sq ft). Plot area ≠ covered area.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Plot size converter') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy('Uses the common Islamabad planning convention: 1 Marla = 25 sq yd (225 sq ft). Plot area ≠ covered area.') }}</p>
     </div>
 </section>
 

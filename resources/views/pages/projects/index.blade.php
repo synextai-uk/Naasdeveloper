@@ -11,8 +11,8 @@
     <div class="container-naas py-20 sm:py-28">
         <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent">Portfolio</p>
         <div class="rule-accent mt-5"></div>
-        <h1 class="mt-6 heading-xl text-paper">Selected Works</h1>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-mist/80">Residential villas and commercial landmarks from the NAAS Developers portfolio — architecture, construction and finishing coordinated under one team.</p>
+        <h1 class="mt-6 heading-xl text-paper">{{ \App\Support\Cms::visibleHeading('Selected Works') }}</h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-mist/80">{{ \App\Support\Cms::leadCopy('Residential villas and commercial landmarks from the NAAS Developers portfolio — architecture, construction and finishing coordinated under one team.') }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour') }}" class="btn-primary">Schedule a tour</a>
             <a href="{{ route('locations.index') }}" class="btn-secondary">Browse by location</a>
@@ -65,7 +65,7 @@
         </div>
         <div class="max-w-xl">
             <h2 class="heading-md">Portfolio FAQs</h2>
-            @include('partials.faq', ['faqs' => array_slice(config('naas_content.global_faqs'), 0, 5)])
+            @include('partials.faq', ['faqs' => \App\Support\Cms::currentFaqs(array_slice(config('naas_content.global_faqs'), 0, 5))])
         </div>
     </div>
 </section>

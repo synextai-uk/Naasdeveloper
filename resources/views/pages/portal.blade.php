@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Transparency</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Client Portal</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">Track milestones with clarity — so the home or commercial space you imagined is what you receive.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Client Portal') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy('Track milestones with clarity — so the home or commercial space you imagined is what you receive.') }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ config('naas.portal_url') }}" class="btn-primary" target="_blank" rel="noopener noreferrer" data-ga-event="portal_login_click" data-ga-label="hero">Login to Client Portal</a>
             <a href="{{ route('tour') }}" class="btn-secondary">Become a client</a>

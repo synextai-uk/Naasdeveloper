@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">AEO · Help centre</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Frequently asked questions</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">Clear answers for homeowners, investors and commercial clients researching construction in Islamabad.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Frequently asked questions') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy('Clear answers for homeowners, investors and commercial clients researching construction in Islamabad.') }}</p>
     </div>
 </section>
 

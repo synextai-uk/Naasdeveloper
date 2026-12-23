@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Process</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">From vision to home — with clarity at every stage</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $intro }}</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('From vision to home — with clarity at every stage') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy($intro) }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour') }}" class="btn-primary">Schedule a tour</a>
             <a href="{{ route('portal') }}" class="btn-secondary">Explore Client Portal</a>

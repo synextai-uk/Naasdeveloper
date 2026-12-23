@@ -86,7 +86,7 @@
             </p>
         </div>
         <div class="doma-hero-copy-bottom fade-up">
-            <p class="doma-hero-lead">{{ $page?->field('hero_support', config('naas.home_support')) ?? config('naas.home_support') }} — architecture, construction and premium finishing under one roof.</p>
+            <p class="doma-hero-lead">Luxury Construction in Islamabad — architecture, construction and premium finishing under one roof.</p>
         </div>
     </div>
 </section>
@@ -443,6 +443,8 @@
     </div>
 </section>
 @endif
+
+@include('partials.cms-faqs')
 
 {{-- 11. CTA BAND --}}
 <section class="doma-cta">

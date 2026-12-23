@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="eyebrow text-accent">Insights</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Planning with clarity</h1>
-        <p class="mt-5 max-w-xl text-mist/85">Practical guidance on quotations, milestones, layouts and finishing — written for homeowners and commercial clients in Islamabad.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Construction insights') }}</h1>
+        <p class="mt-5 max-w-xl text-mist/85">{{ \App\Support\Cms::leadCopy('Practical guidance on quotations, milestones, layouts and finishing — written for homeowners and commercial clients in Islamabad.') }}</p>
     </div>
 </section>
 
@@ -47,6 +47,7 @@
         <div class="mt-10">{{ $posts->links() }}</div>
     </div>
 </section>
+@include('partials.cms-faqs')
 @endsection
 
 @push('head')

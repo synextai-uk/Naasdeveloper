@@ -110,6 +110,7 @@ jobs:
             $PHP artisan db:seed --class=Database\\Seeders\\PostSeeder --force
             $PHP artisan db:seed --class=Database\\Seeders\\AdminUserSeeder --force
             $PHP artisan db:seed --class=Database\\Seeders\\CmsContentSeeder --force
+            $PHP artisan db:seed --class=Database\\Seeders\\SeoOptimizeSeeder --force
             $PHP artisan storage:link || true
             $PHP artisan config:cache
             $PHP artisan route:cache

@@ -142,16 +142,29 @@ TXT,
         ];
 
         foreach ($posts as $i => $data) {
-            Post::query()->updateOrCreate(
-                ['slug' => $data['slug']],
-                array_merge($data, [
-                    'is_published' => true,
-                    'published_at' => now()->subDays(count($posts) - $i),
-                    'sort_order' => ($i + 1) * 10,
-                    'seo_title' => $data['title'].' | NAAS Developers Insights',
-                    'seo_description' => $data['excerpt'],
-                ])
-            );
+            $post = Post::query()->firstOrNew(['slug' => $data['slug']]);
+            $isNew = ! $post->exists;
+
+            if ($isNew) {
+                $post->fill($data);
+                $post->published_at = now()->subDays(count($posts) - $i);
+                $post->seo_title = $data['title'].' | NAAS Developers Insights';
+                $post->seo_description = $data['excerpt'];
+            } else {
+                $post->fill([
+                    'title' => $data['title'],
+                    'category' => $data['category'],
+                    'related_service_slug' => $data['related_service_slug'],
+                    'related_project_slug' => $data['related_project_slug'],
+                ]);
+            }
+
+            $post->is_published = true;
+            $post->sort_order = ($i + 1) * 10;
+            if (! $post->published_at) {
+                $post->published_at = now()->subDays(count($posts) - $i);
+            }
+            $post->save();
         }
     }
 }

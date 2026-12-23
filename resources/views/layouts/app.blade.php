@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $site = $site ?? \App\Support\SiteSettings::all();
-        $cmsSeo = $seo ?? null;
+        $cmsSeo = $seo ?? \App\Support\SeoPresenter::fromCurrentRequest();
         if (! $cmsSeo && isset($page) && $page instanceof \App\Models\Page) {
             $cmsSeo = \App\Support\SeoPresenter::fromModel($page);
         } elseif (! $cmsSeo && request()->routeIs('projects.show') && isset($project) && $project instanceof \App\Models\Project) {

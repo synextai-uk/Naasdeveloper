@@ -158,7 +158,7 @@ class PageController extends Controller
 
         return [
             'body' => $body,
-            'h1' => $content['hero_title'] ?? $page->title,
+            'h1' => $page->seoValue('h1') ?: ($content['hero_title'] ?? $page->title),
             'canonical' => $page->publicUrl(),
             'money_page' => in_array($page->key, ['home', 'contact', 'tour', 'costs-index', 'services-index'], true) || in_array($page->type, ['cost', 'location'], true),
             'min_words' => in_array($page->group, ['legal'], true) ? 80 : 120,

@@ -23,3 +23,9 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+<IfModule mod_headers.c>
+    <Files "robots.txt">
+        Header set Cache-Control "public, max-age=300, must-revalidate"
+    </Files>
+</IfModule>

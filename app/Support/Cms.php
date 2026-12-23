@@ -3,8 +3,10 @@
 namespace App\Support;
 
 use App\Models\Page;
+use App\Models\Post;
 use App\Models\Project;
 use App\Models\Service;
+use App\Models\Villa;
 use Illuminate\Support\Facades\Schema;
 
 class Cms
@@ -38,6 +40,126 @@ class Cms
         return $page;
     }
 
+    public static function pageForCurrentRoute(): ?Page
+    {
+        $route = request()->route();
+        if (! $route) {
+            return null;
+        }
+
+        $name = (string) $route->getName();
+        $slug = (string) ($route->parameter('slug') ?? '');
+
+        $key = match ($name) {
+            'home' => 'home',
+            'about' => 'about',
+            'services.index' => 'services-index',
+            'projects.index' => 'projects-index',
+            'process' => 'process',
+            'why' => 'why',
+            'faqs' => 'faqs',
+            'portal' => 'portal',
+            'tour' => 'tour',
+            'contact.show' => 'contact',
+            'testimonials' => 'testimonials',
+            'insights.index' => 'insights-index',
+            'villas.index' => 'villas-index',
+            'privacy' => 'privacy',
+            'terms' => 'terms',
+            'resources' => 'resources',
+            'locations.index' => 'locations-index',
+            'guides.index' => 'guides-index',
+            'tools.index' => 'tools-index',
+            'tools.cost' => 'tools-cost',
+            'tools.timeline' => 'tools-timeline',
+            'tools.plot' => 'tools-plot',
+            'costs.index' => 'costs-index',
+            'compare.index' => 'compare-index',
+            'checklists.index' => 'checklists-index',
+            'glossary' => 'glossary',
+            'standards' => 'standards',
+            'payment' => 'payment',
+            'locations.show' => $slug !== '' ? 'location:'.$slug : null,
+            'guides.show' => $slug !== '' ? 'guide:'.$slug : null,
+            'costs.show' => $slug !== '' ? 'cost:'.$slug : null,
+            'compare.show' => $slug !== '' ? 'compare:'.$slug : null,
+            'checklists.show' => $slug !== '' ? 'checklist:'.$slug : null,
+            default => null,
+        };
+
+        return $key ? self::publishedPage($key) : null;
+    }
+
+    public static function visibleHeading(string $fallback): string
+    {
+        $page = self::pageForCurrentRoute();
+        if ($page) {
+            return (string) ($page->seoValue('h1') ?: $page->field('hero_title', $fallback) ?: $fallback);
+        }
+
+        $route = request()->route();
+        $name = (string) ($route?->getName() ?? '');
+
+        if ($name === 'services.show') {
+            $service = Service::query()->with('seo')->where('slug', $route?->parameter('slug'))->first();
+
+            return (string) ($service?->seoValue('h1', $fallback) ?: $fallback);
+        }
+
+        if ($name === 'projects.show') {
+            $project = $route?->parameter('project');
+            if ($project instanceof Project) {
+                $project->loadMissing('seo');
+
+                return (string) ($project->seoValue('h1', $fallback) ?: $fallback);
+            }
+        }
+
+        if ($name === 'insights.show') {
+            $post = $route?->parameter('post');
+            if ($post instanceof \App\Models\Post) {
+                $post->loadMissing('seo');
+
+                return (string) ($post->seoValue('h1', $fallback) ?: $fallback);
+            }
+        }
+
+        if ($name === 'villas.show') {
+            $villa = $route?->parameter('villa');
+            if ($villa instanceof \App\Models\Villa) {
+                $villa->loadMissing('seo');
+
+                return (string) ($villa->seoValue('h1', $fallback) ?: $fallback);
+            }
+        }
+
+        return $fallback;
+    }
+
+    public static function leadCopy(string $fallback = ''): string
+    {
+        $page = self::pageForCurrentRoute();
+        if (! $page) {
+            return $fallback;
+        }
+
+        return (string) ($page->field('opening') ?: $page->field('hero_support') ?: $page->field('excerpt') ?: $page->field('direct_answer') ?: $fallback);
+    }
+
+    /** @return list<array{q: string, a: string}> */
+    public static function currentFaqs(array $fallback = []): array
+    {
+        $page = self::pageForCurrentRoute();
+        if ($page) {
+            $pairs = $page->faqPairs();
+            if ($pairs !== []) {
+                return $pairs;
+            }
+        }
+
+        return $fallback;
+    }
+
     /** @return array<string, mixed> */
     public static function content(string $key, array $fallback = []): array
     {
@@ -69,6 +191,7 @@ class Cms
                     $item['seo_title'] = $page->seoValue('seo_title');
                     $item['seo_description'] = $page->seoValue('seo_description');
                     $item['h1'] = $page->seoValue('h1', $item['title']);
+                    $item['opening'] = $item['opening'] ?? $page->field('opening');
 
                     return [$item['slug'] => $item];
                 })

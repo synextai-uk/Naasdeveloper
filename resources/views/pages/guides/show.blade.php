@@ -14,8 +14,8 @@
             <span class="mx-2">/</span>
             <span class="text-mist">{{ $guide['title'] }}</span>
         </nav>
-        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $guide['title'] }}</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $guide['excerpt'] }}</p>
+        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $guide['h1'] ?? \App\Support\Cms::visibleHeading($guide['title']) }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $guide['opening'] ?? $guide['excerpt'] }}</p>
     </div>
 </section>
 

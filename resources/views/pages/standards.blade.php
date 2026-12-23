@@ -7,7 +7,7 @@
 <section class="hero-stage">
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
-        <h1 class="heading-xl max-w-3xl text-paper">{{ $page['title'] }}</h1>
+        <h1 class="heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading($page['title']) }}</h1>
     </div>
 </section>
 <section class="section-y bg-white">

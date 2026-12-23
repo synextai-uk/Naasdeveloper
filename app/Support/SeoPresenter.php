@@ -3,6 +3,10 @@
 namespace App\Support;
 
 use App\Models\Page;
+use App\Models\Post;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\Villa;
 use Illuminate\Database\Eloquent\Model;
 
 class SeoPresenter
@@ -50,5 +54,63 @@ class SeoPresenter
         }
 
         return self::fromModel(null, $fallback);
+    }
+
+    public static function fromCurrentRequest(): ?array
+    {
+        $page = Cms::pageForCurrentRoute();
+        if ($page instanceof Page) {
+            return self::fromModel($page, [
+                'title' => $page->title,
+                'canonical' => $page->publicUrl(),
+            ]);
+        }
+
+        $route = request()->route();
+        $name = (string) ($route?->getName() ?? '');
+
+        if ($name === 'services.show') {
+            $service = Service::query()->with('seo')->where('slug', $route?->parameter('slug'))->first();
+            if ($service) {
+                return self::fromModel($service, [
+                    'title' => $service->title,
+                    'description' => $service->excerpt,
+                    'canonical' => url('/services/'.$service->slug),
+                ]);
+            }
+        }
+
+        if ($name === 'projects.show') {
+            $project = $route?->parameter('project');
+            if ($project instanceof Project) {
+                return self::fromModel($project, [
+                    'title' => $project->seo_title ?: $project->title,
+                    'description' => $project->seo_description ?: $project->summary,
+                ]);
+            }
+        }
+
+        if ($name === 'insights.show') {
+            $post = $route?->parameter('post');
+            if ($post instanceof Post) {
+                return self::fromModel($post, [
+                    'title' => $post->seo_title ?: $post->title,
+                    'description' => $post->seo_description ?: $post->excerpt,
+                    'og_type' => 'article',
+                ]);
+            }
+        }
+
+        if ($name === 'villas.show') {
+            $villa = $route?->parameter('villa');
+            if ($villa instanceof Villa) {
+                return self::fromModel($villa, [
+                    'title' => $villa->seo_title ?: $villa->title,
+                    'description' => $villa->seo_description ?: $villa->summary,
+                ]);
+            }
+        }
+
+        return null;
     }
 }

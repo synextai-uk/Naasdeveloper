@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Interactive tools</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Plan before you pour</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">Calculators built for homeowners and commercial clients researching Islamabad builds — dated indicative ranges, not contracts.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Plan before you pour') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy('Calculators built for homeowners and commercial clients researching Islamabad builds — dated indicative ranges, not contracts.') }}</p>
     </div>
 </section>
 <section class="section-y bg-white">
@@ -30,4 +30,5 @@
         <a href="{{ route('costs.index') }}" class="btn-secondary">Read cost guides</a>
     </div>
 </section>
+@include('partials.cms-faqs')
 @endsection

@@ -225,15 +225,24 @@ TXT,
                 'type' => $data['type'],
                 'location' => $data['location'],
                 'size' => $data['size'],
-                'summary' => $data['summary'],
                 'scope_tags' => $data['scope_tags'],
                 'is_featured' => $data['is_featured'],
                 'sort_order' => $data['sort_order'],
-                'seo_title' => $data['title'].' | '.$data['location'].' — NAAS Developers',
-                'seo_description' => $data['summary'],
-                'body' => $deepBodies[$data['slug']]
-                    ?? ($data['summary']."\n\nNAAS Developers brings planning, construction and finishing coordination around project requirements. Contact us to discuss a similar build."),
             ]);
+
+            if ($isNew || blank($project->summary)) {
+                $project->summary = $data['summary'];
+            }
+            if ($isNew || blank($project->seo_title)) {
+                $project->seo_title = $data['title'].' | '.$data['location'].' — NAAS Developers';
+            }
+            if ($isNew || blank($project->seo_description)) {
+                $project->seo_description = $data['summary'];
+            }
+            if ($isNew || blank($project->body)) {
+                $project->body = $deepBodies[$data['slug']]
+                    ?? ($data['summary']."\n\nNAAS Developers brings planning, construction and finishing coordination around project requirements. Contact us to discuss a similar build.");
+            }
 
             $coverRel = $publicCovers[$data['slug']] ?? null;
             $coverAbs = $coverRel ? public_path($coverRel) : null;

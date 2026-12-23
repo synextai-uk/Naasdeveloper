@@ -17,7 +17,10 @@
             @if ($post->category)
                 <p class="mt-6 inline-flex rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $post->category }}</p>
             @endif
-            <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $post->title }}</h1>
+            <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $post->seoValue('h1', $post->title) }}</h1>
+            @if ($post->seoValue('h1', $post->title) !== $post->title)
+                <p class="mt-3 text-sm text-mist/75">{{ $post->title }}</p>
+            @endif
             <p class="mt-5 max-w-2xl text-mist/85">{{ $post->excerpt }}</p>
             @if ($post->published_at)
                 <p class="mt-4 text-xs text-mist/60"><time datetime="{{ $post->published_at->toIso8601String() }}">{{ $post->published_at->format('j F Y') }}</time></p>
@@ -31,6 +34,14 @@
                 @foreach ($post->bodyParagraphs() as $paragraph)
                     <p class="prose-naas whitespace-pre-line">{{ $paragraph }}</p>
                 @endforeach
+
+                @php($postFaqs = $post->faqPairs())
+                @if (! empty($postFaqs))
+                    <div class="mt-10">
+                        <h2 class="heading-md">FAQs</h2>
+                        @include('partials.faq', ['faqs' => $postFaqs])
+                    </div>
+                @endif
 
                 <div class="mt-10 border-t border-ink/10 pt-8">
                     <p class="font-display text-lg font-bold">Discuss your project</p>
@@ -88,4 +99,7 @@
     ],
 ])
 @include('partials.schema-article', ['post' => $post])
+@if ($post->faqPairs() !== [])
+@include('partials.schema-faq', ['faqs' => $post->faqPairs()])
+@endif
 @endpush

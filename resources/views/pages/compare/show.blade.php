@@ -8,7 +8,7 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <nav class="text-xs text-mist/70"><a href="{{ route('compare.index') }}" class="hover:text-accent">Compare</a> <span class="mx-2">/</span> <span class="text-mist">Guide</span></nav>
-        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $item['title'] }}</h1>
+        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $item['h1'] ?? \App\Support\Cms::visibleHeading($item['title']) }}</h1>
     </div>
 </section>
 <section class="section-y bg-white">

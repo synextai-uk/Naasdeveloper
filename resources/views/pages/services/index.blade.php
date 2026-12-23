@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Services</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Complete construction solutions. Under one roof.</h1>
-        <p class="mt-5 max-w-2xl text-mist/85">{{ config('naas.services_intro') }}</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Complete construction solutions. Under one roof.') }}</h1>
+        <p class="mt-5 max-w-2xl text-mist/85">{{ \App\Support\Cms::leadCopy(config('naas.services_intro')) }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour') }}" class="btn-primary">Schedule a tour</a>
             <a href="{{ route('process') }}" class="btn-secondary">See our process</a>
@@ -62,7 +62,7 @@
     <div class="container-naas">
         <h2 class="heading-md">Service FAQs</h2>
         <div class="mt-4 max-w-3xl">
-            @include('partials.faq', ['faqs' => array_slice(config('naas_content.global_faqs'), 0, 5)])
+            @include('partials.faq', ['faqs' => \App\Support\Cms::currentFaqs(array_slice(config('naas_content.global_faqs'), 0, 5))])
         </div>
     </div>
 </section>

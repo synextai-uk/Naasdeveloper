@@ -12,7 +12,7 @@
             <span class="mx-2 text-mist/40">/</span>
             {{ $service['title'] }}
         </p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $service['title'] }}</h1>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $service['h1'] ?? \App\Support\Cms::visibleHeading($service['title']) }}</h1>
         <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $service['excerpt'] }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour', ['service' => $service['slug']]) }}" class="btn-primary">Schedule a tour</a>
@@ -35,6 +35,12 @@
 <section class="section-y bg-white">
     <div class="container-naas grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
+            @if (! empty($service['cover_path']))
+                <img src="{{ str_starts_with($service['cover_path'], 'images/') ? asset($service['cover_path']) : asset('storage/'.$service['cover_path']) }}" alt="{{ $service['h1'] ?? $service['title'] }} by NAAS Developers" class="mb-10 aspect-[16/9] w-full object-cover">
+            @endif
+            @if (! empty($service['body']))
+                <div class="prose-naas mb-10 whitespace-pre-line text-base leading-relaxed">{{ $service['body'] }}</div>
+            @endif
             <h2 class="heading-md">Who it’s for</h2>
             <p class="mt-4 prose-naas text-base sm:text-lg">{{ $service['who'] }}</p>
 

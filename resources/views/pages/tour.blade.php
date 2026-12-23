@@ -8,8 +8,8 @@
     <div class="absolute inset-0 -z-10 hero-atmosphere"></div>
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Book</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">Schedule a tour</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">Choose how you want to meet — office consultation, site walkthrough, show-home style review or a virtual call. We’ll confirm timing on WhatsApp or phone.</p>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ \App\Support\Cms::visibleHeading('Schedule a tour') }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ \App\Support\Cms::leadCopy('Choose how you want to meet — office consultation, site walkthrough, show-home style review or a virtual call. We’ll confirm timing on WhatsApp or phone.') }}</p>
     </div>
 </section>
 

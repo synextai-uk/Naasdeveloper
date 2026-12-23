@@ -12,7 +12,7 @@
             <span class="mx-2">/</span>
             <span class="text-mist">{{ $size['name'] }}</span>
         </nav>
-        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $size['title'] }}</h1>
+        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $size['h1'] ?? \App\Support\Cms::visibleHeading($size['title']) }}</h1>
     </div>
 </section>
 

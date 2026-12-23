@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             PostSeeder::class,
             CmsContentSeeder::class,
+            SeoOptimizeSeeder::class,
         ]);
     }
 }

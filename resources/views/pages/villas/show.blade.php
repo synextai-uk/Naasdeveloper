@@ -13,7 +13,7 @@
             <span class="text-mist">{{ $villa->title }}</span>
         </nav>
         <p class="mt-6 inline-flex rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ str_replace('_', ' ', $villa->status) }}</p>
-        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $villa->title }}</h1>
+        <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $villa->seoValue('h1', $villa->title) }}</h1>
         <p class="mt-4 text-mist/85">{{ collect([$villa->plot_size, $villa->location, $villa->beds ? $villa->beds.' beds' : null, $villa->baths ? $villa->baths.' baths' : null])->filter()->implode(' · ') }}</p>
     </div>
 </section>
@@ -46,4 +46,5 @@
         </aside>
     </div>
 </section>
+@include('partials.cms-faqs', ['faqs' => $villa->faqPairs()])
 @endsection

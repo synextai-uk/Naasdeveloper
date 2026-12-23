@@ -32,7 +32,11 @@ class DiscoveryPagesTest extends TestCase
             ->assertSee('Disallow: /admin')
             ->assertSee('Sitemap:')
             ->assertSee('llms.txt')
-            ->assertSee('llms-full.txt');
+            ->assertSee('llms-full.txt')
+            ->assertSee('GPTBot')
+            ->assertSee('OAI-SearchBot')
+            ->assertSee('PerplexityBot')
+            ->assertSee('Google-Extended');
     }
 
     public function test_html_and_xml_sitemaps_are_available(): void

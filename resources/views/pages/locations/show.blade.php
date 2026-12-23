@@ -14,8 +14,8 @@
             <span class="mx-2">/</span>
             <span class="text-mist">{{ $area['name'] }}</span>
         </nav>
-        <h1 class="mt-6 heading-xl max-w-3xl text-paper">Construction in {{ $area['name'] }}</h1>
-        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $area['blurb'] }}</p>
+        <h1 class="mt-6 heading-xl max-w-3xl text-paper">{{ $area['h1'] ?? \App\Support\Cms::visibleHeading('Construction in '.$area['name']) }}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-mist/85">{{ $area['opening'] ?? $area['blurb'] }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('tour', ['intent' => 'plot_visit']) }}" class="btn-primary">Schedule a site visit</a>
             <a href="{{ route('contact.show') }}" class="btn-secondary">Enquire about {{ $area['name'] }}</a>
