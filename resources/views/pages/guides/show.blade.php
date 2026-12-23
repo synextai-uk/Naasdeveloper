@@ -44,7 +44,7 @@
                     @foreach ($guides as $slug => $other)
                         @if ($slug !== $guide['slug'])
                             <li>
-                                <a href="{{ route('guides.show', $slug) }}" class="text-sm text-ink/75 hover:text-accent">{{ $other['title'] }}</a>
+                                <a href="{{ route('guides.show', $slug) }}" class="text-sm text-ink/75 hover:text-accent-ink">{{ $other['title'] }}</a>
                             </li>
                         @endif
                     @endforeach

@@ -17,8 +17,8 @@
     <div class="container-naas grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($areas as $area)
             <a href="{{ route('locations.show', $area['slug']) }}" class="group border border-ink/10 p-7 transition hover:border-accent">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Location</p>
-                <h2 class="mt-3 font-display text-2xl font-bold group-hover:text-accent-deep">{{ $area['name'] }}</h2>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Location</p>
+                <h2 class="mt-3 font-display text-2xl font-bold group-hover:text-accent-ink">{{ $area['name'] }}</h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $area['blurb'] }}</p>
                 <span class="link-accent mt-6 inline-flex text-sm">Explore area</span>
             </a>

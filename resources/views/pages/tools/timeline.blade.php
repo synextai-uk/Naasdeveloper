@@ -38,13 +38,13 @@
                 <input type="checkbox" data-tl-basement class="mt-0.5"> Include basement factor
             </label>
             <button type="button" class="btn-primary" data-tl-run>Estimate timeline</button>
-            <p class="text-xs text-ink/55">Updated {{ $updatedAt }} · Planning only — approvals and client decisions dominate real calendars.</p>
+            <p class="text-xs text-ink/70">Updated {{ $updatedAt }} · Planning only — approvals and client decisions dominate real calendars.</p>
         </form>
 
         <div class="border border-ink/10 p-6 sm:p-8" data-tl-out aria-live="polite">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Indicative total</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Indicative total</p>
             <p class="mt-3 font-display text-4xl font-bold" data-tl-total>—</p>
-            <p class="mt-2 text-sm text-ink/60">months (range shown as mid estimate)</p>
+            <p class="mt-2 text-sm text-ink/70">months (range shown as mid estimate)</p>
             <ul class="mt-8 space-y-3 text-sm" data-tl-breakdown></ul>
             <a href="{{ route('process') }}" class="link-accent mt-8 inline-flex text-sm">See 8-stage process</a>
         </div>
@@ -57,7 +57,7 @@
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($stages as $step)
                 <div class="border border-ink/10 bg-white p-4">
-                    <p class="text-xs font-bold text-accent">{{ $step['num'] }}</p>
+                    <p class="text-xs font-bold text-accent-ink">{{ $step['num'] }}</p>
                     <p class="mt-1 font-semibold">{{ $step['title'] }}</p>
                 </div>
             @endforeach

@@ -46,13 +46,13 @@
                 <p><strong class="text-ink">Primary:</strong> <a class="link-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a></p>
                 <p><strong class="text-ink">WhatsApp:</strong> <a class="link-accent" href="{{ \App\Support\Naas::whatsappUrl('Hi NAAS, I’d like to schedule a tour.') }}" target="_blank" rel="noopener noreferrer">Message now</a></p>
                 <p><strong class="text-ink">Office:</strong> {{ config('naas.address') }}</p>
-                <p class="text-xs text-ink/55">After engagement, active clients track milestones in the <a href="{{ route('portal') }}" class="link-accent">Client Portal</a>.</p>
+                <p class="text-xs text-ink/70">After engagement, active clients track milestones in the <a href="{{ route('portal') }}" class="link-accent">Client Portal</a>.</p>
             </div>
         </div>
 
         <div class="border border-ink/10 bg-white p-6 sm:p-8">
             <h2 class="font-display text-2xl font-bold">Request a tour slot</h2>
-            <p class="mt-2 text-sm text-ink/65">Submit preferences — we’ll confirm availability within one business day.</p>
+            <p class="mt-2 text-sm text-ink/70">Submit preferences — we’ll confirm availability within one business day.</p>
 
             @if (session('success'))
                 <div class="mt-6 border border-accent/40 bg-accent/10 px-4 py-3 text-sm">{{ session('success') }}</div>

@@ -7,7 +7,7 @@
 <section class="section-y bg-white">
     <div class="container-naas max-w-3xl">
         <h1 class="heading-lg">{{ \App\Support\Cms::visibleHeading('Terms of Use') }}</h1>
-        <p class="mt-2 text-sm text-ink/55">Last updated: {{ date('F j, Y') }}</p>
+        <p class="mt-2 text-sm text-ink/70">Last updated: {{ date('F j, Y') }}</p>
         <div class="prose-naas mt-8 space-y-4">
             <p>{{ \App\Support\Cms::leadCopy('Terms of use for the NAAS Developers website. Content is informational and does not form a construction contract.') }}</p>
             <p>By using naasdeveloperspk.com you agree to these terms. If you do not agree, please do not use the site.</p>

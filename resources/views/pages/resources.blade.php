@@ -26,7 +26,7 @@
             <div class="mt-14">
                 <h2 class="heading-md">{{ $cat['title'] }}</h2>
                 @if (! empty($cat['intro']))
-                    <p class="mt-2 max-w-2xl text-sm text-ink/65">{{ $cat['intro'] }}</p>
+                    <p class="mt-2 max-w-2xl text-sm text-ink/70">{{ $cat['intro'] }}</p>
                 @endif
                 <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($cat['links'] as $link)
@@ -34,7 +34,7 @@
                             <a href="{{ url($link['url']) }}" class="flex h-full flex-col border border-ink/10 px-4 py-4 text-sm transition hover:border-accent">
                                 <span class="font-medium">{{ $link['label'] }}</span>
                                 @if (! empty($link['note']))
-                                    <span class="mt-1 text-xs text-ink/55">{{ $link['note'] }}</span>
+                                    <span class="mt-1 text-xs text-ink/70">{{ $link['note'] }}</span>
                                 @endif
                             </a>
                         </li>

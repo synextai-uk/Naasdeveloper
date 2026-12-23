@@ -8,11 +8,11 @@
             <div class="mt-8 space-y-2 text-sm text-white/80">
                 <p>
                     <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
-                    <span class="text-white/40"> · </span>
+                    <span class="text-white/70"> · </span>
                     <a class="hover:text-accent" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
                 </p>
                 @if (config('naas.phone_alt_display'))
-                    <p><a class="hover:text-accent" href="tel:+{{ config('naas.phone_alt_e164') }}">{{ config('naas.phone_alt_display') }}</a> <span class="text-white/45">(office)</span></p>
+                    <p><a class="hover:text-accent" href="tel:+{{ config('naas.phone_alt_e164') }}">{{ config('naas.phone_alt_display') }}</a> <span class="text-white/70">(office)</span></p>
                 @endif
                 <p class="max-w-sm text-white/60">{{ config('naas.address') }}</p>
             </div>
@@ -46,7 +46,7 @@
         </div>
 
         <div class="bg-white p-7 text-charcoal sm:p-9">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Make an enquiry</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-ink">Make an enquiry</p>
             <p class="mt-3 text-sm leading-relaxed text-muted">Submit your enquiry and we’ll provide the information you need about available homes and the building process.</p>
             <form method="post" action="{{ route('contact.store') }}" class="mt-6 space-y-3">
                 @csrf
@@ -66,7 +66,7 @@
     </div>
 
     <div class="border-t border-white/10 py-5">
-        <div class="container-naas flex flex-col gap-3 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div class="container-naas flex flex-col gap-3 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ date('Y') }} NAAS Developers (Pvt) Ltd. All rights reserved.</p>
             <div class="flex flex-wrap gap-5">
                 <a class="hover:text-accent" href="{{ route('sitemap.page') }}">Sitemap</a>

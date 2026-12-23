@@ -7,7 +7,7 @@
 <section class="section-y bg-white">
     <div class="container-naas max-w-3xl">
         <h1 class="heading-lg">{{ \App\Support\Cms::visibleHeading('Privacy Policy') }}</h1>
-        <p class="mt-2 text-sm text-ink/55">Last updated: {{ date('F j, Y') }}</p>
+        <p class="mt-2 text-sm text-ink/70">Last updated: {{ date('F j, Y') }}</p>
         <div class="prose-naas mt-8 space-y-4">
             <p>{{ \App\Support\Cms::leadCopy('Privacy policy for naasdeveloperspk.com. NAAS Developers explains how enquiry data and site analytics are handled.') }}</p>
             <p>NAAS Developers (Pvt) Ltd (“we”) operates naasdeveloperspk.com. This notice explains how we handle information submitted through our website.</p>

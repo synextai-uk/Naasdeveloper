@@ -21,12 +21,12 @@
     <div class="container-naas grid gap-5 md:grid-cols-2">
         @foreach ($services as $slug => $service)
             <a href="{{ route('services.show', $slug) }}" class="card-tile group block">
-                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-deep">0{{ $loop->iteration }}</p>
-                <h2 class="mt-3 font-display text-2xl font-bold group-hover:text-accent-deep">{{ $service['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-ink">0{{ $loop->iteration }}</p>
+                <h2 class="mt-3 font-display text-2xl font-bold group-hover:text-accent-ink">{{ $service['title'] }}</h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $service['excerpt'] }}</p>
-                <ul class="mt-5 space-y-1.5 text-sm text-ink/60">
+                <ul class="mt-5 space-y-1.5 text-sm text-ink/70">
                     @foreach (array_slice($service['inclusions'] ?? [], 0, 3) as $item)
-                        <li class="flex gap-2"><span class="text-accent">·</span> {{ $item }}</li>
+                        <li class="flex gap-2"><span class="text-accent-ink">·</span> {{ $item }}</li>
                     @endforeach
                 </ul>
                 <span class="link-accent mt-6 inline-flex text-sm">View service details</span>

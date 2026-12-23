@@ -43,7 +43,7 @@
                     </select>
                 </div>
                 <button type="button" class="btn-primary" data-cost-run>Calculate planning range</button>
-                <p class="text-xs text-ink/55">{{ $rates['disclaimer'] }}</p>
+                <p class="text-xs text-ink/70">{{ $rates['disclaimer'] }}</p>
             </form>
         </div>
 

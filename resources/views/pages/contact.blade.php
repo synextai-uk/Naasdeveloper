@@ -23,24 +23,24 @@
                         {{ $line }}<br>
                     @endforeach
                 </p>
-                <p class="mt-4 text-sm text-ink/60">{{ \App\Support\SiteSettings::get('office_hours', 'Mon–Sat · 10:00 AM – 6:00 PM · By appointment preferred') }}</p>
+                <p class="mt-4 text-sm text-ink/70">{{ \App\Support\SiteSettings::get('office_hours', 'Mon–Sat · 10:00 AM – 6:00 PM · By appointment preferred') }}</p>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <a href="tel:+{{ config('naas.whatsapp_e164') }}" class="border border-ink/10 p-5 transition hover:border-accent">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">Primary</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">Primary</p>
                     <p class="mt-2 font-semibold">{{ config('naas.phone_display') }}</p>
                 </a>
                 <a href="tel:+{{ config('naas.phone_alt_e164') }}" class="border border-ink/10 p-5 transition hover:border-accent">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">Office</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">Office</p>
                     <p class="mt-2 font-semibold">{{ config('naas.phone_alt_display') }}</p>
                 </a>
                 <a href="{{ \App\Support\Naas::whatsappUrl() }}" class="border border-ink/10 p-5 transition hover:border-accent" target="_blank" rel="noopener noreferrer">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">WhatsApp</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">WhatsApp</p>
                     <p class="mt-2 font-semibold">Chat with NAAS</p>
                 </a>
                 <a href="mailto:{{ config('naas.public_email') }}" class="border border-ink/10 p-5 transition hover:border-accent">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">Email</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">Email</p>
                     <p class="mt-2 font-semibold break-all">{{ config('naas.public_email') }}</p>
                 </a>
             </div>
@@ -63,7 +63,7 @@
                 <ul class="mt-4 grid gap-2 sm:grid-cols-2">
                     @foreach ($coverage as $area)
                         <li>
-                            <a href="{{ route('locations.show', $area['slug']) }}" class="text-sm text-ink/75 hover:text-accent">{{ $area['name'] }}</a>
+                            <a href="{{ route('locations.show', $area['slug']) }}" class="text-sm text-ink/75 hover:text-accent-ink">{{ $area['name'] }}</a>
                         </li>
                     @endforeach
                 </ul>
@@ -77,7 +77,7 @@
 
         <div class="border border-ink/10 bg-paper p-6 sm:p-8">
             <h2 class="font-display text-2xl font-bold">Send an enquiry</h2>
-            <p class="mt-2 text-sm text-ink/65">We use this to prepare a useful first conversation — not a hard sell.</p>
+            <p class="mt-2 text-sm text-ink/70">We use this to prepare a useful first conversation — not a hard sell.</p>
 
             @if (session('success'))
                 <div class="mt-6 border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-ink">{{ session('success') }}</div>

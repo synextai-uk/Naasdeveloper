@@ -15,8 +15,8 @@
 
 <section class="section-y bg-white">
     <div class="container-naas">
-        <nav class="mb-10 text-sm text-ink/60" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-accent">Home</a>
+        <nav class="mb-10 text-sm text-ink/70" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-accent-ink">Home</a>
             <span class="px-2">/</span>
             <span class="text-ink">Sitemap</span>
         </nav>
@@ -28,7 +28,7 @@
                     <ul class="mt-4 space-y-2 text-sm">
                         @foreach ($links as $link)
                             <li>
-                                <a href="{{ $link['loc'] }}" class="text-ink/75 hover:text-accent">{{ $link['label'] }}</a>
+                                <a href="{{ $link['loc'] }}" class="text-ink/75 hover:text-accent-ink">{{ $link['label'] }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -39,10 +39,10 @@
         <div class="mt-14 border border-ink/10 bg-paper p-6 sm:p-8">
             <h2 class="font-display text-2xl font-semibold text-ink">Machine-readable files</h2>
             <ul class="mt-4 space-y-2 text-sm text-ink/75">
-                <li><a class="hover:text-accent" href="{{ url('/sitemap.xml') }}">sitemap.xml</a></li>
-                <li><a class="hover:text-accent" href="{{ url('/llms.txt') }}">llms.txt</a></li>
-                <li><a class="hover:text-accent" href="{{ url('/llms-full.txt') }}">llms-full.txt</a></li>
-                <li><a class="hover:text-accent" href="{{ url('/robots.txt') }}">robots.txt</a></li>
+                <li><a class="hover:text-accent-ink" href="{{ url('/sitemap.xml') }}">sitemap.xml</a></li>
+                <li><a class="hover:text-accent-ink" href="{{ url('/llms.txt') }}">llms.txt</a></li>
+                <li><a class="hover:text-accent-ink" href="{{ url('/llms-full.txt') }}">llms-full.txt</a></li>
+                <li><a class="hover:text-accent-ink" href="{{ url('/robots.txt') }}">robots.txt</a></li>
             </ul>
         </div>
     </div>

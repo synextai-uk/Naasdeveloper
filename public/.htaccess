@@ -25,7 +25,20 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    # Hashed Vite CSS, JS, and fonts can be cached for a year.
+    <FilesMatch "\.(?:css|js|mjs|woff2?|ttf|otf|eot)$">
+        Header always unset Expires
+        Header always set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Images keep a long browser cache. Replace a file under a new name to bust it.
+    <FilesMatch "\.(?:ico|png|jpe?g|gif|webp|avif|svg)$">
+        Header always unset Expires
+        Header always set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+
+    # robots.txt stays short-lived so crawl rules can change quickly.
     <Files "robots.txt">
-        Header set Cache-Control "public, max-age=300, must-revalidate"
+        Header always set Cache-Control "public, max-age=300, must-revalidate"
     </Files>
 </IfModule>

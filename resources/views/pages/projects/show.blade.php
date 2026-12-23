@@ -48,15 +48,15 @@
 
             <div class="mt-12 grid gap-4 sm:grid-cols-3">
                 <div class="border border-ink/10 bg-paper p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Type</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Type</p>
                     <p class="mt-2 font-display text-xl font-semibold">{{ $project->typeLabel() }}</p>
                 </div>
                 <div class="border border-ink/10 bg-paper p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Location</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Location</p>
                     <p class="mt-2 font-display text-xl font-semibold">{{ $project->location }}</p>
                 </div>
                 <div class="border border-ink/10 bg-paper p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Scale</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Scale</p>
                     <p class="mt-2 font-display text-xl font-semibold">{{ $project->size ?: 'Custom scope' }}</p>
                 </div>
             </div>
@@ -89,10 +89,10 @@
             <ol class="mt-6 grid gap-3 sm:grid-cols-2">
                 @foreach ([['Consultation & site read', 'Brief, plot and society context'], ['Design & scope', 'Layouts, specs and cost clarity'], ['Build & quality gates', 'Supervised stages + portal updates'], ['Finish & handover', 'Inspection against agreed standards']] as $i => $step)
                     <li class="flex gap-4 border border-ink/10 p-4">
-                        <span class="font-display text-2xl font-bold text-accent">0{{ $i + 1 }}</span>
+                        <span class="font-display text-2xl font-bold text-accent-ink">0{{ $i + 1 }}</span>
                         <div>
                             <p class="font-semibold">{{ $step[0] }}</p>
-                            <p class="mt-1 text-sm text-ink/65">{{ $step[1] }}</p>
+                            <p class="mt-1 text-sm text-ink/70">{{ $step[1] }}</p>
                         </div>
                     </li>
                 @endforeach
@@ -115,11 +115,11 @@
             <div class="border border-ink/10 bg-paper p-6">
                 <h3 class="font-display text-lg font-bold">Project facts</h3>
                 <dl class="mt-4 space-y-3 text-sm">
-                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/55">Developer</dt><dd class="font-medium">NAAS Developers</dd></div>
-                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/55">Type</dt><dd class="font-medium">{{ $project->typeLabel() }}</dd></div>
-                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/55">Location</dt><dd class="max-w-[60%] text-right font-medium">{{ $project->location }}</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/70">Developer</dt><dd class="font-medium">NAAS Developers</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/70">Type</dt><dd class="font-medium">{{ $project->typeLabel() }}</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-ink/10 pb-3"><dt class="text-ink/70">Location</dt><dd class="max-w-[60%] text-right font-medium">{{ $project->location }}</dd></div>
                     @if ($project->size)
-                        <div class="flex justify-between gap-4"><dt class="text-ink/55">Size</dt><dd class="font-medium">{{ $project->size }}</dd></div>
+                        <div class="flex justify-between gap-4"><dt class="text-ink/70">Size</dt><dd class="font-medium">{{ $project->size }}</dd></div>
                     @endif
                 </dl>
             </div>
@@ -154,9 +154,9 @@
                         @endif
                     </div>
                     <div class="p-5">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-deep">{{ $item->typeLabel() }}</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-ink">{{ $item->typeLabel() }}</p>
                         <h3 class="mt-2 font-display text-lg font-bold">{{ $item->title }}</h3>
-                        <p class="mt-2 text-sm text-ink/65">{{ $item->metaLine() }}</p>
+                        <p class="mt-2 text-sm text-ink/70">{{ $item->metaLine() }}</p>
                     </div>
                 </a>
             @endforeach

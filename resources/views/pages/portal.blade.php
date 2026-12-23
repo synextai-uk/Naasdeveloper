@@ -40,7 +40,7 @@
             <div class="mt-8 space-y-5">
                 @foreach ($steps as $step)
                     <div class="flex gap-4 border-b border-ink/10 pb-5">
-                        <span class="font-display text-2xl font-bold text-accent">{{ $step['num'] }}</span>
+                        <span class="font-display text-2xl font-bold text-accent-ink">{{ $step['num'] }}</span>
                         <div>
                             <h3 class="font-semibold">{{ $step['title'] }}</h3>
                             <p class="mt-1 text-sm text-ink/70">{{ $step['body'] }}</p>

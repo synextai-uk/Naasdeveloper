@@ -36,7 +36,7 @@
                 <div class="build-readout" aria-live="polite">
                     <div>
                         <p class="build-readout-k">Stage</p>
-                        <p class="build-readout-v"><span data-build-stage-num>08</span><span class="text-white/40"> / 08</span></p>
+                        <p class="build-readout-v"><span data-build-stage-num>08</span><span class="text-white/70"> / 08</span></p>
                         <p class="build-readout-s" data-build-stage-title>Inspection &amp; Handover</p>
                     </div>
                     <div>
@@ -51,7 +51,7 @@
                     </div>
                     <div class="build-portal" data-build-portal>
                         <span class="build-portal-dot" aria-hidden="true"></span>
-                        <span><span class="text-white/55">Client Portal</span> · <span data-build-portal-text>Handover documents shared</span></span>
+                        <span><span class="text-white/70">Client Portal</span> · <span data-build-portal-text>Handover documents shared</span></span>
                     </div>
                 </div>
             </div>

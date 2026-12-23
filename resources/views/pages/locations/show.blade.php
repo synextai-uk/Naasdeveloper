@@ -91,7 +91,7 @@
                             @endif
                             <div class="p-4">
                                 <h3 class="font-display text-lg font-bold">{{ $project->title }}</h3>
-                                <p class="mt-1 text-sm text-ink/60">{{ $project->metaLine() }}</p>
+                                <p class="mt-1 text-sm text-ink/70">{{ $project->metaLine() }}</p>
                             </div>
                         </a>
                     @endforeach
@@ -115,7 +115,7 @@
                     @foreach ($areas as $other)
                         @if ($other['slug'] !== $area['slug'])
                             <li>
-                                <a href="{{ route('locations.show', $other['slug']) }}" class="text-sm text-ink/75 hover:text-accent">{{ $other['name'] }}</a>
+                                <a href="{{ route('locations.show', $other['slug']) }}" class="text-sm text-ink/75 hover:text-accent-ink">{{ $other['name'] }}</a>
                             </li>
                         @endif
                     @endforeach

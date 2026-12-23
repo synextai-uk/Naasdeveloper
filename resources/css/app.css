@@ -20,6 +20,7 @@
     --color-cream: #f5eddf;
     --color-accent: #c9b37a;
     --color-accent-deep: #a8945c;
+    --color-accent-ink: #6f6036;
     --color-charcoal: #333333;
     --color-muted: #6b6b6b;
 }
@@ -61,7 +62,7 @@
     }
 
     .eyebrow {
-        @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent;
+        @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-ink;
     }
 
     .eyebrow::before {
@@ -103,15 +104,29 @@
     }
 
     .btn-ghost {
-        @apply inline-flex items-center justify-center gap-2.5 border border-ink/20 px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-ink transition duration-300 hover:border-accent hover:text-accent;
+        @apply inline-flex items-center justify-center gap-2.5 border border-ink/20 px-5 py-[15px] text-[13px] font-medium tracking-[0.02em] text-ink transition duration-300 hover:border-accent-ink hover:text-accent-ink;
     }
 
     .btn-text {
-        @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent transition hover:gap-3;
+        @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-ink transition hover:gap-3;
+    }
+
+    .bg-ink .btn-text,
+    .text-white .btn-text,
+    .hero-stage .btn-text {
+        color: var(--color-accent);
+    }
+
+    .bg-ink .eyebrow,
+    .text-white .eyebrow,
+    .hero-stage .eyebrow,
+    .doma-room-tabs .eyebrow,
+    .build-story .eyebrow {
+        color: var(--color-accent);
     }
 
     .link-accent {
-        @apply font-medium text-accent underline-offset-4 transition hover:text-accent-deep hover:underline;
+        @apply font-medium text-accent-ink underline-offset-4 transition hover:text-ink hover:underline;
     }
 
     .input-naas {
@@ -240,6 +255,8 @@
 
     .doma-hero-building-mobile {
         @apply pointer-events-none absolute inset-x-0 bottom-0 z-[2] mx-auto w-full max-w-lg object-contain object-bottom lg:hidden;
+        height: auto;
+        aspect-ratio: 780 / 1217;
     }
 
     .doma-hero-copy {
@@ -305,6 +322,8 @@
             max-height: none;
             width: 100%;
             max-width: none;
+            height: auto;
+            aspect-ratio: 780 / 1217;
         }
     }
 
@@ -376,7 +395,7 @@
     }
 
     .room-tab {
-        @apply cursor-pointer border-b-2 border-transparent px-1 pb-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/45 transition;
+        @apply cursor-pointer border-b-2 border-transparent px-1 pb-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/70 transition;
     }
 
     .room-tab.is-active {
@@ -563,6 +582,11 @@
         @apply pointer-events-none absolute bottom-0 left-0 z-[2] hidden w-[min(100%,1425px)] lg:block;
     }
 
+    .hero-build picture {
+        display: block;
+        width: 100%;
+    }
+
     .hero-build-img {
         display: block;
         width: 100%;
@@ -580,6 +604,11 @@
 
     .hero-mobile-frame {
         position: relative;
+    }
+
+    .hero-mobile-frame picture {
+        display: block;
+        width: 100%;
     }
 
     .hero-build-lines {
@@ -767,7 +796,7 @@
         font-weight: 600;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--color-accent-deep);
+        color: var(--color-accent-ink);
     }
 
     .hero-callout-res {
@@ -863,11 +892,11 @@
     }
 
     .build-stage-head {
-        @apply relative grid w-full cursor-pointer grid-cols-[2.25rem_1fr] items-center py-2 text-left text-white/45 transition-colors hover:text-white/80;
+        @apply relative grid w-full cursor-pointer grid-cols-[2.25rem_1fr] items-center py-2 text-left text-white/70 transition-colors hover:text-white;
     }
 
     .build-stage-num {
-        @apply text-[11px] font-semibold tracking-[0.14em] text-accent/55;
+        @apply text-[11px] font-semibold tracking-[0.14em] text-accent;
     }
 
     .build-stage-title {
@@ -998,7 +1027,7 @@
     }
 
     .build-readout-k {
-        @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45;
+        @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70;
     }
 
     .build-readout-v {
@@ -1219,7 +1248,7 @@
     }
 
     .schedule-num {
-        @apply text-[10px] font-semibold tracking-[0.16em] text-accent-deep;
+        @apply text-[10px] font-semibold tracking-[0.16em] text-accent-ink;
     }
 
     .schedule-bar {

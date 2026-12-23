@@ -9,7 +9,7 @@
     <div class="container-naas py-20 sm:py-28">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             <a href="{{ route('services.index') }}" class="hover:text-paper">Services</a>
-            <span class="mx-2 text-mist/40">/</span>
+            <span class="mx-2 text-mist/70">/</span>
             {{ $service['title'] }}
         </p>
         <h1 class="mt-4 heading-xl max-w-3xl text-paper">{{ $service['h1'] ?? \App\Support\Cms::visibleHeading($service['title']) }}</h1>
@@ -25,7 +25,7 @@
     <div class="container-naas grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
         @foreach (($service['outcomes'] ?? ['Clarity before build', 'Documented scope', 'Dedicated supervision', 'Portal-ready milestones']) as $outcome)
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Outcome</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Outcome</p>
                 <p class="mt-2 font-display text-lg font-semibold text-ink">{{ $outcome }}</p>
             </div>
         @endforeach
@@ -56,7 +56,7 @@
 
             @if (! empty($service['process_fit']))
                 <div class="mt-10 border border-accent/30 bg-accent/10 p-6">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-deep">Fits our process</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">Fits our process</p>
                     <p class="mt-2 font-display text-xl font-semibold text-ink">{{ $service['process_fit'] }}</p>
                     <a href="{{ route('process') }}" class="link-accent mt-4 inline-flex text-sm">View full 8-stage process</a>
                 </div>
@@ -71,7 +71,7 @@
                     ['Visible progress', 'Active clients follow milestones through the Client Portal.'],
                 ] as $i => $row)
                     <div class="grid gap-2 border-b border-ink/10 pb-4 sm:grid-cols-[8rem_1fr]">
-                        <p class="text-sm font-semibold text-accent">0{{ $i + 1 }} · {{ $row[0] }}</p>
+                        <p class="text-sm font-semibold text-accent-ink">0{{ $i + 1 }} · {{ $row[0] }}</p>
                         <p class="text-sm text-ink/75">{{ $row[1] }}</p>
                     </div>
                 @endforeach
@@ -89,7 +89,7 @@
                                 <img src="{{ $project->coverUrl() }}" alt="{{ $project->title }}" class="aspect-[4/3] w-full object-cover" loading="lazy">
                             @endif
                             <div class="p-4">
-                                <p class="text-xs uppercase tracking-wide text-accent-deep">{{ $project->typeLabel() }}</p>
+                                <p class="text-xs uppercase tracking-wide text-accent-ink">{{ $project->typeLabel() }}</p>
                                 <h3 class="mt-2 font-display font-bold">{{ $project->title }}</h3>
                             </div>
                         </a>

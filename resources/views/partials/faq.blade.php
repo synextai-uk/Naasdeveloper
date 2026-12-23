@@ -11,7 +11,7 @@
                     aria-expanded="{{ $i === 0 ? 'true' : 'false' }}"
                 >
                     <span itemprop="name">{{ $faq['q'] }}</span>
-                    <span class="text-accent-deep" aria-hidden="true">+</span>
+                    <span class="text-accent-ink" aria-hidden="true">+</span>
                 </button>
                 <div
                     class="{{ $i === 0 ? '' : 'hidden' }} border-t border-ink/10 px-5 py-4 text-sm leading-relaxed text-ink/75"

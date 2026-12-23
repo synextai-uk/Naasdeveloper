@@ -22,13 +22,13 @@
                     @else
                         <img src="{{ asset('images/project-placeholder.svg') }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-40">
                     @endif
-                    <span class="absolute bottom-4 left-4 rounded-sm bg-accent/20 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ str_replace('_', ' ', $villa->status) }}</span>
+                    <span class="absolute bottom-4 left-4 rounded-sm bg-ink/85 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ str_replace('_', ' ', $villa->status) }}</span>
                 </div>
                 <div class="bg-white p-5">
-                    <h2 class="font-display text-xl font-bold group-hover:text-accent-deep">{{ $villa->title }}</h2>
-                    <p class="mt-2 text-sm text-ink/65">{{ collect([$villa->plot_size, $villa->location])->filter()->implode(' · ') }}</p>
+                    <h2 class="font-display text-xl font-bold group-hover:text-accent-ink">{{ $villa->title }}</h2>
+                    <p class="mt-2 text-sm text-ink/70">{{ collect([$villa->plot_size, $villa->location])->filter()->implode(' · ') }}</p>
                     @if ($villa->price_note)
-                        <p class="mt-2 text-xs text-ink/50">{{ $villa->price_note }}</p>
+                        <p class="mt-2 text-xs text-ink/70">{{ $villa->price_note }}</p>
                     @endif
                 </div>
             </a>

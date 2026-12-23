@@ -28,7 +28,7 @@
                     $detail = is_array($line) ? ($line['detail'] ?? null) : null;
                 @endphp
                 <li class="flex gap-4 border border-ink/10 bg-paper px-4 py-4 text-sm">
-                    <span class="font-display text-lg font-bold text-accent">{{ str_pad((string) $num, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="font-display text-lg font-bold text-accent-ink">{{ str_pad((string) $num, 2, '0', STR_PAD_LEFT) }}</span>
                     <div class="pt-0.5">
                         <p class="font-semibold text-ink">{{ $title }}</p>
                         @if ($detail)

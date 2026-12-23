@@ -35,7 +35,7 @@
         <div class="mt-10 space-y-4">
             @foreach ($steps as $step)
                 <article class="grid gap-4 border border-ink/10 p-6 transition hover:border-accent/50 sm:grid-cols-[6rem_1fr] sm:gap-8 sm:p-8">
-                    <p class="font-display text-3xl font-extrabold text-accent-deep">{{ $step['num'] }}</p>
+                    <p class="font-display text-3xl font-extrabold text-accent-ink">{{ $step['num'] }}</p>
                     <div>
                         <h3 class="font-display text-2xl font-bold">{{ $step['title'] }}</h3>
                         <p class="mt-3 max-w-3xl text-ink/75">{{ $step['body'] }}</p>

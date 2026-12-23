@@ -21,8 +21,8 @@
     <div class="container-naas grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($stats as $stat)
             <div>
-                <p class="font-display text-3xl font-semibold text-ink">{{ $stat['value'] }} <span class="text-lg text-accent">{{ $stat['suffix'] }}</span></p>
-                <p class="mt-2 text-sm text-ink/65">{{ $stat['label'] }}</p>
+                <p class="font-display text-3xl font-semibold text-ink">{{ $stat['value'] }} <span class="text-lg text-accent-ink">{{ $stat['suffix'] }}</span></p>
+                <p class="mt-2 text-sm text-ink/70">{{ $stat['label'] }}</p>
             </div>
         @endforeach
     </div>
@@ -40,7 +40,7 @@
         <div class="space-y-4">
             @foreach ($milestones as $item)
                 <div class="border border-ink/10 bg-paper p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{{ $item['label'] }}</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-ink">{{ $item['label'] }}</p>
                     <p class="mt-2 font-medium text-ink">{{ $item['text'] }}</p>
                 </div>
             @endforeach
@@ -55,7 +55,7 @@
             “{{ $ceo['message'] }}”
         </blockquote>
         <p class="mt-6 font-semibold">{{ $ceo['name'] }}</p>
-        <p class="text-sm text-ink/60">{{ $ceo['title'] }}</p>
+        <p class="text-sm text-ink/70">{{ $ceo['title'] }}</p>
     </div>
 </section>
 
@@ -90,7 +90,7 @@
                         {{ collect(explode(' ', $member['name']))->map(function ($w) { return mb_substr($w, 0, 1); })->take(2)->implode('') }}
                     </div>
                     <h3 class="font-display text-lg font-bold">{{ $member['name'] }}</h3>
-                    <p class="mt-1 text-sm text-ink/60">{{ $member['role'] }}</p>
+                    <p class="mt-1 text-sm text-ink/70">{{ $member['role'] }}</p>
                 </div>
             @endforeach
         </div>
@@ -110,7 +110,7 @@
             @foreach ($coverage as $area)
                 <a href="{{ route('locations.show', $area['slug']) }}" class="border border-ink/10 p-5 transition hover:border-accent">
                     <h3 class="font-display text-lg font-bold">{{ $area['name'] ?? $area['title'] ?? '' }}</h3>
-                    <p class="mt-2 text-sm text-ink/65">{{ $area['blurb'] ?? $area['excerpt'] ?? '' }}</p>
+                    <p class="mt-2 text-sm text-ink/70">{{ $area['blurb'] ?? $area['excerpt'] ?? '' }}</p>
                 </a>
             @endforeach
         </div>
@@ -128,7 +128,7 @@
             </p>
             <p class="mt-4">
                 <a class="text-accent hover:underline" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
-                <span class="text-mist/40"> · </span>
+                <span class="text-mist/70"> · </span>
                 <a class="text-accent hover:underline" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
             </p>
             <p class="mt-4 flex flex-wrap gap-4 text-sm">

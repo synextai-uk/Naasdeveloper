@@ -30,7 +30,7 @@
             ] as $value => $label)
                 <a
                     href="{{ route('projects.index', array_filter(['type' => $value ?: null])) }}"
-                    class="border-b-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition {{ ($type ?: '') === $value ? 'border-accent text-ink' : 'border-transparent text-ink/50 hover:text-ink' }}"
+                    class="border-b-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition {{ ($type ?: '') === $value ? 'border-accent text-ink' : 'border-transparent text-ink/70 hover:text-ink' }}"
                 >{{ $label }}</a>
             @endforeach
         </div>
@@ -40,14 +40,14 @@
                 <a href="{{ route('projects.show', $project) }}" class="group block overflow-hidden border border-ink/10 bg-stone transition duration-300 hover:border-ink/25" data-ga-event="select_project" data-ga-label="{{ $project->slug }}">
                     @include('partials.project-cover', ['project' => $project, 'height' => 'h-[380px]', 'blueprint' => true])
                     <div class="p-6">
-                        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent-deep">{{ $project->typeLabel() }}</p>
-                        <h2 class="mt-2 font-display text-xl font-bold tracking-tight transition group-hover:text-accent-deep">{{ $project->title }}</h2>
-                        <p class="mt-2 text-sm text-ink/60">{{ $project->metaLine() }}</p>
+                        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent-ink">{{ $project->typeLabel() }}</p>
+                        <h2 class="mt-2 font-display text-xl font-bold tracking-tight transition group-hover:text-accent-ink">{{ $project->title }}</h2>
+                        <p class="mt-2 text-sm text-ink/70">{{ $project->metaLine() }}</p>
                         <span class="link-accent mt-4 inline-flex text-sm opacity-0 transition group-hover:opacity-100">View project</span>
                     </div>
                 </a>
             @empty
-                <p class="text-ink/60">No projects in this filter yet.</p>
+                <p class="text-ink/70">No projects in this filter yet.</p>
             @endforelse
         </div>
     </div>

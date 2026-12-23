@@ -47,11 +47,11 @@
                 </table>
             </div>
             @if (! empty($bandBasis))
-                <p class="mt-3 text-xs text-ink/55">{{ $bandBasis }}</p>
+                <p class="mt-3 text-xs text-ink/70">{{ $bandBasis }}</p>
             @endif
-            <p class="mt-2 text-xs text-ink/55">{{ $rates['disclaimer'] }} Typical covered area assumed ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft.</p>
+            <p class="mt-2 text-xs text-ink/70">{{ $rates['disclaimer'] }} Typical covered area assumed ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft.</p>
             @if (! empty($size['measurement_note']))
-                <p class="mt-2 text-xs text-ink/55">{{ $size['measurement_note'] }}</p>
+                <p class="mt-2 text-xs text-ink/70">{{ $size['measurement_note'] }}</p>
             @endif
 
             <h2 class="mt-12 heading-md">FAQs</h2>
@@ -78,7 +78,7 @@
                 <ul class="mt-3 space-y-2">
                     @foreach ($sizes as $slug => $other)
                         @if ($slug !== $size['slug'])
-                            <li><a class="text-sm text-ink/75 hover:text-accent" href="{{ route('costs.show', $slug) }}">{{ $other['name'] }}</a></li>
+                            <li><a class="text-sm text-ink/75 hover:text-accent-ink" href="{{ route('costs.show', $slug) }}">{{ $other['name'] }}</a></li>
                         @endif
                     @endforeach
                 </ul>

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('head')
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 1023px)" imagesrcset="{{ asset('images/doma/hero-mobile-480.avif') }} 480w, {{ asset('images/doma/hero-mobile-722.avif') }} 722w, {{ asset('images/doma/hero-mobile-780.avif') }} 780w" imagesizes="100vw" fetchpriority="high">
+@endpush
+
 @section('title', 'NAAS Developers | Luxury Construction in Islamabad')
 @section('meta_description', 'NAAS Developers (Pvt) Ltd — residential, commercial and turnkey construction in Islamabad. Architecture, grey structure, premium finishing. Call/WhatsApp +92 345 2207866.')
 
@@ -10,7 +14,10 @@
     <div class="doma-hero-overlay" aria-hidden="true"></div>
     <div class="hero-blueprint-grid" aria-hidden="true"></div>
     <div class="hero-build">
-        <img class="hero-build-img" src="{{ asset('images/doma/hero_building.png') }}" alt="NAAS residential towers above a commercial podium" width="1920" height="1581" fetchpriority="high">
+        <picture>
+            <source media="(min-width: 1024px)" srcset="{{ asset('images/doma/hero_building.png') }}">
+            <img class="hero-build-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="NAAS residential towers above a commercial podium" width="1920" height="1581" fetchpriority="high">
+        </picture>
         <svg class="hero-build-lines" viewBox="0 0 1920 1581" preserveAspectRatio="none" aria-hidden="true">
             <g class="hero-dim">
                 <path pathLength="1" d="M470 1172 V12 M456 1172 H484 M456 12 H484"/>
@@ -68,7 +75,12 @@
             </div>
         </div>
         <div class="hero-mobile-frame">
-            <img class="doma-hero-building-mobile hero-build-rise" src="{{ asset('images/doma/hero_responsive.png') }}" alt="NAAS residential towers above a commercial podium">
+            <picture>
+                <source media="(max-width: 1023px)" type="image/avif" srcset="{{ asset('images/doma/hero-mobile-480.avif') }} 480w, {{ asset('images/doma/hero-mobile-722.avif') }} 722w, {{ asset('images/doma/hero-mobile-780.avif') }} 780w" sizes="100vw">
+                <source media="(max-width: 1023px)" type="image/webp" srcset="{{ asset('images/doma/hero-mobile-480.webp') }} 480w, {{ asset('images/doma/hero-mobile-722.webp') }} 722w, {{ asset('images/doma/hero-mobile-780.webp') }} 780w" sizes="100vw">
+                <source media="(max-width: 1023px)" srcset="{{ asset('images/doma/hero_responsive.png') }}">
+                <img class="doma-hero-building-mobile hero-build-rise" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="NAAS residential towers above a commercial podium" width="780" height="1217" fetchpriority="high">
+            </picture>
             <div class="hero-level hero-level-mobile" data-hero-level aria-hidden="true">
                 <span class="hero-level-tag">Build <span data-hero-pct>100</span>%</span>
             </div>
@@ -149,8 +161,8 @@
                 <p class="eyebrow eyebrow-line">{{ config('naas.tagline') }}</p>
                 <h2 class="mt-5 font-display text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-[1.2] text-white">Creating exceptional places to call home</h2>
                 <p class="mt-5 text-[15px] leading-relaxed text-white/70">From ready-made designer villas to custom homes and commercial spaces — architectural planning, grey structure and premium finishing under one roof in Islamabad.</p>
-                <a href="{{ route('about') }}" class="btn-text mt-8" aria-label="Learn more">
-                    <span class="sr-only">Learn more</span>
+                <a href="{{ route('about') }}" class="btn-text mt-8">
+                    About NAAS Developers
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 12" fill="none" class="h-3 w-10 text-accent" aria-hidden="true"><path d="M0 6h38M32 1l7 5-7 5" stroke="currentColor" stroke-width="1.5"/></svg>
                 </a>
 
@@ -158,12 +170,12 @@
                     <img src="{{ asset('images/doma/agent.jpg') }}" alt="{{ config('naas.ceo.name') }}" class="agent-photo" width="90" height="127" loading="lazy">
                     <div>
                         <p class="font-display text-[22px] text-ink">{{ config('naas.ceo.name') }}</p>
-                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{{ config('naas.ceo.title') }}</p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-ink">{{ config('naas.ceo.title') }}</p>
                         <p class="mt-3 text-sm text-ink/70">
-                            <a class="hover:text-accent" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
+                            <a class="hover:text-accent-ink" href="tel:+{{ config('naas.whatsapp_e164') }}">{{ config('naas.phone_display') }}</a>
                         </p>
                         <p class="mt-1 text-sm text-ink/70">
-                            <a class="hover:text-accent" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
+                            <a class="hover:text-accent-ink" href="mailto:{{ config('naas.public_email') }}">{{ config('naas.public_email') }}</a>
                         </p>
                     </div>
                 </div>
@@ -243,7 +255,7 @@
             ] as $item)
                 <div>
                     <h3 class="text-[12px] font-bold uppercase tracking-[0.16em] text-ink">{{ $item['title'] }}</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-ink/65">{{ $item['body'] }}</p>
+                    <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $item['body'] }}</p>
                 </div>
             @endforeach
         </div>
@@ -360,24 +372,24 @@
     </svg>
     <div class="container-naas relative z-10 py-16 lg:py-20">
         <div class="reveal mb-10 max-w-xl">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Our office</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white">Our office</p>
             <p class="mt-3 text-sm leading-relaxed text-white/80">{{ config('naas.address') }}</p>
         </div>
         <div class="reveal grid gap-6 sm:grid-cols-3">
             <div class="map-stat">
                 <p class="stat-value !text-4xl">IIAP</p>
                 <p class="mt-2 text-sm text-white/80">nearby</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Islamabad Airport</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">Islamabad Airport</p>
             </div>
             <div class="map-stat">
                 <p class="stat-value !text-4xl">Top City</p>
                 <p class="mt-2 text-sm text-white/80">Kunwar Block</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Airport Business Centre</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">Airport Business Centre</p>
             </div>
             <div class="map-stat">
                 <p class="stat-value !text-4xl">ISB</p>
                 <p class="mt-2 text-sm text-white/80">&amp; Rawalpindi</p>
-                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Project Coverage</p>
+                <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">Project Coverage</p>
             </div>
         </div>
     </div>
@@ -404,7 +416,7 @@
                 ['step' => '03', 'title' => 'Build & Handover', 'body' => 'Supervised construction, quality control, finishing and final inspection — then keys in your hand.'],
             ] as $step)
                 <article class="step-card reveal text-left">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Step {{ $step['step'] }}</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-ink">Step {{ $step['step'] }}</p>
                     <h3 class="mt-4 font-display text-[28px] text-ink">{{ $step['title'] }}</h3>
                     <p class="mt-3 text-sm leading-relaxed text-muted">{{ $step['body'] }}</p>
                 </article>
@@ -430,10 +442,10 @@
             @foreach ($insights as $insight)
                 <article class="flex flex-col border border-ink/10 bg-white p-6">
                     @if ($insight->category)
-                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-deep">{{ $insight->category }}</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-accent-ink">{{ $insight->category }}</p>
                     @endif
                     <h3 class="mt-3 font-display text-xl font-bold leading-snug">
-                        <a href="{{ route('insights.show', $insight) }}" class="hover:text-accent-deep">{{ $insight->title }}</a>
+                        <a href="{{ route('insights.show', $insight) }}" class="hover:text-accent-ink">{{ $insight->title }}</a>
                     </h3>
                     <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/70">{{ $insight->excerpt }}</p>
                     <a href="{{ route('insights.show', $insight) }}" class="link-accent mt-5 text-sm">Read</a>

@@ -26,7 +26,7 @@
 
         @foreach ($serviceFaqs as $group)
             <h2 class="mt-16 heading-md">
-                <a href="{{ $group['url'] }}" class="hover:text-accent">{{ $group['title'] }}</a>
+                <a href="{{ $group['url'] }}" class="hover:text-accent-ink">{{ $group['title'] }}</a>
             </h2>
             @include('partials.faq', ['faqs' => $group['faqs']])
         @endforeach

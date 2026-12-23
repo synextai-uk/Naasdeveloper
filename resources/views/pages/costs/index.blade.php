@@ -57,7 +57,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="mt-4 text-xs text-ink/55">{{ $rates['disclaimer'] }}</p>
+        <p class="mt-4 text-xs text-ink/70">{{ $rates['disclaimer'] }}</p>
     </div>
 </section>
 
@@ -68,7 +68,7 @@
             @foreach ($plotSizes as $slug => $size)
                 <a href="{{ route('costs.show', $slug) }}" class="border border-ink/10 p-6 transition hover:border-accent">
                     <h3 class="font-display text-xl font-bold">{{ $size['name'] }}</h3>
-                    <p class="mt-2 text-sm text-ink/65">Covered ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft</p>
+                    <p class="mt-2 text-sm text-ink/70">Covered ~{{ number_format($size['typical_covered_sqft_min']) }}–{{ number_format($size['typical_covered_sqft_max']) }} sq ft</p>
                     <span class="link-accent mt-4 inline-flex text-sm">Open guide</span>
                 </a>
             @endforeach

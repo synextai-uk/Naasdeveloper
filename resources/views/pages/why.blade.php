@@ -21,8 +21,8 @@
     <div class="container-naas grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($stats as $stat)
             <div>
-                <p class="font-display text-3xl font-semibold text-ink">{{ $stat['value'] }} <span class="text-lg text-accent">{{ $stat['suffix'] }}</span></p>
-                <p class="mt-2 text-sm text-ink/65">{{ $stat['label'] }}</p>
+                <p class="font-display text-3xl font-semibold text-ink">{{ $stat['value'] }} <span class="text-lg text-accent-ink">{{ $stat['suffix'] }}</span></p>
+                <p class="mt-2 text-sm text-ink/70">{{ $stat['label'] }}</p>
             </div>
         @endforeach
     </div>
@@ -68,7 +68,7 @@
             @foreach ($coverage as $area)
                 <a href="{{ route('locations.show', $area['slug']) }}" class="border border-ink/10 p-5 transition hover:border-accent">
                     <h3 class="font-display text-lg font-bold">{{ $area['name'] }}</h3>
-                    <p class="mt-2 text-sm text-ink/65">{{ $area['blurb'] }}</p>
+                    <p class="mt-2 text-sm text-ink/70">{{ $area['blurb'] }}</p>
                 </a>
             @endforeach
         </div>

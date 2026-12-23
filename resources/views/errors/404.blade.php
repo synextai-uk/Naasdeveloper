@@ -32,7 +32,7 @@
             ] as [$label, $url, $copy])
                 <a href="{{ $url }}" class="border border-ink/10 bg-paper p-6 transition hover:border-accent">
                     <p class="font-display text-xl font-semibold text-ink">{{ $label }}</p>
-                    <p class="mt-2 text-sm text-ink/65">{{ $copy }}</p>
+                    <p class="mt-2 text-sm text-ink/70">{{ $copy }}</p>
                 </a>
             @endforeach
         </div>

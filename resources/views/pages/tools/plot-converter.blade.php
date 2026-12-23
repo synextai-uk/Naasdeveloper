@@ -38,7 +38,7 @@
                 <div class="flex justify-between border-b border-ink/10 pb-3"><dt>Square yards</dt><dd class="font-semibold" data-out-sqyd>—</dd></div>
                 <div class="flex justify-between"><dt>Square feet (plot)</dt><dd class="font-semibold" data-out-sqft>—</dd></div>
             </dl>
-            <p class="mt-6 text-xs text-ink/55">Updated {{ $updatedAt }}. Confirm deed definitions if your society uses a different Marla.</p>
+            <p class="mt-6 text-xs text-ink/70">Updated {{ $updatedAt }}. Confirm deed definitions if your society uses a different Marla.</p>
         </div>
     </div>
 </section>

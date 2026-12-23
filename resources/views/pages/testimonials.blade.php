@@ -19,8 +19,8 @@
                 <p class="font-display text-xl font-semibold leading-snug">“{{ $item['quote'] }}”</p>
                 <footer class="mt-6 text-sm">
                     <p class="font-semibold">{{ $item['attribution'] ?? $item['name'] ?? 'Client perspective' }}</p>
-                    <p class="text-ink/60">{{ $item['location'] ?? '' }}@if(!empty($item['topic'])) · {{ $item['topic'] }}@endif{{ $item['meta'] ?? '' }}</p>
-                    <p class="mt-2 text-xs text-ink/45">{{ $item['label'] ?? $item['note'] ?? 'Illustrative composite — not a verified review.' }}</p>
+                    <p class="text-ink/70">{{ $item['location'] ?? '' }}@if(!empty($item['topic'])) · {{ $item['topic'] }}@endif{{ $item['meta'] ?? '' }}</p>
+                    <p class="mt-2 text-xs text-ink/70">{{ $item['label'] ?? $item['note'] ?? 'Illustrative composite — not a verified review.' }}</p>
                 </footer>
             </blockquote>
         @endforeach
