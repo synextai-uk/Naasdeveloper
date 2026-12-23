@@ -53,8 +53,8 @@
     <meta name="twitter:title" content="{{ $cmsSeo['og_title'] ?? trim($__env->yieldContent('title', config('app.name'))) }}">
     <meta name="twitter:description" content="{{ $cmsSeo['og_description'] ?? trim($__env->yieldContent('meta_description', $site['seo_default_description'] ?? '')) }}">
     <meta name="twitter:image" content="@hasSection('og_image')@yield('og_image')@else{{ $ogImage }}@endif">
-    <link rel="preload" href="{{ Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/selawik/files/selawik-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/selawik/files/selawik-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/selawik/files/selawik-latin-400-normal.woff2') }}?v=20261223" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/selawik/files/selawik-latin-600-normal.woff2') }}?v=20261223" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.analytics')
     @stack('head')

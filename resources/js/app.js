@@ -1,5 +1,7 @@
 import './bootstrap';
 
+document.documentElement.dataset.assetRevision = '20261223';
+
 function trackEvent(name, params = {}) {
     if (typeof window.gtag === 'function') {
         window.gtag('event', name, params);
